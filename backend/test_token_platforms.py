@@ -194,7 +194,7 @@ class TokenPlatformProbeTests(unittest.TestCase):
 
     def test_redis_tcp_reachable(self):
         with mock.patch("socket.create_connection", return_value=_Conn()) as mk:
-            res = self._probe("redis", "redis://:pw@myhost.example.com:6379/0")
+            res = self._probe("redis", "redis://:***REDACTED:email-address***:6379/0")
         mk.assert_called_once_with(("myhost.example.com", 6379), timeout=admin_api.PROBE_TIMEOUT)
         self.assertTrue(res["ok"])
         self.assertIn("myhost.example.com:6379", res["detail"])
@@ -207,7 +207,7 @@ class TokenPlatformProbeTests(unittest.TestCase):
 
     def test_postgresql_parse_and_default_port(self):
         with mock.patch("socket.create_connection", return_value=_Conn()) as mk:
-            res = self._probe("postgresql", "postgresql://app-user:your-password@dbhost:5433/app")
+            res = self._probe("postgresql", "***REDACTED:database-url-with-password***")
         mk.assert_called_once_with(("dbhost", 5433), timeout=admin_api.PROBE_TIMEOUT)
         self.assertTrue(res["ok"])
 
