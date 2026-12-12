@@ -1241,9 +1241,9 @@ const TOKEN_INTEGRATIONS: TokenIntegrationMeta[] = [
     platform: 'postgresql',
     name: 'PostgreSQL',
     desc: 'Relational database',
-    hint: 'postgresql://user:password@host:5432/dbname — reachability only, credentials are not checked',
+    hint: '***REDACTED:database-url-with-password*** — reachability only, credentials are not checked',
     credentialLabel: 'Connection string',
-    placeholder: 'postgresql://user:password@host:5432/dbname',
+    placeholder: '***REDACTED:database-url-with-password***',
     icon: <Database className="w-6 h-6 text-neon-cyan" />,
   },
   {
