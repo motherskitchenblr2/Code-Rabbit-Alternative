@@ -21,11 +21,11 @@
     },
     {
       "source": "/landing",
-      "destination": "/landing.html"
+      "destination": "/index.html"
     },
     {
       "source": "/Landing.html",
-      "destination": "/landing.html"
+      "destination": "/index.html"
     },
     {
       "source": "/simulator",
