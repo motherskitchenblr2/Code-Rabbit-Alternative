@@ -1337,7 +1337,7 @@ knowledge_base:
             if (val.startsWith("'") && val.endsWith("'")) return val.slice(1, -1)
             return val
         }
-    </script>
+
         // Initialize Lucide icons
         lucide.createIcons();
 
@@ -1565,7 +1565,7 @@ const samples = {
                 confidence: "91.8%",
                 severity: "High Severity"
             },
-            useafterfree: {
+            usefree: {
                 file: "core/memory.cpp",
                 diff: `<span class="text-slate-500">@@ -38,4 +38,5 @@ void process_buffer(Buffer *b) {</span><br>
  <span class="text-slate-400">   free(b->data);</span><br>
@@ -1620,12 +1620,23 @@ const samples = {
 
         let currentSample = 'sql';
 
-        const sampleButtons = ['sql', 'auth', 'race', 'usefree', 'xss', 'deserialization', 'secrets'];
+        const sampleBtnIds = {
+            sql: 'sample-btn-sql',
+            auth: 'sample-btn-auth',
+            race: 'sample-btn-race',
+            usefree: 'sample-btn-usefree',
+            xss: 'sample-btn-xss',
+            deserialization: 'sample-btn-deser',
+            secrets: 'sample-btn-secrets'
+        };
 
         function loadSample(key) {
+            const data = samples[key];
+            if (!data) return;
             currentSample = key;
-            sampleButtons.forEach(k => {
-                const btn = document.getElementById(`sample-btn-${k}`);
+            Object.entries(sampleBtnIds).forEach(([k, id]) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
                 if (k === key) {
                     btn.classList.add('bg-cyber-600', 'text-cyber-100');
                     btn.classList.remove('bg-cyber-800', 'text-cyber-200');
@@ -1635,7 +1646,6 @@ const samples = {
                 }
             });
 
-            const data = samples[key];
             document.getElementById('sim-filename').textContent = data.file;
             document.getElementById('sim-diff-content').innerHTML = data.diff;
             document.getElementById('sim-explanation').innerHTML = data.explanation;
@@ -1663,32 +1673,22 @@ const samples = {
             btn.innerHTML = '<i data-lucide="loader" class="w-3.5 h-3.5 animate-spin"></i> Calling pipeline...';
             lucide.createIcons();
 
-            fetch("http://localhost:5000/api/v1/webhook", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    event: "pull_request",
-                    action: "synchronize",
-                    repository: { id: 8493021, full_name: "test-org/test-repo", private: true },
-                    pull_request: {
-                        number: 142,
-                        base_sha: "b73a90df1",
-                        head_sha: "9ef31048c",
-                        diff_url: "https://api.github.com/repos/.../pulls/142.diff"
-                    },
-                    installation: { id: 482910 }
-                })
+            fetch("/api/v1/health")
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
             })
-            .then(res => res.json())
             .then(data => {
-                btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Done';
+                btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> ${data.status === 'healthy' ? 'API Online' : 'Checked'}`;
                 lucide.createIcons();
-                alert(`Pipeline stage 1 accepted! Event ID: ${data.event_id}\nDiff metadata extracted successfully.`);
+                setTimeout(() => {
+                    btn.innerHTML = '<i data-lucide="zap" class="w-3.5 h-3.5"></i> via API';
+                    lucide.createIcons();
+                }, 2000);
             })
             .catch(err => {
                 btn.innerHTML = '<i data-lucide="x" class="w-3.5 h-3.5 text-red-400"></i> Error';
+                lucide.createIcons();
                 setTimeout(() => {
                     btn.innerHTML = '<i data-lucide="zap" class="w-3.5 h-3.5"></i> via API';
                     lucide.createIcons();
@@ -1697,7 +1697,6 @@ const samples = {
             });
         }
 
-        <script>
         // Initialize with SQL sample
         loadSample('sql');
     </script>
