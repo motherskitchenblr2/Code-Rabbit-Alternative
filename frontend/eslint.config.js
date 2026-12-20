@@ -1,6 +1,9 @@
 import tseslint from "@typescript-eslint/eslint-plugin";
 
 export default [
+  {
+    ignores: ["dist/", "node_modules/"],
+  },
   ...tseslint.configs["flat/recommended"],
   {
     rules: {
