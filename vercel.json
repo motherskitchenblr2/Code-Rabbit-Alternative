@@ -33,7 +33,7 @@
     },
     {
       "source": "/api/:path*",
-      "destination": "https://gore-luis-cabin-roland.trycloudflare.com/api/:path*"
+      "destination": "https://code-rabbit-backend.mothers-kitchen.workers.dev/api/:path*"
     }
   ]
 }

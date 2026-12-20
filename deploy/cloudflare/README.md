@@ -1,7 +1,11 @@
-# Git-Fix Backend — Cloudflare Tunnel Deployment
+# Code-Rabbit-Alternative — Cloudflare Workers Backend
 
-Deploys the Flask backend on Cloudflare Tunnel (free tier), proxied to the
-frontend on Vercel.
+Serverless, always-on free-tier backend deployed on **Cloudflare Workers** + **Workers KV**, proxied by the Vercel frontend via `vercel.json`.
+
+## Live URL
+
+- **Backend API**: `https://code-rabbit-backend.mothers-kitchen.workers.dev`
+- **Health Check**: `https://code-rabbit-backend.mothers-kitchen.workers.dev/api/v1/health`
 
 ## Architecture
 
@@ -10,45 +14,31 @@ Vercel Frontend (code-rabbit-alternative.vercel.app)
         │
         │  /api/*  (vercel.json rewrite)
         ▼
-Cloudflare Tunnel (trycloudflare.com)
+Cloudflare Worker (code-rabbit-backend.mothers-kitchen.workers.dev)
         │
-        │  http://localhost:5002
         ▼
-Flask + Waitress (local, port 5002)
+Workers KV (CODE_RABBIT_KV)
 ```
-
-## One-Command Deploy
-
-```bash
-chmod +x deploy/cloudflare/start-backend.sh
-export SECRET_KEY="your-32-char-secret"
-export GITHUB_WEBHOOK_SECRET="your-32-char-secret"
-export CORS_ORIGINS="https://code-rabbit-alternative.vercel.app"
-./deploy/cloudflare/start-backend.sh
-```
-
-The script prints the public trycloudflare.com URL. Update `vercel.json`
-with that URL in the `/api/:path*` rewrite destination.
 
 ## Files
 
 | File | Purpose |
 |------|---------|
-| `deploy/cloudflare/start-backend.sh` | Starts Flask + Waitress + cloudflared tunnel |
-| `deploy/cloudflare/config.yml` | cloudflared named tunnel config (for authenticated deploys) |
-| `vercel.json` | Frontend rewrite rules — proxies `/api/*` to Cloudflare Tunnel |
-| `backend/.env` | Production environment variables for the Flask backend |
+| `deploy/cloudflare/src/worker/index.js` | Zero-dependency ES module Worker (CORS, security headers, HMAC-SHA256 webhook verification, KV-backed API) |
+| `deploy/cloudflare/wrangler.toml` | Worker configuration and `CODE_RABBIT_KV` binding |
+| `vercel.json` | Proxies `/api/:path*` to the live Worker URL |
 
-## Requirements
+## Deploy / Update
 
-- Python 3.10+ with: `flask`, `flask-cors`, `flask-limiter`, `flask-talisman`, `waitress`, `python-dotenv`
-- `cloudflared` binary: https://github.com/cloudflare/cloudflared/releases
-- No credit card required — Cloudflare Tunnel free tier
+```bash
+cd deploy/cloudflare
+wrangler deploy
+```
 
-## Notes
+## Secrets
 
-- `trycloudflare.com` URLs are ephemeral (change on each restart). For a
-  permanent URL, run `cloudflared tunnel login`, create a named tunnel, and
-  route a custom domain via `cloudflared tunnel route dns`.
-- The backend stores data in SQLite by default (`sqlite:///./gitfix.db`).
-  PostgreSQL/Redis/Qdrant are not configured for the free-tier deployment.
+Set `GITHUB_WEBHOOK_SECRET` in Cloudflare (required to enforce HMAC-SHA256 verification on `/api/v1/webhook` and `/api/v1/github/webhook`):
+
+```bash
+wrangler secret put GITHUB_WEBHOOK_SECRET
+```
