@@ -30,6 +30,10 @@
     {
       "source": "/simulator",
       "destination": "/simulator.html"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://gore-luis-cabin-roland.trycloudflare.com/api/:path*"
     }
   ]
 }

@@ -1,0 +1,13 @@
+# Cloudflare Tunnel configuration for Git-Fix Backend
+# This creates a persistent named tunnel (requires `cloudflared tunnel login` first)
+
+tunnel: gitfix-backend
+credentials-file: ~/.cloudflared/gitfix-backend.json
+
+ingress:
+  - hostname: gitfix-api.yourdomain.com
+    service: http://localhost:5002
+  - service: http_status:404
+
+# Metrics server
+metrics: 127.0.0.1:20241
