@@ -1,17 +1,25 @@
-# Cloudflare Worker Backend for Code-Rabbit-Alternative (Git-Fix)
-# Serverless, always-on free tier (workers.dev)
+# Production Cloudflare Worker Backend for Code-Rabbit-Alternative (Git-Fix)
+# Stack: Cloudflare Workers + D1 (SQLite) + Workers KV | Free tier compatible
 name = "code-rabbit-backend"
 main = "src/worker/index.js"
 compatibility_date = "2025-12-01"
 
 [vars]
 APP_NAME = "Code-Rabbit-Alternative"
-APP_VERSION = "2.0.0"
-CORS_ORIGINS = "https://code-rabbit-alternative.vercel.app,http://localhost:5173,http://localhost:3000"
+APP_VERSION = "3.0.0"
+ADMIN_USERNAME = "admin"
+CORS_ORIGINS = "https://code-rabbit-alternative.vercel.app,https://git-fix.pages.dev,http://localhost:5173,http://localhost:3000"
 
 [[kv_namespaces]]
 binding = "CODE_RABBIT_KV"
 id = "b090e8f7739f4196a9309116c9b2cc04"
 
-# Optional secret (set via `wrangler secret put GITHUB_WEBHOOK_SECRET`):
-# GITHUB_WEBHOOK_SECRET
+[[d1_databases]]
+binding = "DB"
+database_name = "git-fix-db"
+database_id = "0044a1d5-5923-46a5-8856-b4deea34a36a"
+
+# Secrets (stored encrypted in Cloudflare, never in git):
+# - GITHUB_WEBHOOK_SECRET
+# - JWT_SECRET
+# - ADMIN_PASSWORD
