@@ -32,6 +32,10 @@
       "destination": "/simulator.html"
     },
     {
+      "source": "/webvm",
+      "destination": "https://git-fix-webvm.pages.dev"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://code-rabbit-backend.mothers-kitchen.workers.dev/api/:path*"
     }
