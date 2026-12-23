@@ -203,7 +203,7 @@ export default {
 
     try {
       // ---- Health ----
-      if (method === "GET" && (path === "/" || path === "/api/v1/health")) {
+      if ((method === "GET" || method === "HEAD") && (path === "/" || path === "/api/v1/health")) {
         let d1Ok = false;
         try {
           await env.DB.prepare("SELECT 1").first();
@@ -216,13 +216,15 @@ export default {
             status: d1Ok ? "healthy" : "degraded",
             service: "code-rabbit-backend",
             runtime: "cloudflare-workers",
-            version: "3.0.0",
+            version: "3.1.0",
             timestamp: new Date().toISOString(),
             checks: {
               d1: d1Ok ? "connected" : "error",
               kv: Boolean(env.CODE_RABBIT_KV) ? "connected" : "missing",
               webhook_secret: env.GITHUB_WEBHOOK_SECRET ? "configured" : "not_set",
               auth: env.JWT_SECRET && env.ADMIN_PASSWORD ? "enabled" : "not_configured",
+              admin_auth_gate: "enforced",
+              login_rate_limit: "enabled",
               security_headers: "enabled",
               cors: "enabled",
             },
@@ -314,12 +316,21 @@ export default {
         if (!env.JWT_SECRET || !env.ADMIN_PASSWORD) {
           return json({ error: "Auth not configured on Worker" }, 503, request, env, requestId);
         }
+        // KV-backed brute-force protection: max 10 failed attempts / 5 min per IP
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        const rlKey = `rl:login:${ip}`;
+        const fails = Number((await env.CODE_RABBIT_KV.get(rlKey)) || 0);
+        if (fails >= 10) {
+          return json({ error: "Too many login attempts. Retry in 5 minutes." }, 429, request, env, requestId);
+        }
         const body = (await readJson(request)) || {};
         const userOk = (body.username || body.email || "") === (env.ADMIN_USERNAME || "admin");
         const passOk = await timingSafeEq(String(body.password || ""), String(env.ADMIN_PASSWORD));
         if (!userOk || !passOk) {
+          await env.CODE_RABBIT_KV.put(rlKey, String(fails + 1), { expirationTtl: 300 });
           return json({ error: "Invalid credentials" }, 401, request, env, requestId);
         }
+        await env.CODE_RABBIT_KV.delete(rlKey);
         const sid = `sess_${crypto.randomUUID()}`;
         const now = new Date();
         const expDate = new Date(now.getTime() + 86400 * 1000);
@@ -428,6 +439,17 @@ export default {
         if (!auth) return json({ error: "Unauthorized" }, 401, request, env, requestId);
         await env.DB.prepare("DELETE FROM auth_sessions").run();
         return json({ revoked: "all" }, 200, request, env, requestId);
+      }
+
+      // ---- Global Auth Gate for Admin / Integrations / Agent Sessions / Scan Trigger ----
+      const isProtected =
+        path.startsWith("/api/v1/admin/") ||
+        path.startsWith("/api/v1/integrations/") ||
+        path.startsWith("/api/v1/agents/sessions") ||
+        (method === "POST" && /^\/api\/v1\/github\/repos\/[^/]+\/[^/]+\/scan$/.test(path));
+      if (isProtected) {
+        const auth = await getAuth(request, env);
+        if (!auth) return json({ error: "Unauthorized" }, 401, request, env, requestId);
       }
 
       // ---- Admin Overview (aligned with Admin.tsx:93) ----
