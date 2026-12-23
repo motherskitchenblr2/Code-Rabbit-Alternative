@@ -519,6 +519,10 @@
                                 <i data-lucide="eye" class="w-3 h-3 text-neon-green"></i>
                                 <span class="hidden sm:inline">Live </span><span>Preview</span>
                             </button>
+                            <button id="editor-view-terminal-btn" onclick="setEditorView('terminal')" class="px-2 sm:px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1">
+                                <i data-lucide="terminal" class="w-3 h-3 text-neon-amber"></i>
+                                <span>Terminal</span>
+                            </button>
                         </div>
                     </div>
 
@@ -683,6 +687,28 @@
                                 <iframe id="live-sandbox-iframe" src="./index.html" class="w-full h-full bg-white border-0"></iframe>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- 4. Real WebVM Terminal Panel (Debian Linux via CheerpX: git, node, python3, apt) -->
+                    <div id="editor-terminal-container" class="hidden flex-1 flex flex-col bg-[#04060e] overflow-hidden min-h-0">
+                        <div class="h-9 bg-cyber-950 border-b border-cyber-800 px-3 flex items-center justify-between text-xs font-mono shrink-0">
+                            <div class="flex items-center gap-2 text-slate-300">
+                                <span class="w-2 h-2 rounded-full bg-neon-green"></span>
+                                <span class="text-white font-bold">WebVM — Debian Linux</span>
+                                <span class="hidden sm:inline text-slate-500">(git · node · python3 · apt)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="reloadWebVm('editor-webvm-frame')" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-slate-300 hover:text-neon-cyan flex items-center gap-1 transition">
+                                    <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+                                    <span>Reload VM</span>
+                                </button>
+                                <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-amber flex items-center gap-1 transition">
+                                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                                    <span class="hidden sm:inline">Fullscreen</span>
+                                </a>
+                            </div>
+                        </div>
+                        <iframe id="editor-webvm-frame" data-src="https://git-fix-webvm.pages.dev" title="Editing Hub WebVM Terminal" allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen" class="flex-1 w-full border-0 bg-[#04060e]"></iframe>
                     </div>
                 </div>
             </section>
@@ -1058,10 +1084,15 @@
                         📌<span class="hidden xs:inline"> Pin</span>
                     </button>
 
-                    <!-- Clear Buffer Button -->
-                    <button onclick="clearTerminalBuffer()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-slate-400 hover:text-white text-[11px] transition" title="Clear terminal">
-                        Clear
+                    <!-- Reload WebVM Button -->
+                    <button onclick="reloadWebVm('webvm-terminal-frame')" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-slate-300 hover:text-neon-cyan text-[11px] transition" title="Reload WebVM">
+                        Reload VM
                     </button>
+
+                    <!-- Pop out Fullscreen -->
+                    <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-amber text-[11px] transition" title="Open WebVM Fullscreen">
+                        ↗ Full
+                    </a>
 
                     <!-- Close Button "❌" -->
                     <button onclick="closeTerminal()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-red-900/60 text-slate-300 hover:text-red-400 text-[11px] transition" title="Manually Close Terminal">
@@ -1070,22 +1101,8 @@
                 </div>
             </div>
 
-            <!-- Terminal Output Buffer -->
-            <div id="terminal-stdout" class="flex-1 p-3 bg-[#04060e] font-mono text-xs text-slate-300 overflow-y-auto space-y-1 selection:bg-neon-cyan selection:text-black">
-                <div class="text-slate-500"># Git-Fix Swarm Terminal Session [TTY-1]</div>
-                <div class="text-slate-500"># Shell execution environment initialized. Type 'help' for available commands.</div>
-                <div class="text-neon-green">$ swarm-engine --status</div>
-                <div class="text-slate-300">[OK] 6 Swarm agents online. SQLite memory: ~/.gitfix/memory/memory.db loaded.</div>
-            </div>
-
-            <!-- Terminal Input Prompt -->
-            <form onsubmit="handleTerminalInput(event)" class="h-9 bg-cyber-900 border-t border-cyber-700/80 px-3 flex items-center gap-2">
-                <span class="text-neon-cyan font-mono text-xs font-bold">$</span>
-                <input id="terminal-input" type="text" placeholder="Type shell command (e.g. ls, git status, npm test, ollama list, clear)..." class="flex-1 bg-transparent text-white font-mono text-xs focus:outline-none placeholder-slate-500">
-                <button type="submit" class="text-slate-400 hover:text-neon-cyan text-xs font-mono">
-                    <i data-lucide="corner-down-left" class="w-3.5 h-3.5"></i>
-                </button>
-            </form>
+            <!-- Live WebVM Linux Terminal (Cloudflare Pages: git, node, python3, apt) -->
+            <iframe id="webvm-terminal-frame" src="https://git-fix-webvm.pages.dev" title="Git-Fix Live WebVM Terminal" allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen" class="flex-1 w-full border-0 bg-[#04060e]"></iframe>
         </div>
     </div>
 
@@ -1311,31 +1328,24 @@
             }
         }
 
+        function reloadWebVm(frameId = 'webvm-terminal-frame') {
+            const frame = document.getElementById(frameId);
+            if (!frame) return;
+            const url = frame.dataset.src || frame.src || 'https://git-fix-webvm.pages.dev';
+            frame.src = url;
+            showToast('Reloading live WebVM (Debian Linux)...');
+        }
+
         function clearTerminalBuffer() {
-            const stdout = document.getElementById('terminal-stdout');
-            stdout.innerHTML = '<div class="text-slate-500"># Terminal buffer cleared.</div>';
+            reloadWebVm('webvm-terminal-frame');
         }
 
         function handleTerminalInput(e) {
-            e.preventDefault();
-            const input = document.getElementById('terminal-input');
-            const cmd = input.value.trim();
-            if (!cmd) return;
-
-            appendTerminalOutput(`$ ${cmd}`, 'text-neon-cyan');
-            input.value = '';
-
-            // Handle commands
-            executeShellCommand(cmd);
+            if (e) e.preventDefault();
         }
 
-        function appendTerminalOutput(text, colorClass = 'text-slate-300') {
-            const stdout = document.getElementById('terminal-stdout');
-            const div = document.createElement('div');
-            div.className = colorClass;
-            div.textContent = text;
-            stdout.appendChild(div);
-            stdout.scrollTop = stdout.scrollHeight;
+        function appendTerminalOutput(text) {
+            if (typeof showToast === 'function' && text) showToast(String(text).slice(0, 80));
         }
 
         function executeShellCommand(cmd) {
@@ -1766,36 +1776,48 @@
         }
 
         // =========================================================================
-        // 3-MODE EDITING HUB VIEW SWITCHER (CODE / DIFF VIEWER / LIVE PREVIEW)
+        // 4-MODE EDITING HUB VIEW SWITCHER (CODE / DIFF / LIVE PREVIEW / WEBVM TERMINAL)
         // =========================================================================
         function setEditorView(mode) {
             const codeBtn = document.getElementById('editor-view-code-btn');
             const diffBtn = document.getElementById('editor-view-diff-btn');
             const prevBtn = document.getElementById('editor-view-preview-btn');
+            const termBtn = document.getElementById('editor-view-terminal-btn');
 
             const codeContainer = document.getElementById('editor-code-container');
             const diffContainer = document.getElementById('editor-diff-container');
             const prevContainer = document.getElementById('editor-preview-container');
+            const termContainer = document.getElementById('editor-terminal-container');
 
             if (!codeBtn || !diffBtn || !prevBtn) return;
 
-            codeBtn.className = "px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1";
-            diffBtn.className = "px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1";
-            prevBtn.className = "px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1";
+            const idle = "px-2 sm:px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1";
+            codeBtn.className = idle;
+            diffBtn.className = idle;
+            prevBtn.className = idle;
+            if (termBtn) termBtn.className = idle;
 
             codeContainer.classList.add('hidden');
             diffContainer.classList.add('hidden');
             prevContainer.classList.add('hidden');
+            if (termContainer) termContainer.classList.add('hidden');
 
             if (mode === 'code') {
-                codeBtn.className = "px-2.5 py-1 rounded bg-cyber-750 text-neon-cyan font-bold transition flex items-center gap-1";
+                codeBtn.className = "px-2 sm:px-2.5 py-1 rounded bg-cyber-750 text-neon-cyan font-bold transition flex items-center gap-1";
                 codeContainer.classList.remove('hidden');
             } else if (mode === 'diff') {
-                diffBtn.className = "px-2.5 py-1 rounded bg-neon-magenta/20 text-neon-magenta font-bold border border-neon-magenta/40 transition flex items-center gap-1";
+                diffBtn.className = "px-2 sm:px-2.5 py-1 rounded bg-neon-magenta/20 text-neon-magenta font-bold border border-neon-magenta/40 transition flex items-center gap-1";
                 diffContainer.classList.remove('hidden');
             } else if (mode === 'preview') {
-                prevBtn.className = "px-2.5 py-1 rounded bg-neon-green/20 text-neon-green font-bold border border-neon-green/40 transition flex items-center gap-1";
+                prevBtn.className = "px-2 sm:px-2.5 py-1 rounded bg-neon-green/20 text-neon-green font-bold border border-neon-green/40 transition flex items-center gap-1";
                 prevContainer.classList.remove('hidden');
+            } else if (mode === 'terminal' && termContainer && termBtn) {
+                termBtn.className = "px-2 sm:px-2.5 py-1 rounded bg-neon-amber/20 text-neon-amber font-bold border border-neon-amber/40 transition flex items-center gap-1";
+                termContainer.classList.remove('hidden');
+                const frame = document.getElementById('editor-webvm-frame');
+                if (frame && !frame.getAttribute('src') && frame.dataset.src) {
+                    frame.src = frame.dataset.src;
+                }
             }
             showToast(`Editing Hub: ${mode.toUpperCase()} View Active`);
         }
