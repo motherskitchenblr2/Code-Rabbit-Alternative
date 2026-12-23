@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0f'/%3E%3Cpath d='M18 3L7 18h7l-2 11 11-15h-7z' fill='%2300ffff'/%3E%3C/svg%3E">
     <title>Git-Fix — The Cyberpunk Code Review Engine | Automated AI Security & Quality</title>
     
     <!-- Meta tags for SEO & Social Sharing -->
@@ -181,13 +182,13 @@
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
-                <a href="#problem-solution" class="hover:text-neon-cyan transition flex items-center gap-1.5"><i data-lucide="compass" class="w-4 h-4 text-neon-cyan"></i>Why Git-Fix</a>
-                <a href="#capabilities" class="hover:text-neon-cyan transition flex items-center gap-1.5"><i data-lucide="cpu" class="w-4 h-4 text-neon-magenta"></i>Capabilities</a>
-                <a href="#architecture" class="hover:text-neon-cyan transition flex items-center gap-1.5"><i data-lucide="network" class="w-4 h-4 text-neon-cyan"></i>Architecture</a>
-                <a href="#self-improvement" class="hover:text-neon-cyan transition flex items-center gap-1.5"><i data-lucide="brain-circuit" class="w-4 h-4 text-neon-amber"></i>Self-Improvement</a>
-                <a href="#security" class="hover:text-neon-cyan transition flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-neon-green"></i>Security</a>
-                <a href="#deployment" class="hover:text-neon-cyan transition flex items-center gap-1.5"><i data-lucide="terminal" class="w-4 h-4 text-slate-400"></i>Deploy</a>
+            <nav class="hidden lg:flex items-center gap-3.5 xl:gap-6 text-sm font-medium text-slate-300 whitespace-nowrap">
+                <a href="#problem-solution" class="hover:text-neon-cyan transition flex items-center gap-1"><i data-lucide="compass" class="w-4 h-4 text-neon-cyan"></i>Why Git-Fix</a>
+                <a href="#capabilities" class="hover:text-neon-cyan transition flex items-center gap-1"><i data-lucide="cpu" class="w-4 h-4 text-neon-magenta"></i>Capabilities</a>
+                <a href="#architecture" class="hover:text-neon-cyan transition flex items-center gap-1"><i data-lucide="network" class="w-4 h-4 text-neon-cyan"></i>Architecture</a>
+                <a href="#self-improvement" class="hover:text-neon-cyan transition flex items-center gap-1"><i data-lucide="brain-circuit" class="w-4 h-4 text-neon-amber"></i>Self-Improvement</a>
+                <a href="#security" class="hover:text-neon-cyan transition flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4 text-neon-green"></i>Security</a>
+                <a href="#deployment" class="hover:text-neon-cyan transition flex items-center gap-1"><i data-lucide="terminal" class="w-4 h-4 text-slate-400"></i>Deploy</a>
             </nav>
 
             <!-- Header Action Buttons (Responsive & Collision-Free) -->
@@ -1573,6 +1574,8 @@ chmod +x .git/hooks/pre-commit
             const cmd = cmds[currentCliMode] || cmds.status;
             navigator.clipboard.writeText(cmd).then(() => {
                 showToast(`Copied to clipboard: ${cmd}`);
+            }).catch(() => {
+                showToast(`Clipboard blocked: ${cmd}`);
             });
         }
 
@@ -1619,6 +1622,8 @@ chmod +x .git/hooks/pre-commit
             if (el) {
                 navigator.clipboard.writeText(el.innerText).then(() => {
                     showToast(`Copied ${activeDeployTab} commands to clipboard!`);
+                }).catch(() => {
+                    showToast(`Clipboard permission denied`);
                 });
             }
         }
