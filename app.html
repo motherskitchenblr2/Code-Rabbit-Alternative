@@ -686,6 +686,13 @@
                                 <span class="hidden sm:inline text-slate-500">git · node · python3 · apt</span>
                             </div>
                             <div class="flex items-center gap-1.5">
+                                <button onclick="openTailscaleSettings()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-cyan flex items-center gap-1 transition" title="WebVM Tailscale Connectivity (Manual / Auto / Disabled)">
+                                    <i data-lucide="wifi" class="w-3 h-3"></i>
+                                    <span id="ts-mode-badge" class="hidden xs:inline">Manual</span>
+                                </button>
+                                <button onclick="connectWebVmTailscaleNow()" class="px-2 py-0.5 rounded bg-neon-cyan/15 hover:bg-neon-cyan/25 border border-neon-cyan/40 text-neon-cyan flex items-center gap-1 transition" title="One-click Connect Tailscale in WebVM">
+                                    <span>Connect TS</span>
+                                </button>
                                 <button onclick="reloadWebVm('editor-webvm-frame')" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-slate-300 hover:text-neon-cyan flex items-center gap-1 transition" title="Reload VM">
                                     <i data-lucide="rotate-cw" class="w-3 h-3"></i>
                                 </button>
@@ -1146,6 +1153,9 @@
                 <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-amber flex items-center gap-2 text-neon-amber">
                     <i data-lucide="external-link" class="w-4 h-4"></i><span>WebVM Full</span>
                 </a>
+                <button onclick="this.closest('dialog').close(); openTailscaleSettings()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-cyan flex items-center gap-2 text-left text-neon-cyan col-span-2">
+                    <i data-lucide="wifi" class="w-4 h-4"></i><span>WebVM Tailscale Settings</span>
+                </button>
                 <a href="./index.html" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 flex items-center gap-2">
                     <i data-lucide="home" class="w-4 h-4 text-slate-300"></i><span>Landing</span>
                 </a>
@@ -1160,6 +1170,41 @@
                     <a href="./index.html#security" class="hover:text-neon-cyan">Privacy</a>
                     <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-neon-cyan">MIT</a>
                 </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for WebVM Tailscale Connectivity (Manual / Auto / Disabled) -->
+    <dialog id="tailscale-settings-dialog" onclick="if(event.target===this)this.close()" class="w-full max-w-md rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2.5">
+                <span class="font-display font-bold text-sm text-white flex items-center gap-2">
+                    <i data-lucide="wifi" class="w-4 h-4 text-neon-cyan"></i>WebVM Tailscale
+                </span>
+                <button onclick="this.closest('dialog').close()" class="min-w-[40px] min-h-[40px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300 flex items-center justify-center" aria-label="Close Tailscale settings">✕</button>
+            </div>
+            <div class="space-y-1.5">
+                <label class="block text-slate-400 text-[11px] uppercase">Connectivity Mode</label>
+                <div class="grid grid-cols-3 gap-1.5" id="ts-mode-group">
+                    <button type="button" data-ts-mode="manual" onclick="setTsMode('manual')" class="min-h-[40px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Manual</button>
+                    <button type="button" data-ts-mode="auto" onclick="setTsMode('auto')" class="min-h-[40px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Auto</button>
+                    <button type="button" data-ts-mode="disabled" onclick="setTsMode('disabled')" class="min-h-[40px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Disable</button>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <label for="ts-auth-key" class="block text-slate-400 text-[11px]">Tailscale Auth Key (stored locally in browser only)</label>
+                <input id="ts-auth-key" type="password" placeholder="tskey-auth-..." autocomplete="off" class="w-full min-h-[40px] px-3 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-cyan focus:outline-none">
+            </div>
+            <div class="space-y-1">
+                <label for="ts-control-url" class="block text-slate-400 text-[11px]">Headscale Control URL (optional)</label>
+                <input id="ts-control-url" type="url" placeholder="https://headscale.example.com" autocomplete="off" class="w-full min-h-[40px] px-3 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-cyan focus:outline-none">
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+                <strong>Manual:</strong> tap <em>Connect TS</em> when needed · <strong>Auto:</strong> connects on WebVM load · <strong>Disable:</strong> offline sandbox only. Keys never leave your browser.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="saveTailscaleSettings()" class="min-h-[42px] rounded-xl bg-neon-cyan text-cyber-950 font-bold hover:bg-white transition">Save Settings</button>
+                <button type="button" onclick="connectWebVmTailscaleNow(); this.closest('dialog').close()" class="min-h-[42px] rounded-xl bg-neon-amber/20 border border-neon-amber/50 text-neon-amber font-bold hover:bg-neon-amber/30 transition">Connect Now →</button>
             </div>
         </div>
     </dialog>
@@ -1407,11 +1452,78 @@
             }
         }
 
+        function getWebVmUrl(forceConnect = false) {
+            const base = 'https://git-fix-webvm.pages.dev';
+            const mode = localStorage.getItem('gitfix_webvm_ts_mode') || 'manual';
+            const authKey = (localStorage.getItem('gitfix_webvm_ts_key') || '').trim();
+            const controlUrl = (localStorage.getItem('gitfix_webvm_ts_control') || '').trim();
+            if (mode === 'disabled' && !forceConnect) return base;
+            if ((mode === 'auto' || forceConnect) && authKey) {
+                const params = new URLSearchParams();
+                params.set('authKey', authKey);
+                if (controlUrl) params.set('controlUrl', controlUrl);
+                return `${base}#${params.toString()}`;
+            }
+            return base;
+        }
+
+        function refreshTsModeBadge() {
+            const mode = localStorage.getItem('gitfix_webvm_ts_mode') || 'manual';
+            const badge = document.getElementById('ts-mode-badge');
+            if (badge) badge.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+            document.querySelectorAll('#ts-mode-group [data-ts-mode]').forEach(btn => {
+                const active = btn.dataset.tsMode === mode;
+                btn.className = active
+                    ? 'min-h-[40px] rounded-lg border border-neon-cyan bg-neon-cyan/20 text-neon-cyan font-bold'
+                    : 'min-h-[40px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold';
+            });
+        }
+
+        function openTailscaleSettings() {
+            const dlg = document.getElementById('tailscale-settings-dialog');
+            if (!dlg) return;
+            document.getElementById('ts-auth-key').value = localStorage.getItem('gitfix_webvm_ts_key') || '';
+            document.getElementById('ts-control-url').value = localStorage.getItem('gitfix_webvm_ts_control') || '';
+            refreshTsModeBadge();
+            dlg.showModal();
+        }
+
+        function setTsMode(mode) {
+            localStorage.setItem('gitfix_webvm_ts_mode', mode);
+            refreshTsModeBadge();
+        }
+
+        function saveTailscaleSettings() {
+            const key = (document.getElementById('ts-auth-key')?.value || '').trim();
+            const ctrl = (document.getElementById('ts-control-url')?.value || '').trim();
+            localStorage.setItem('gitfix_webvm_ts_key', key);
+            localStorage.setItem('gitfix_webvm_ts_control', ctrl);
+            refreshTsModeBadge();
+            document.getElementById('tailscale-settings-dialog')?.close();
+            showToast(`WebVM Tailscale saved (${localStorage.getItem('gitfix_webvm_ts_mode') || 'manual'})`);
+        }
+
+        function connectWebVmTailscaleNow() {
+            const mode = localStorage.getItem('gitfix_webvm_ts_mode') || 'manual';
+            const authKey = (localStorage.getItem('gitfix_webvm_ts_key') || '').trim();
+            if (mode === 'disabled') {
+                showToast('Tailscale is Disabled — switch to Manual or Auto in settings');
+                openTailscaleSettings();
+                return;
+            }
+            const url = getWebVmUrl(true);
+            ['editor-webvm-frame', 'webvm-terminal-frame'].forEach(id => {
+                const f = document.getElementById(id);
+                if (f) f.src = url;
+            });
+            showToast(authKey ? 'Connecting WebVM via Tailscale auth key...' : 'Opened WebVM — tap Wi-Fi icon to sign in to Tailscale');
+            if (!authKey) openTailscaleSettings();
+        }
+
         function reloadWebVm(frameId = 'webvm-terminal-frame') {
             const frame = document.getElementById(frameId);
             if (!frame) return;
-            const url = frame.dataset.src || frame.src || 'https://git-fix-webvm.pages.dev';
-            frame.src = url;
+            frame.src = getWebVmUrl(false);
             showToast('Reloading live WebVM (Debian Linux)...');
         }
 
@@ -1897,7 +2009,7 @@
                 termContainer.classList.remove('hidden');
                 const frame = document.getElementById('editor-webvm-frame');
                 if (frame && !frame.getAttribute('src') && frame.dataset.src) {
-                    frame.src = frame.dataset.src;
+                    frame.src = getWebVmUrl(false);
                 }
             }
             showToast(`Editing Hub: ${mode.toUpperCase()} View Active`);
@@ -2190,6 +2302,11 @@
             applyTerminalState();
             restoreWorkspaceState();
             updateTodoStats();
+            refreshTsModeBadge();
+            if ((localStorage.getItem('gitfix_webvm_ts_mode') || 'manual') === 'auto' && (localStorage.getItem('gitfix_webvm_ts_key') || '').trim()) {
+                const drawerFrame = document.getElementById('webvm-terminal-frame');
+                if (drawerFrame) drawerFrame.src = getWebVmUrl(false);
+            }
         });
 
         window.addEventListener('resize', () => {
