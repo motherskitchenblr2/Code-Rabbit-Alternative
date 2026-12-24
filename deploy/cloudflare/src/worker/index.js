@@ -277,6 +277,61 @@ async function verifyJwt(token, secret) {
   }
 }
 
+async function ensureAdminCredsTable(env) {
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS admin_credentials (id TEXT PRIMARY KEY, username TEXT NOT NULL, pw_hash TEXT NOT NULL, pw_salt TEXT NOT NULL, iterations INTEGER NOT NULL DEFAULT 100000, updated_at TEXT NOT NULL)"
+  ).run();
+}
+
+async function pbkdf2Hex(password, saltBytes, iterations = 100000) {
+  const keyMat = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: saltBytes, iterations },
+    keyMat,
+    256
+  );
+  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function verifyAdminCreds(env, inputUser, inputPass) {
+  await ensureAdminCredsTable(env);
+  const row = await env.DB.prepare("SELECT username, pw_hash, pw_salt, iterations FROM admin_credentials WHERE id = 'admin'").first();
+  if (row) {
+    const userOk = await timingSafeEq(String(inputUser || ""), String(row.username || ""));
+    const saltBytes = b64uDecode(row.pw_salt);
+    const derived = await pbkdf2Hex(String(inputPass || ""), saltBytes, Number(row.iterations || 100000));
+    const passOk = await timingSafeEq(derived, String(row.pw_hash || ""));
+    return { ok: userOk && passOk, username: row.username, source: "d1" };
+  }
+  const fallbackUser = String(env.ADMIN_USERNAME || "admin");
+  const userOk = await timingSafeEq(String(inputUser || ""), fallbackUser);
+  const passOk = await timingSafeEq(String(inputPass || ""), String(env.ADMIN_PASSWORD || ""));
+  return { ok: userOk && passOk, username: fallbackUser, source: "env" };
+}
+
+async function syncAdminSecretToCloudflare(env, newPassword) {
+  if (!env.CF_SYNC_TOKEN || !env.CF_ACCOUNT_ID) {
+    return {
+      cf_synced: false,
+      note: "Updated in D1 (PBKDF2-SHA256). Add least-privilege CF_SYNC_TOKEN + CF_ACCOUNT_ID Worker secrets to also overwrite Cloudflare ADMIN_PASSWORD secret.",
+    };
+  }
+  const scriptName = env.CF_WORKER_NAME || "code-rabbit-backend";
+  const url = `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/workers/scripts/${scriptName}/secrets`;
+  const resp = await fetch(url, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${env.CF_SYNC_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name: "ADMIN_PASSWORD", text: newPassword, type: "secret_text" }),
+  });
+  if (!resp.ok) {
+    return { cf_synced: false, note: `D1 updated; Cloudflare secret sync returned HTTP ${resp.status}.` };
+  }
+  return { cf_synced: true, note: "Synced to Cloudflare Worker ADMIN_PASSWORD secret and D1 (PBKDF2-SHA256)." };
+}
+
 async function getAuth(request, env) {
   const hdr = request.headers.get("Authorization") || "";
   if (!hdr.startsWith("Bearer ")) return null;
@@ -337,13 +392,14 @@ export default {
             status: d1Ok ? "healthy" : "degraded",
             service: "code-rabbit-backend",
             runtime: "cloudflare-workers",
-            version: "3.4.0",
+            version: "3.5.0",
             timestamp: new Date().toISOString(),
             checks: {
               d1: d1Ok ? "connected" : "error",
               kv: Boolean(env.CODE_RABBIT_KV) ? "connected" : "missing",
               webhook_secret: env.GITHUB_WEBHOOK_SECRET ? "configured" : "not_set",
               vault_key: env.VAULT_KEY ? "configured" : "not_set",
+              cf_secret_sync: env.CF_SYNC_TOKEN && env.CF_ACCOUNT_ID ? "enabled" : "not_configured",
               auth: env.JWT_SECRET && env.ADMIN_PASSWORD ? "enabled" : "not_configured",
               admin_auth_gate: "enforced",
               login_rate_limit: "enabled",
@@ -474,9 +530,8 @@ export default {
           return json({ error: "Too many login attempts. Retry in 5 minutes." }, 429, request, env, requestId);
         }
         const body = (await readJson(request)) || {};
-        const userOk = await timingSafeEq(String(body.username || body.email || ""), String(env.ADMIN_USERNAME || "admin"));
-        const passOk = await timingSafeEq(String(body.password || ""), String(env.ADMIN_PASSWORD));
-        if (!userOk || !passOk) {
+        const check = await verifyAdminCreds(env, body.username || body.email || "", body.password || "");
+        if (!check.ok) {
           await env.CODE_RABBIT_KV.put(rlKey, String(fails + 1), { expirationTtl: 300 });
           return json({ error: "Invalid credentials" }, 401, request, env, requestId);
         }
@@ -489,7 +544,7 @@ export default {
         )
           .bind(
             sid,
-            env.ADMIN_USERNAME || "admin",
+            check.username,
             request.headers.get("CF-Connecting-IP") || "",
             (request.headers.get("User-Agent") || "").slice(0, 200),
             now.toISOString(),
@@ -497,14 +552,103 @@ export default {
           )
           .run();
         const token = await signJwt(
-          { sub: env.ADMIN_USERNAME || "admin", role: "admin", sid, exp: Math.floor(expDate.getTime() / 1000) },
+          { sub: check.username, role: "admin", sid, exp: Math.floor(expDate.getTime() / 1000) },
           env.JWT_SECRET
         );
         return json(
           {
             access_token: token,
             token_type: "bearer",
-            user: { username: env.ADMIN_USERNAME || "admin", role: "admin" },
+            user: { username: check.username, role: "admin" },
+          },
+          200,
+          request,
+          env,
+          requestId
+        );
+      }
+
+      // ---- Admin Credential Status & Rotation (current_password required + KV rate limit) ----
+      if (method === "GET" && path === "/api/v1/auth/credentials/status") {
+        await ensureAdminCredsTable(env);
+        const row = await env.DB.prepare("SELECT updated_at FROM admin_credentials WHERE id = 'admin'").first();
+        return json(
+          {
+            source: row ? "d1_pbkdf2" : "worker_secret",
+            updated_at: row?.updated_at || null,
+            cf_sync_configured: Boolean(env.CF_SYNC_TOKEN && env.CF_ACCOUNT_ID),
+          },
+          200,
+          request,
+          env,
+          requestId
+        );
+      }
+
+      if (method === "POST" && path === "/api/v1/auth/credentials") {
+        if (!env.JWT_SECRET || !env.ADMIN_PASSWORD) {
+          return json({ error: "Auth not configured on Worker" }, 503, request, env, requestId);
+        }
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        const rlKey = `rl:login:${ip}`;
+        const fails = Number((await env.CODE_RABBIT_KV.get(rlKey)) || 0);
+        if (fails >= 10) {
+          return json({ error: "Too many failed attempts. Retry in 5 minutes." }, 429, request, env, requestId);
+        }
+        const body = (await readJson(request)) || {};
+        const curUser = String(body.current_username || "").trim();
+        const curPass = String(body.current_password || "");
+        const newUser = String(body.new_username || "").trim();
+        const newPass = String(body.new_password || "");
+
+        const check = await verifyAdminCreds(env, curUser, curPass);
+        if (!check.ok) {
+          await env.CODE_RABBIT_KV.put(rlKey, String(fails + 1), { expirationTtl: 300 });
+          return json({ error: "Current Admin ID or password is incorrect" }, 401, request, env, requestId);
+        }
+        if (newUser.length < 3 || newUser.length > 64 || /\s/.test(newUser)) {
+          return json({ error: "New Admin ID must be 3-64 characters with no spaces" }, 400, request, env, requestId);
+        }
+        if (newPass.length < 12 || newPass.length > 128) {
+          return json({ error: "New password must be 12-128 characters" }, 400, request, env, requestId);
+        }
+        await env.CODE_RABBIT_KV.delete(rlKey);
+
+        const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+        const pwSalt = b64uEncode(saltBytes);
+        const pwHash = await pbkdf2Hex(newPass, saltBytes, 100000);
+        const nowIso = new Date().toISOString();
+        await ensureAdminCredsTable(env);
+        await env.DB.prepare(
+          "INSERT INTO admin_credentials (id, username, pw_hash, pw_salt, iterations, updated_at) VALUES ('admin', ?, ?, ?, 100000, ?) ON CONFLICT(id) DO UPDATE SET username = excluded.username, pw_hash = excluded.pw_hash, pw_salt = excluded.pw_salt, iterations = excluded.iterations, updated_at = excluded.updated_at"
+        )
+          .bind(newUser, pwHash, pwSalt, nowIso)
+          .run();
+
+        let sync = { cf_synced: false, note: "Updated in D1 (PBKDF2-SHA256)." };
+        try {
+          sync = await syncAdminSecretToCloudflare(env, newPass);
+        } catch {
+          sync = { cf_synced: false, note: "D1 updated; Cloudflare secret sync request failed." };
+        }
+
+        await env.DB.prepare("DELETE FROM auth_sessions").run();
+        try {
+          await ensureVaultTables(env);
+          await logVaultAudit(env, curUser || "admin", "auth.credentials.rotate", "admin", newUser, {
+            cf_synced: sync.cf_synced,
+          });
+        } catch {}
+
+        return json(
+          {
+            updated: true,
+            username: newUser,
+            auth_source: "d1_pbkdf2",
+            sessions_revoked: true,
+            cf_synced: sync.cf_synced,
+            note: sync.note,
+            updated_at: nowIso,
           },
           200,
           request,

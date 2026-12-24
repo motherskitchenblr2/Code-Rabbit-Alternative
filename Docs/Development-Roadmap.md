@@ -4,7 +4,7 @@
 > **Tagline**: *Principled AI Engineering. Verified Code, Self-Learning Memory.*  
 > **Current Stage**: **Phase 1 — Experiment & Ground Test (Completed & Live)**  
 > **Maintained By**: Axiom Engineering / AI Pair Programmer  
-> **Last Updated**: `2026-12-24 23:56 IST`
+> **Last Updated**: `2026-12-25 00:10 IST`
 
 > **Living Document Rule**: This file MUST be updated after every completed task (feature, fix, deployment, refactor, or audit) with grounded commit hashes, exact verification results, failures encountered, root causes, and open follow-ups. **Never record raw secrets, API tokens, passwords, or private keys here.**
 
@@ -40,9 +40,9 @@ flowchart LR
 | Component | Platform | Live URL / Identifier | Notes |
 | :--- | :--- | :--- | :--- |
 | Landing / Swarm WebUI / Simulator | Vercel | `https://code-rabbit-alternative.vercel.app` (`/`, `/app`, `/simulator`) | Global security headers + `COOP`/`COEP` on `/app` |
-| React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `c54f579a` (`frontend/dist`, Axiom rebrand + WebVM/MOE/ECO/Simulator) |
+| React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `386293d1` (`frontend/dist`, Axiom + `AdminCredsModal` on `/login` & `/simulator`) |
 | Sandboxed Linux VM | Cloudflare Pages | `https://git-fix-webvm.pages.dev` | Deployment `888035ad` (CheerpX, boots as `root` `uid: 0`) |
-| Edge Backend API | Cloudflare Workers | `https://code-rabbit-backend.mothers-kitchen.workers.dev` | Live `v3.4.0` (`APP_NAME="Axiom"`, dedicated `VAULT_KEY`, 7/7 `/api/self-improvement/*` live) |
+| Edge Backend API | Cloudflare Workers | `https://code-rabbit-backend.mothers-kitchen.workers.dev` | Live `v3.5.0` (`VAULT_KEY`, D1 PBKDF2 admin creds + optional `CF_SYNC_TOKEN` sync) |
 | Database | Cloudflare D1 | `git-fix-db` (`0044a1d5-5923-46a5-8856-b4deea34a36a`) | 10 core tables + lazy `moe_settings` & `moe_memory` |
 | Key-Value Store | Cloudflare KV | `CODE_RABBIT_KV` (`b090e8f7739f4196a9309116c9b2cc04`) | Login brute-force rate-limit tracking |
 | Encrypted Worker Secrets | Cloudflare Secrets | `GITHUB_WEBHOOK_SECRET`, `JWT_SECRET`, `ADMIN_PASSWORD` | Preserved via `keep_bindings: ["secret_text"]` |
@@ -152,6 +152,19 @@ flowchart LR
 - **Local Vault Storage**: Dopbase server was offline, so saved outside git at `~/.config/axiom/admin_password` (`dir 0700`, `file 0600`).
 - **Lockout Found & Cleared**: `POST /api/v1/auth/login` was rate-limited (`429`, 1 stale `rl:login:*` KV key); cleared via Cloudflare KV REST API (`200`).
 - **Next / Open Items**: Confirm live `200` login after KV cache propagation (≤60s); still rotate any previously shared CF API token and resolve Dependabot #34.
+
+### 2026-12-25 — Admin ID & Password Modal + Worker v3.5.0 Credential Rotation API
+- **Worker `v3.5.0` (`deploy/cloudflare/src/worker/index.js`, `wrangler.toml`)**:
+  - Added D1 `admin_credentials` table storing **PBKDF2-SHA256** (100,000 iterations, random 16-byte salt) password hash — never plaintext.
+  - Added `GET /api/v1/auth/credentials/status` (store source + `cf_sync_configured` boolean) and `POST /api/v1/auth/credentials` (requires `current_username` + `current_password`, KV rate-limited `10/5m → 429`, validates ID `3–64` no spaces & password `12–128`, revokes all `auth_sessions`, writes `axiom_audit_events`).
+  - Added optional Cloudflare Worker secret auto-sync (`syncAdminSecretToCloudflare`): overwrites `ADMIN_PASSWORD` secret via REST API v4 when least-privilege `CF_SYNC_TOKEN` + `CF_ACCOUNT_ID` secrets are set on the Worker; otherwise reports honest D1-only status.
+  - Updated `POST /api/v1/auth/login` to verify D1 PBKDF2 credentials first, falling back to `env.ADMIN_USERNAME`/`env.ADMIN_PASSWORD` only before first rotation.
+- **UI Modal (`frontend/src/components/AdminCredsModal.tsx`)**:
+  - Native `<dialog>` modal wired into both **`/login`** (`Login.tsx`) and **`/simulator` (`Sim` tab)** (`Simulator.tsx`). Shows live store source & CF auto-sync status, clears password inputs on close/submit, clears stale local JWTs on success.
+- **Verification**:
+  - Worker `v3.5.0` deploy: `200 success=True`; `/api/v1/health` → `v3.5.0` (`cf_secret_sync: "not_configured"`); `/api/v1/auth/credentials/status` → `200`; bad current password → `401`; cleared test KV counter.
+  - Frontend build: `tsc && vite build` OK (`2218` modules); CF Pages deploy **`386293d1`** live (`200`).
+- **Next / Open Items**: To enable automatic overwriting of Cloudflare Worker `ADMIN_PASSWORD` secret from the modal, add a least-privilege **`CF_SYNC_TOKEN`** (`Workers Scripts:Edit` only) + **`CF_ACCOUNT_ID`** as Worker secrets (kept unset by default to avoid putting a broad account token inside the Worker).
 
 ---
 

@@ -7,7 +7,7 @@ compatibility_date = "2025-12-01"
 
 [vars]
 APP_NAME = "Axiom"
-APP_VERSION = "3.4.0"
+APP_VERSION = "3.5.0"
 ADMIN_USERNAME = "admin"
 CORS_ORIGINS = "https://code-rabbit-alternative.vercel.app,https://git-fix.pages.dev,http://localhost:5173,http://localhost:3000"
 
@@ -25,3 +25,6 @@ database_id = "0044a1d5-5923-46a5-8856-b4deea34a36a"
 # - JWT_SECRET
 # - ADMIN_PASSWORD
 # - VAULT_KEY
+# Optional (for auto-syncing rotated ADMIN_PASSWORD back to CF Worker secrets):
+# - CF_SYNC_TOKEN (least-privilege Workers Scripts:Edit token)
+# - CF_ACCOUNT_ID

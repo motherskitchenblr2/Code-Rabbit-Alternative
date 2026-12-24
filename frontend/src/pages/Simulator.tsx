@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Bug, Play, ShieldCheck } from 'lucide-react'
+import AdminCredsModal from '../components/AdminCredsModal'
 
 const SAMPLES: Record<string, { label: string; code: string }> = {
   pipe: {
@@ -62,11 +63,14 @@ export default function Simulator() {
 
   return (
     <section className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-display font-bold text-white flex items-center gap-2">
-          <Bug className="w-6 h-6 text-neon-magenta" /> Axiom Live Simulator
-        </h1>
-        <p className="text-xs text-cyber-400">Real edge security inspection, PR merge gate &amp; context compression — zero mock output.</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-display font-bold text-white flex items-center gap-2">
+            <Bug className="w-6 h-6 text-neon-magenta" /> Axiom Live Simulator
+          </h1>
+          <p className="text-xs text-cyber-400">Real edge security inspection, PR merge gate &amp; context compression — zero mock output.</p>
+        </div>
+        <AdminCredsModal buttonLabel="Admin ID & Password" />
       </div>
 
       <div className="flex flex-wrap gap-2">

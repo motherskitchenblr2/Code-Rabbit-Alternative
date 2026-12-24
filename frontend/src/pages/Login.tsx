@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useAuth } from '../contexts/AuthContext'
 import { Lock, Mail, AlertCircle, Eye, EyeOff, Sparkles, Terminal } from 'lucide-react'
+import AdminCredsModal from '../components/AdminCredsModal'
 
 const loginSchema = z.object({
   email: z.string().trim().min(1, 'Enter your username or email'),
@@ -138,8 +139,11 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-cyber-700/50">
-            <p className="text-center text-cyber-400 text-sm mb-4">Demo credentials are provisioned by the deployment owner — no passwords are baked into the client.</p>
+          <div className="mt-6 pt-6 border-t border-cyber-700/50 space-y-3">
+            <p className="text-center text-cyber-400 text-xs">No passwords are baked into the client.</p>
+            <div className="flex justify-center">
+              <AdminCredsModal buttonLabel="Change Admin ID & Password" />
+            </div>
           </div>
         </div>
 
