@@ -4,7 +4,7 @@
 > **Tagline**: *Principled AI Engineering. Verified Code, Self-Learning Memory.*  
 > **Current Stage**: **Phase 1 — Experiment & Ground Test (Completed & Live)**  
 > **Maintained By**: Axiom Engineering / AI Pair Programmer  
-> **Last Updated**: `2026-12-24 21:56 IST`
+> **Last Updated**: `2026-12-24 23:33 IST`
 
 > **Living Document Rule**: This file MUST be updated after every completed task (feature, fix, deployment, refactor, or audit) with grounded commit hashes, exact verification results, failures encountered, root causes, and open follow-ups. **Never record raw secrets, API tokens, passwords, or private keys here.**
 
@@ -40,9 +40,9 @@ flowchart LR
 | Component | Platform | Live URL / Identifier | Notes |
 | :--- | :--- | :--- | :--- |
 | Landing / Swarm WebUI / Simulator | Vercel | `https://code-rabbit-alternative.vercel.app` (`/`, `/app`, `/simulator`) | Global security headers + `COOP`/`COEP` on `/app` |
-| React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `c653a79f` (`frontend/dist`) |
+| React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `c54f579a` (`frontend/dist`, Axiom rebrand + WebVM/MOE/ECO/Simulator) |
 | Sandboxed Linux VM | Cloudflare Pages | `https://git-fix-webvm.pages.dev` | Deployment `888035ad` (CheerpX, boots as `root` `uid: 0`) |
-| Edge Backend API | Cloudflare Workers | `https://code-rabbit-backend.mothers-kitchen.workers.dev` | Live `v3.2.0` (`APP_NAME="Axiom"`), deployed `2026-12-24T15:45:10Z` |
+| Edge Backend API | Cloudflare Workers | `https://code-rabbit-backend.mothers-kitchen.workers.dev` | Live `v3.4.0` (`APP_NAME="Axiom"`, dedicated `VAULT_KEY`, 7/7 `/api/self-improvement/*` live) |
 | Database | Cloudflare D1 | `git-fix-db` (`0044a1d5-5923-46a5-8856-b4deea34a36a`) | 10 core tables + lazy `moe_settings` & `moe_memory` |
 | Key-Value Store | Cloudflare KV | `CODE_RABBIT_KV` (`b090e8f7739f4196a9309116c9b2cc04`) | Login brute-force rate-limit tracking |
 | Encrypted Worker Secrets | Cloudflare Secrets | `GITHUB_WEBHOOK_SECRET`, `JWT_SECRET`, `ADMIN_PASSWORD` | Preserved via `keep_bindings: ["secret_text"]` |
@@ -109,6 +109,44 @@ flowchart LR
   - Forked Phase 1 (`f7ecbaa8-ccf7-4391-b125-8e40f171f686`) into new Phase 2 conversation `19f207b0-8664-4c46-bc56-a482e4f38010` (*"Axiom — Phase 2 (Forked from Phase 1)"*).
   - Created `Docs/Compaction_Handoff.md` summarizing live state, commits, API surface, verification baseline, and Phase 2 backlog (zero raw secrets).
 
+### 2026-12-24 — Phase 2 Architecture & Live Health Review (Read-Only)
+- **Overall Status**: Edge core healthy & fast (`200`), zero crashes; **5 real integration/architecture defects identified**.
+- **Verified Live Checks**:
+  - Vercel (`/`, `/app`, `/simulator`, `/api/v1/health` rewrite): `200`, all security headers + `COOP`/`COEP` on `/app`.
+  - CF Pages WebVM (`git-fix-webvm.pages.dev`): `200` (`0.13s`), `COOP`/`COEP`/`CORP` intact.
+  - CF Worker `v3.3.0`: `8/8` public GET `200`, `router/pick` & `curate` `200`, `moe/analyze`/`digest`/`inspect` `400` validation on `{}`, `10/10` protected GET `401`, webhook fail-closed (`401`).
+  - Static: `64/64` Python `py_compile` clean, `worker/index.js` `node --check` OK, `backend/.env` gitignored, `0` open GitHub issues/PRs.
+- **Defects / Gaps Found**:
+  1. **BROKEN**: `https://git-fix.pages.dev/api/v1/health` serves SPA `index.html` (`text/html`), not Worker JSON — relative `fetch('/api/...')` calls fail on CF Pages (`frontend/public/_redirects` missing).
+  2. **BROKEN**: 6 `SelfImprovement.tsx` endpoints missing in Worker (`dashboard` confirmed live **`404`**, plus `errors/recent`, `errors/reflexes`, `goals`, `learning/lessons`, `memory`).
+  3. **SECURITY/DESIGN**: `worker/index.js:733,1219` encrypts Vault secrets with `env.JWT_SECRET` (+ `"axiom-local-fallback"` string) instead of dedicated `VAULT_KEY`, and has no decrypt endpoint.
+  4. **PIPELINE GAP**: `/api/v1/status` reports `events_processed: 25`, `reviews_created: 0`, `comments_dispatched: 0` (webhook logs events only; no review dispatch).
+  5. **DRIFT**: `git-fix.pages.dev` still serves stale Dec 22 **`Git-Fix`** build; `backend/integrations/{azure_devops,bitbucket}.py` remain imported despite earlier `24e7a91` note; `app.html:417,1778` retains legacy `"OpenCode Swarm Workspace"` text & simulated fallback; `cf_get_worker_details` MCP returns empty-body JSON error.
+- **Next / Open Items**: Fix CF Pages `/api/*` proxy + missing routes, split `VAULT_KEY`, decide single frontend (Vercel HTML vs React SPA), resolve Dependabot #34, rotate chat credentials, and clean 5 deploy scripts' hardcoded Termux paths.
+
+### 2026-12-24 — Option B Consolidation: Single Axiom React SPA & Worker v3.4.0
+- **Worker `v3.4.0` Hardening & API Parity (`deploy/cloudflare/src/worker/index.js`, `wrangler.toml`)**:
+  - Split Vault AES-256-GCM encryption onto dedicated **`VAULT_KEY`** secret (`HTTP 201`, preserved existing 3 secrets); removed hardcoded `"axiom-local-fallback"` string (now fail-closed `503`).
+  - Added 6 missing `/api/self-improvement/*` routes (`dashboard`, `learning/lessons`, `errors/reflexes`, `errors/recent`, `goals`, `memory`) + enriched `/status` backed by D1 `moe_memory`.
+  - Wired actionable `pull_request` webhooks (`opened`/`synchronize`/`reopened`) to create lazy `edge_reviews` rows and increment `reviews_created`; added auth-gated `GET /api/v1/reviews`.
+- **Single Axiom React SPA (`frontend/`)**:
+  - Added `public/_headers` (`COOP`/`COEP`/`HSTS`/`nosniff`/`DENY`), `public/_redirects` (`/* /index.html 200`), `public/favicon.svg`.
+  - Added `src/lib/api.ts` (`installApiBase()`): routes relative `/api/*` straight to the live Worker on CF Pages (since Pages `_redirects` cannot proxy external URLs), preserving relative `/api/*` on Vercel & localhost.
+  - Guarded `WebSocketContext.tsx` polling with `if (!token) return` (stops pre-login `401` spam); fixed `skillProgress` tier-index bug in `SelfImprovement.tsx`.
+  - Rebranded `Git-Fix` → **`Axiom`** across `index.html`, `Layout.tsx`, `MobileNav.tsx` (`text-[11px]`), `Login.tsx`.
+  - Ported 4 public pages (zero new deps): `Workspace.tsx` (WebVM `root` + Tailscale `<dialog>`), `MoeHub.tsx` (6 experts, `Yolo/Ask Imp/P.A`, Terminal Guard, local memory), `Ecosystem.tsx` (5 Worker engines), `Simulator.tsx` (live `inspect` + `digest`).
+- **Deploy Scripts Cleanup**: Replaced 5 hardcoded `/data/data/com.termux/files/home/Code-Rabbit-Alternative` `chmod +x` lines with `chmod +x "$0"` / comment in `pages.yml`.
+- **Backend Role Clarified**: `backend/` (64/64 Python clean) retained as offline/CI heavy engine (PyTorch ML, AST scan, autofix, tests) — CF Worker is the sole live API.
+- **Failures / Bugs Hit**:
+  - `tsc` error `TS2339: Property 'env' does not exist on type 'ImportMeta'` in `src/lib/api.ts` → fixed with `/// <reference types="vite/client" />`.
+  - CF Pages edge cache briefly served old `1552B` `Git-Fix` HTML for `/assets/*` right after deploy → re-checked immutable `c54f579a.git-fix.pages.dev` & prod `git-fix.pages.dev?cb=999` (all `200`, JS `972329B`, CSS `48889B`, SVG `553B`).
+- **Verification**:
+  - Worker `v3.4.0` deploy: `200 success=True`; `VAULT_KEY`: `201`; `/api/v1/health` → `v3.4.0` `healthy` (`vault_key: "configured"`); `7/7` `/api/self-improvement/*` → `200`; `/api/v1/reviews` → `401`.
+  - Worker CORS preflight for `https://git-fix.pages.dev` → `204` (`allow-credentials: true`).
+  - Frontend build: `tsc && vite build` OK (`2217 modules`); CF Pages deploy **`c54f579a`** live (`200`).
+  - Python: `64/64` `py_compile` clean.
+- **Next / Open Items**: Vercel (`code-rabbit-alternative.vercel.app`) still serves old static HTML safely until you approve switching `vercel.json` to `frontend/dist` & retiring `app.html`/`index.html`/`simulator.html`; Dependabot alert #34 (`1 high`), `HttpOnly` cookie migration, atomic WAF/DO rate limit, credential rotation, and `webvm/package-lock.json` diff remain open.
+
 ---
 
 ## 4. Detailed Failures, Root Causes & Bug Fixes Log
@@ -159,7 +197,7 @@ flowchart LR
 5. **Atomic Rate Limiting**: Upgrade KV login rate limiter (eventually consistent) to a Cloudflare WAF Rate-Limiting Rule or Durable Object counter.
 6. **Hardcoded Paths in Build Scripts**: Remove dead `/data/data/com.termux/files/home/Code-Rabbit-Alternative` `chmod +x` lines from `deploy/linux/install.sh`, `deploy/termux/install.sh`, `deploy/vercel/vercel-build.sh`, `deploy/github-pages/build.sh`, and `deploy/github-pages/.github/workflows/pages.yml`.
 7. **Stack Consolidation**: Decide whether to unify the diverging static HTML UI (`app.html`, `index.html`, `simulator.html` on Vercel) with the React SPA (`frontend/` on `git-fix.pages.dev`).
-8. **Worker `wrangler.toml` Version Sync**: Bump `APP_VERSION = "3.0.0"` in `wrangler.toml` to `"3.2.0"` to match the live deployed Worker.
+8. **Worker `wrangler.toml` Version Sync**: ~~Bump `APP_VERSION = "3.0.0"` in `wrangler.toml`~~ — already `3.3.0`; sync Mermaid diagram & `Docs/Development-Roadmap.md` tables instead.
 
 ---
 

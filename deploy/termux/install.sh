@@ -466,4 +466,4 @@ main() {
 # Run main
 main "$@"
 EOF
-chmod +x /data/data/com.termux/files/home/Code-Rabbit-Alternative/deploy/termux/install.sh
+chmod +x "$0"
