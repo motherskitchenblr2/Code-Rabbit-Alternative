@@ -145,7 +145,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 sm:gap-2">
                     <span class="font-display font-black text-sm tracking-wider text-white">GIT-FIX</span>
-                    <span class="text-[9px] sm:text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40 hidden xs:inline">SWARM</span>
+                    <span class="text-[11px] sm:text-[11px] uppercase font-mono px-1.5 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40 hidden xs:inline">SWARM</span>
                 </div>
             </a>
 
@@ -153,7 +153,7 @@
             <button id="toggle-left-panel-btn" onclick="toggleLeftPanel()" class="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded bg-cyber-850 hover:bg-cyber-700 border border-cyber-700 text-xs font-mono text-slate-300 transition shrink-0" title="Toggle Swarm Roster Panel">
                 <i data-lucide="users" class="w-3.5 h-3.5 text-neon-cyan"></i>
                 <span class="hidden sm:inline">Roster</span>
-                <span id="left-panel-pin-indicator" class="text-[10px]">📌</span>
+                <span id="left-panel-pin-indicator" class="text-[11px]">📌</span>
             </button>
 
             <!-- Active Swarm Agents Live Counter (Desktop only) -->
@@ -215,7 +215,7 @@
             <button id="toggle-terminal-btn" onclick="toggleTerminal()" class="hidden md:flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-cyber-600 text-neon-cyan text-xs font-mono font-semibold transition glow-cyan shrink-0">
                 <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
                 <span>Terminal</span>
-                <span id="terminal-pin-badge" class="text-[10px] text-neon-magenta font-bold">📌</span>
+                <span id="terminal-pin-badge" class="text-[11px] text-neon-magenta font-bold">📌</span>
             </button>
 
             <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex p-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-neon-amber border border-neon-amber/40 transition shrink-0" title="Open Live WebVM (git, node, python, apt)">
@@ -230,33 +230,7 @@
         </div>
     </header>
 
-    <!-- Mobile Responsive Hub Tabs Strip (Directly Below Top Bar on < md) -->
-    <div class="md:hidden flex items-center overflow-x-auto scrollbar-thin bg-cyber-950 border-b border-cyber-800 px-2 py-1.5 gap-1.5 shrink-0 z-20">
-        <button onclick="switchHub('chat')" id="m-hub-btn-chat" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold whitespace-nowrap flex items-center gap-1 bg-cyber-800 text-neon-cyan border border-neon-cyan/40 shrink-0">
-            <i data-lucide="message-square" class="w-3 h-3"></i>
-            <span>Chat</span>
-        </button>
-        <button onclick="switchHub('editor')" id="m-hub-btn-editor" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
-            <i data-lucide="code" class="w-3 h-3"></i>
-            <span>Editor</span>
-        </button>
-        <button onclick="openMobileTerminalTab()" id="m-hub-btn-terminal" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-neon-amber hover:text-white bg-cyber-900 border border-neon-amber/40 shrink-0">
-            <i data-lucide="terminal" class="w-3 h-3"></i>
-            <span>Terminal</span>
-        </button>
-        <button onclick="switchHub('tasks')" id="m-hub-btn-tasks" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
-            <i data-lucide="check-square" class="w-3 h-3"></i>
-            <span>TODO (<span id="m-todo-badge">4</span>)</span>
-        </button>
-        <button onclick="switchHub('integrations')" id="m-hub-btn-integrations" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
-            <i data-lucide="key" class="w-3 h-3"></i>
-            <span>AI Keys</span>
-        </button>
-        <button onclick="switchHub('ollama')" id="m-hub-btn-ollama" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
-            <i data-lucide="cpu" class="w-3 h-3 text-neon-green"></i>
-            <span>Ollama</span>
-        </button>
-    </div>
+    <div id="mobile-bottom-nav-spacer" class="hidden"></div>
 
     <!-- Main Workspace Container -->
     <div class="flex-1 flex overflow-hidden relative w-full min-h-0">
@@ -288,7 +262,7 @@
 
             <!-- Agent Swarm Roster List -->
             <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
-                <div class="text-[10px] font-mono text-slate-500 uppercase tracking-wider px-1">Active Swarm Specialists</div>
+                <div class="text-[11px] font-mono text-slate-500 uppercase tracking-wider px-1">Active Swarm Specialists</div>
 
                 <!-- Agent 1: Coordinator -->
                 <div class="p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 hover:border-neon-cyan transition cursor-pointer" onclick="selectAgentTarget('coordinator')">
@@ -297,7 +271,7 @@
                             <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
                             Coordinator
                         </span>
-                        <span class="text-[10px] text-neon-cyan">Lead</span>
+                        <span class="text-[11px] text-neon-cyan">Lead</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Multi-agent task decomposition &amp; consensus arbiter.</p>
                 </div>
@@ -309,7 +283,7 @@
                             <span class="w-2 h-2 rounded-full bg-red-400"></span>
                             Security Sentinel
                         </span>
-                        <span class="text-[10px] text-red-400">Auditor</span>
+                        <span class="text-[11px] text-red-400">Auditor</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">AST taint analysis, CVE interception, secret scanning.</p>
                 </div>
@@ -321,7 +295,7 @@
                             <span class="w-2 h-2 rounded-full bg-neon-amber"></span>
                             DevOps Runner
                         </span>
-                        <span class="text-[10px] text-neon-amber">Shell</span>
+                        <span class="text-[11px] text-neon-amber">Shell</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Executes bash commands, package installs &amp; test suites.</p>
                 </div>
@@ -333,7 +307,7 @@
                             <span class="w-2 h-2 rounded-full bg-neon-magenta"></span>
                             Code Craftsman
                         </span>
-                        <span class="text-[10px] text-neon-magenta">Engineer</span>
+                        <span class="text-[11px] text-neon-magenta">Engineer</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Refactoring, bug fixes &amp; TypeScript/Python generation.</p>
                 </div>
@@ -345,7 +319,7 @@
                             <span class="w-2 h-2 rounded-full bg-purple-400"></span>
                             Test Oracle
                         </span>
-                        <span class="text-[10px] text-purple-400">QA</span>
+                        <span class="text-[11px] text-purple-400">QA</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Coverage validation, edge case &amp; regression checks.</p>
                 </div>
@@ -357,7 +331,7 @@
                             <span class="w-2 h-2 rounded-full bg-neon-green"></span>
                             Ollama Specialist
                         </span>
-                        <span class="text-[10px] text-neon-green">Local</span>
+                        <span class="text-[11px] text-neon-green">Local</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Offline private local LLM weights inference.</p>
                 </div>
@@ -423,7 +397,7 @@
                             <div class="flex items-center justify-between text-[11px]">
                                 <span class="text-neon-cyan font-bold flex items-center gap-2">
                                     <span>🧠 Coordinator Agent</span>
-                                    <span class="px-1.5 py-0.2 rounded bg-neon-cyan/10 text-[10px] text-neon-cyan">Swarm Leader</span>
+                                    <span class="px-1.5 py-0.2 rounded bg-neon-cyan/10 text-[11px] text-neon-cyan">Swarm Leader</span>
                                 </span>
                                 <span class="text-slate-500">Live Agentic Session</span>
                             </div>
@@ -467,7 +441,7 @@
                         <div id="chat-image-preview-bar" class="hidden items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cyber-900 border border-neon-cyan/40 text-xs font-mono">
                             <img id="chat-image-preview-thumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Thumbnail" class="w-7 h-7 object-cover rounded border border-cyber-700">
                             <span id="chat-image-name" class="text-slate-200 text-[11px] truncate max-w-xs font-semibold">screenshot.png</span>
-                            <span class="text-[10px] text-neon-green px-1.5 py-0.5 rounded bg-green-500/10 border border-green-500/30">Multimodal Vision</span>
+                            <span class="text-[11px] text-neon-green px-1.5 py-0.5 rounded bg-green-500/10 border border-green-500/30">Multimodal Vision</span>
                             <button type="button" onclick="clearAttachedImage()" class="ml-auto text-slate-400 hover:text-red-400 p-0.5" title="Remove attachment">✕</button>
                         </div>
 
@@ -495,7 +469,7 @@
                     </div>
 
                     <!-- Terms & Conditions Footer Bar (adds clean bottom spacing below Chat bar) -->
-                    <footer class="mt-3 pt-2.5 pb-1 border-t border-cyber-800/80 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500">
+                    <footer class="mt-3 pt-2.5 pb-1 border-t border-cyber-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
                         <span>© 2026 <strong class="text-slate-400">Git-Fix</strong> · AI Code Review Engine</span>
                         <div class="flex items-center gap-3">
                             <a href="./index.html#security" class="hover:text-neon-cyan transition">Terms &amp; Conditions</a>
@@ -555,7 +529,7 @@
 
                 <!-- Mobile File Selector Bar (Horizontal scroll on < md) -->
                 <div id="editor-mobile-files-bar" class="md:hidden flex items-center overflow-x-auto scrollbar-thin bg-cyber-950/95 border-b border-cyber-800 px-3 py-1.5 gap-1.5 shrink-0 z-10">
-                    <span class="text-[10px] uppercase font-mono text-slate-500 shrink-0">Files:</span>
+                    <span class="text-[11px] uppercase font-mono text-slate-500 shrink-0">Files:</span>
                     <button onclick="openFileInEditor('landing.html')" class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-900 border border-cyber-700 text-neon-cyan shrink-0">landing.html</button>
                     <button onclick="openFileInEditor('index.html')" class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-900 border border-cyber-800 text-slate-300 hover:text-white shrink-0">index.html</button>
                     <button onclick="openFileInEditor('backend/autofix/auth_handler.py')" class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-900 border border-cyber-800 text-red-400 hover:text-white shrink-0">auth_handler.py</button>
@@ -569,7 +543,7 @@
                 <div class="flex-1 flex overflow-hidden w-full min-w-0 min-h-0">
                     <!-- File Explorer Tree (Desktop >= md) -->
                     <div class="hidden md:block w-56 bg-cyber-950 border-r border-cyber-700/80 p-3 overflow-y-auto text-xs font-mono space-y-1 shrink-0 min-h-0">
-                        <div class="text-[10px] uppercase text-slate-500 tracking-wider mb-2">Repository Files</div>
+                        <div class="text-[11px] uppercase text-slate-500 tracking-wider mb-2">Repository Files</div>
                         <div onclick="openFileInEditor('landing.html')" class="file-item p-1.5 rounded hover:bg-cyber-800 cursor-pointer text-neon-cyan font-bold flex items-center gap-2 bg-cyber-900 border border-cyber-700">
                             <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                             <span>landing.html</span>
@@ -613,7 +587,7 @@
                                     <i data-lucide="git-pull-request" class="w-4 h-4 text-neon-magenta"></i>
                                     <span>Diff: AST Security Taint Mitigation (auth_handler.py:42)</span>
                                 </span>
-                                <span class="px-2 py-0.5 rounded bg-neon-green/10 text-neon-green border border-neon-green/30 text-[10px] font-bold">1 Deletion (-) • 1 Addition (+)</span>
+                                <span class="px-2 py-0.5 rounded bg-neon-green/10 text-neon-green border border-neon-green/30 text-[11px] font-bold">1 Deletion (-) • 1 Addition (+)</span>
                             </div>
                             <p class="text-slate-400 text-xs font-sans">Comparing original tainted SQL query execution against AST parameterized prepared statement patch.</p>
                         </div>
@@ -781,10 +755,10 @@
                             <input type="checkbox" checked onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                             <div>
                                 <span class="line-through text-slate-400">Clone and configure repository landing page</span>
-                                <div class="text-[10px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-cyan">@coordinator</strong> • Priority: High</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-cyan">@coordinator</strong> • Priority: High</div>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
                     </div>
 
                     <!-- Task Item 2 -->
@@ -793,10 +767,10 @@
                             <input type="checkbox" checked onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                             <div>
                                 <span class="line-through text-slate-400">Install Vercel MCP server and fix deployment configuration</span>
-                                <div class="text-[10px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-amber">@shell</strong> • Priority: Critical</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-amber">@shell</strong> • Priority: Critical</div>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
                     </div>
 
                     <!-- Task Item 3 -->
@@ -805,10 +779,10 @@
                             <input type="checkbox" checked onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                             <div>
                                 <span class="line-through text-slate-400">Fix banner image overlay popup and reposition telemetry bar</span>
-                                <div class="text-[10px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-magenta">@coder</strong> • Priority: Medium</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-magenta">@coder</strong> • Priority: Medium</div>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
                     </div>
 
                     <!-- Task Item 4 -->
@@ -817,10 +791,10 @@
                             <input type="checkbox" onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                             <div>
                                 <span class="text-white font-bold">OpenCode WebUI Chat, Terminal Drawer with Pin/Close &amp; Ollama Puller</span>
-                                <div class="text-[10px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@all-swarm</strong> • Priority: Urgent</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@all-swarm</strong> • Priority: Urgent</div>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40 animate-pulse">IN PROGRESS</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40 animate-pulse">IN PROGRESS</span>
                     </div>
                 </div>
             </section>
@@ -843,7 +817,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
                                 <span class="font-display font-bold text-white text-sm">OpenAI</span>
                             </div>
-                            <span id="status-openai" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-openai" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">GPT-4o, o1, GPT-4o-mini (Multimodal Vision &amp; Code)</p>
                         <input type="password" oninput="autoValidateKey('openai', this.value)" placeholder="sk-proj-..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -856,7 +830,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>
                                 <span class="font-display font-bold text-white text-sm">Anthropic Claude</span>
                             </div>
-                            <span id="status-anthropic" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-anthropic" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">Claude 3.5 Sonnet, Claude 3.7 Sonnet (Advanced Reasoning)</p>
                         <input type="password" oninput="autoValidateKey('anthropic', this.value)" placeholder="sk-ant-api03-..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -869,7 +843,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
                                 <span class="font-display font-bold text-white text-sm">DeepSeek</span>
                             </div>
-                            <span id="status-deepseek" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-deepseek" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">DeepSeek R1, DeepSeek V3 (High Efficiency Code &amp; Math)</p>
                         <input type="password" oninput="autoValidateKey('deepseek', this.value)" placeholder="sk-..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -882,7 +856,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
                                 <span class="font-display font-bold text-white text-sm">Google Gemini</span>
                             </div>
-                            <span id="status-gemini" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-gemini" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">Gemini 2.0 Flash, Gemini 1.5 Pro (2M Context Window)</p>
                         <input type="password" oninput="autoValidateKey('gemini', this.value)" placeholder="AIzaSy..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -895,7 +869,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
                                 <span class="font-display font-bold text-white text-sm">Groq LPU</span>
                             </div>
-                            <span id="status-groq" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-groq" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">Llama 3.3 70B @ 800 tokens/sec</p>
                         <input type="password" oninput="autoValidateKey('groq', this.value)" placeholder="gsk_..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -908,7 +882,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-neon-cyan"></span>
                                 <span class="font-display font-bold text-white text-sm">OpenRouter</span>
                             </div>
-                            <span id="status-openrouter" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-openrouter" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">Unified API routing across 200+ global models</p>
                         <input type="password" oninput="autoValidateKey('openrouter', this.value)" placeholder="sk-or-v1-..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -944,27 +918,27 @@
                 <!-- Hardware & Inference Speedometer Telemetry Grid -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 font-mono text-xs">
                     <div class="bg-cyber-950 border border-cyber-700/80 rounded-xl p-3.5">
-                        <div class="text-[10px] uppercase text-slate-500">VRAM Allocation</div>
-                        <div class="text-base font-bold text-neon-cyan mt-0.5">4.8 GB <span class="text-[10px] text-slate-400 font-normal">/ 16 GB</span></div>
-                        <div class="text-[10px] text-neon-green mt-1 flex items-center gap-1">
+                        <div class="text-[11px] uppercase text-slate-500">VRAM Allocation</div>
+                        <div class="text-base font-bold text-neon-cyan mt-0.5">4.8 GB <span class="text-[11px] text-slate-400 font-normal">/ 16 GB</span></div>
+                        <div class="text-[11px] text-neon-green mt-1 flex items-center gap-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-neon-green"></span>
                             <span>Unified Memory</span>
                         </div>
                     </div>
                     <div class="bg-cyber-950 border border-cyber-700/80 rounded-xl p-3.5">
-                        <div class="text-[10px] uppercase text-slate-500">Inference Speed</div>
-                        <div class="text-base font-bold text-neon-green mt-0.5">42.8 <span class="text-[10px] text-slate-400 font-normal">tok/s</span></div>
-                        <div class="text-[10px] text-slate-400 mt-1">Evaluated 380 tokens</div>
+                        <div class="text-[11px] uppercase text-slate-500">Inference Speed</div>
+                        <div class="text-base font-bold text-neon-green mt-0.5">42.8 <span class="text-[11px] text-slate-400 font-normal">tok/s</span></div>
+                        <div class="text-[11px] text-slate-400 mt-1">Evaluated 380 tokens</div>
                     </div>
                     <div class="bg-cyber-950 border border-cyber-700/80 rounded-xl p-3.5">
-                        <div class="text-[10px] uppercase text-slate-500">Quantization</div>
+                        <div class="text-[11px] uppercase text-slate-500">Quantization</div>
                         <div class="text-base font-bold text-neon-amber mt-0.5">Q4_K_M</div>
-                        <div class="text-[10px] text-slate-400 mt-1">GGUF Fast Shards</div>
+                        <div class="text-[11px] text-slate-400 mt-1">GGUF Fast Shards</div>
                     </div>
                     <div class="bg-cyber-950 border border-cyber-700/80 rounded-xl p-3.5">
-                        <div class="text-[10px] uppercase text-slate-500">Engine Backend</div>
+                        <div class="text-[11px] uppercase text-slate-500">Engine Backend</div>
                         <div class="text-base font-bold text-neon-magenta mt-0.5">llama.cpp</div>
-                        <div class="text-[10px] text-slate-400 mt-1">Metal / AVX-512</div>
+                        <div class="text-[11px] text-slate-400 mt-1">Metal / AVX-512</div>
                     </div>
                 </div>
 
@@ -1001,7 +975,7 @@
                         <div class="w-full bg-cyber-950 h-2 rounded-full overflow-hidden border border-cyber-800">
                             <div id="ollama-pull-bar" class="bg-gradient-to-r from-neon-cyan to-neon-green h-full rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
-                        <div id="ollama-pull-speed" class="text-[10px] text-slate-400 flex items-center justify-between">
+                        <div id="ollama-pull-speed" class="text-[11px] text-slate-400 flex items-center justify-between">
                             <span>Layers: sha256:7f9201...</span>
                             <span>Speed: 38.4 MB/s</span>
                         </div>
@@ -1122,6 +1096,74 @@
         </div>
     </div>
 
+    <!-- Mobile Native Bottom Thumb-Zone Navigation Bar (Enterprise App Shell) -->
+    <nav aria-label="Mobile navigation" class="md:hidden shrink-0 bg-cyber-950/98 border-t border-cyber-700/90 grid grid-cols-5 z-30" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+        <button onclick="switchHub('chat')" id="m-hub-btn-chat" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono font-bold text-neon-cyan bg-cyber-800/60 border-t-2 border-neon-cyan">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+            <span>Chat</span>
+        </button>
+        <button onclick="switchHub('editor')" id="m-hub-btn-editor" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono text-slate-400 border-t-2 border-transparent">
+            <i data-lucide="code" class="w-4 h-4"></i>
+            <span>Editor</span>
+        </button>
+        <button onclick="openMobileTerminalTab()" id="m-hub-btn-terminal" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono text-neon-amber border-t-2 border-transparent">
+            <i data-lucide="terminal" class="w-4 h-4"></i>
+            <span>Terminal</span>
+        </button>
+        <button onclick="switchHub('tasks')" id="m-hub-btn-tasks" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono text-slate-400 border-t-2 border-transparent">
+            <i data-lucide="check-square" class="w-4 h-4"></i>
+            <span>TODO (<span id="m-todo-badge">4</span>)</span>
+        </button>
+        <button onclick="document.getElementById('mobile-actions-sheet').showModal()" id="m-hub-btn-more" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono text-slate-400 border-t-2 border-transparent" aria-label="More actions and settings">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>More</span>
+        </button>
+    </nav>
+
+    <!-- Native HTML <dialog> Bottom Sheet Modal for Mobile Actions & Settings -->
+    <dialog id="mobile-actions-sheet" onclick="if(event.target===this)this.close()" class="w-full max-w-md rounded-t-2xl md:rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm m-auto mb-0 md:mb-auto">
+        <div class="p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2.5">
+                <span class="font-display font-bold text-sm text-white">Workspace Menu</span>
+                <button onclick="this.closest('dialog').close()" class="min-w-[40px] min-h-[40px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300 flex items-center justify-center" aria-label="Close menu">✕</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                <button onclick="this.closest('dialog').close(); switchHub('integrations')" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-cyan flex items-center gap-2 text-left">
+                    <i data-lucide="key" class="w-4 h-4 text-neon-cyan"></i><span>AI Keys</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); switchHub('ollama')" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-green flex items-center gap-2 text-left">
+                    <i data-lucide="cpu" class="w-4 h-4 text-neon-green"></i><span>Ollama</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); openPrModal()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-cyan flex items-center gap-2 text-left">
+                    <i data-lucide="git-pull-request" class="w-4 h-4 text-neon-cyan"></i><span>Import PR</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); exportAuditReport()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-green flex items-center gap-2 text-left">
+                    <i data-lucide="file-text" class="w-4 h-4 text-neon-green"></i><span>Audit Report</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); exportGitPatch()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-magenta flex items-center gap-2 text-left">
+                    <i data-lucide="file-diff" class="w-4 h-4 text-neon-magenta"></i><span>Git Patch</span>
+                </button>
+                <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-amber flex items-center gap-2 text-neon-amber">
+                    <i data-lucide="external-link" class="w-4 h-4"></i><span>WebVM Full</span>
+                </a>
+                <a href="./index.html" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 flex items-center gap-2">
+                    <i data-lucide="home" class="w-4 h-4 text-slate-300"></i><span>Landing</span>
+                </a>
+                <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 flex items-center gap-2">
+                    <i data-lucide="github" class="w-4 h-4 text-slate-300"></i><span>GitHub</span>
+                </a>
+            </div>
+            <div class="pt-2 border-t border-cyber-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <span>© 2026 Git-Fix</span>
+                <div class="flex items-center gap-3">
+                    <a href="./index.html#security" class="hover:text-neon-cyan">Terms</a>
+                    <a href="./index.html#security" class="hover:text-neon-cyan">Privacy</a>
+                    <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-neon-cyan">MIT</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
     <!-- Interactive Script -->
     <script>
         // Initialize Lucide Icons
@@ -1153,8 +1195,8 @@
                 btn.classList.add('text-slate-400');
             });
             document.querySelectorAll('.m-hub-btn').forEach(btn => {
-                btn.classList.remove('bg-cyber-800', 'text-neon-cyan', 'border-neon-cyan/40');
-                btn.classList.add('bg-cyber-900', 'text-slate-400', 'border-cyber-800');
+                btn.classList.remove('bg-cyber-800/60', 'bg-cyber-800', 'text-neon-cyan', 'text-neon-amber', 'border-neon-cyan', 'border-neon-amber', 'border-neon-cyan/40', 'font-bold');
+                btn.classList.add('text-slate-400', 'border-transparent');
             });
 
             const activeView = document.getElementById(`hub-${hubName}`);
@@ -1169,8 +1211,8 @@
                 activeBtn.classList.add('bg-cyber-750', 'text-neon-cyan', 'border', 'border-neon-cyan/40');
             }
             if (activeMobileBtn) {
-                activeMobileBtn.classList.remove('bg-cyber-900', 'text-slate-400', 'border-cyber-800');
-                activeMobileBtn.classList.add('bg-cyber-800', 'text-neon-cyan', 'border-neon-cyan/40');
+                activeMobileBtn.classList.remove('text-slate-400', 'border-transparent');
+                activeMobileBtn.classList.add('bg-cyber-800/60', 'text-neon-cyan', 'border-neon-cyan', 'font-bold');
             }
 
             if (hubName === 'editor') {
@@ -1185,13 +1227,13 @@
             switchHub('editor');
             setEditorView('terminal');
             document.querySelectorAll('.m-hub-btn').forEach(btn => {
-                btn.classList.remove('bg-cyber-800', 'text-neon-cyan', 'border-neon-cyan/40');
-                btn.classList.add('bg-cyber-900', 'text-slate-400', 'border-cyber-800');
+                btn.classList.remove('bg-cyber-800/60', 'bg-cyber-800', 'text-neon-cyan', 'border-neon-cyan', 'border-neon-cyan/40', 'font-bold');
+                btn.classList.add('text-slate-400', 'border-transparent');
             });
             const mTerm = document.getElementById('m-hub-btn-terminal');
             if (mTerm) {
-                mTerm.classList.remove('bg-cyber-900', 'text-slate-400', 'border-cyber-800');
-                mTerm.classList.add('bg-cyber-800', 'text-neon-amber', 'border-neon-amber/60');
+                mTerm.classList.remove('text-slate-400', 'border-transparent');
+                mTerm.classList.add('bg-cyber-800/60', 'text-neon-amber', 'border-neon-amber', 'font-bold');
             }
         }
 
@@ -1477,7 +1519,7 @@
                 imageHtml = `
                     <div class="mb-2">
                         <img src="${currentAttachedImage.dataUrl}" alt="Attached screenshot" class="max-w-xs max-h-48 rounded-lg border border-neon-cyan/40 shadow-md">
-                        <div class="text-[10px] text-neon-cyan mt-1 flex items-center gap-1 font-mono">
+                        <div class="text-[11px] text-neon-cyan mt-1 flex items-center gap-1 font-mono">
                             <i data-lucide="image" class="w-3 h-3"></i>
                             <span>${escapeHtml(currentAttachedImage.name)} (${escapeHtml(currentAttachedImage.size)})</span>
                         </div>
@@ -1487,7 +1529,7 @@
 
             msgDiv.innerHTML = `
                 <div class="bg-cyber-850 border border-cyber-700 rounded-xl p-3.5 text-white shadow-md text-xs font-mono">
-                    <div class="text-[10px] text-neon-cyan font-bold mb-1">USER DISPATCH:</div>
+                    <div class="text-[11px] text-neon-cyan font-bold mb-1">USER DISPATCH:</div>
                     ${imageHtml}
                     <p>${escapeHtml(text)}</p>
                 </div>
@@ -1520,7 +1562,7 @@
                         <div class="flex items-center justify-between text-xs font-mono">
                             <span class="text-neon-amber font-bold flex items-center gap-1.5">
                                 <span>DevOps &amp; Shell Agent</span>
-                                <span class="px-1.5 py-0.2 rounded bg-neon-amber/15 text-[10px]">Command Runner</span>
+                                <span class="px-1.5 py-0.2 rounded bg-neon-amber/15 text-[11px]">Command Runner</span>
                             </span>
                             <span class="text-neon-green font-bold">EXIT CODE 0</span>
                         </div>
@@ -1556,7 +1598,7 @@
                         <div class="flex items-center justify-between text-xs font-mono">
                             <span class="text-neon-cyan font-bold flex items-center gap-1.5">
                                 <span>Swarm Coordinator // Consensus</span>
-                                <span class="px-1.5 py-0.2 rounded bg-neon-cyan/15 text-[10px]">Confidence 0.98</span>
+                                <span class="px-1.5 py-0.2 rounded bg-neon-cyan/15 text-[11px]">Confidence 0.98</span>
                             </span>
                             <span class="text-slate-500">Latency: 310ms</span>
                         </div>
@@ -1567,9 +1609,9 @@
                                 <span class="flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
                                     <span class="font-bold text-neon-cyan">DeepSeek-R1 Swarm Thought Stream</span>
-                                    <span class="text-[10px] text-slate-500">(3.4s • 312 tokens)</span>
+                                    <span class="text-[11px] text-slate-500">(3.4s • 312 tokens)</span>
                                 </span>
-                                <span class="text-[10px] text-slate-400 font-bold uppercase transition-transform group-open:rotate-180">▼</span>
+                                <span class="text-[11px] text-slate-400 font-bold uppercase transition-transform group-open:rotate-180">▼</span>
                             </summary>
                             <div class="mt-2.5 pt-2 border-t border-cyber-800 text-slate-300 font-sans space-y-1.5 leading-relaxed text-[11px]">
                                 <p class="text-slate-400 italic">1. Evaluating AST AST-Taint-Tree for taint propagation sinks in target module...</p>
@@ -1701,10 +1743,10 @@
                     <input type="checkbox" onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                     <div>
                         <span class="text-white font-bold">${escapeHtml(title)}</span>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@${agent}</strong> • Priority: High</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@${agent}</strong> • Priority: High</div>
                     </div>
                 </div>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-yellow-500/10 text-neon-amber border border-yellow-500/30">PENDING</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-yellow-500/10 text-neon-amber border border-yellow-500/30">PENDING</span>
             `;
             list.appendChild(item);
             input.value = '';
@@ -1721,17 +1763,17 @@
             clearTimeout(validationTimeouts[provider]);
             const badge = document.getElementById(`status-${provider}`);
             if (!key || key.length < 6) {
-                badge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700";
+                badge.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700";
                 badge.textContent = "Not Tested";
                 return;
             }
 
-            badge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-yellow-500/20 text-neon-amber border border-yellow-500/40 animate-pulse";
+            badge.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-yellow-500/20 text-neon-amber border border-yellow-500/40 animate-pulse";
             badge.textContent = "Validating...";
 
             // Debounced simulated probe API call to provider endpoint
             validationTimeouts[provider] = setTimeout(() => {
-                badge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-green-500/20 text-neon-green border border-green-500/40 font-bold";
+                badge.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-green-500/20 text-neon-green border border-green-500/40 font-bold";
                 badge.textContent = "● Valid & Active (94ms)";
                 showToast(`[${provider.toUpperCase()}] API Key verified and active!`);
             }, 600);
@@ -1981,7 +2023,7 @@
                     cb.parentElement.querySelector('span').classList.add('line-through', 'text-slate-400');
                     const badge = cb.closest('.p-4').querySelector('span:last-child');
                     if (badge) {
-                        badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30";
+                        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30";
                         badge.textContent = "COMPLETED";
                     }
                     updateTodoStats();
@@ -2038,7 +2080,7 @@
                             <div class="flex items-center justify-between">
                                 <span class="text-neon-cyan font-bold flex items-center gap-1.5">
                                     <span>GitHub PR Ingestion Engine</span>
-                                    <span class="px-1.5 py-0.2 rounded bg-neon-cyan/15 text-[10px]">Octokit Live</span>
+                                    <span class="px-1.5 py-0.2 rounded bg-neon-cyan/15 text-[11px]">Octokit Live</span>
                                 </span>
                                 <span class="text-neon-green font-bold">STATUS: AUDITED</span>
                             </div>
@@ -2132,7 +2174,7 @@
                                 checkboxes[i].parentElement.querySelector('span').classList.add('line-through', 'text-slate-400');
                                 const badge = checkboxes[i].closest('.p-4').querySelector('span:last-child');
                                 if (badge) {
-                                    badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30";
+                                    badge.className = "text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30";
                                     badge.textContent = "COMPLETED";
                                 }
                             }
