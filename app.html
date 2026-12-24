@@ -211,8 +211,8 @@
                 <span class="hidden xl:inline">Patch</span>
             </button>
 
-            <!-- Terminal Drawer Trigger -->
-            <button id="toggle-terminal-btn" onclick="toggleTerminal()" class="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-cyber-600 text-neon-cyan text-xs font-mono font-semibold transition glow-cyan shrink-0">
+            <!-- Terminal Drawer Trigger (Desktop only; mobile uses dedicated Terminal tab) -->
+            <button id="toggle-terminal-btn" onclick="toggleTerminal()" class="hidden md:flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-cyber-600 text-neon-cyan text-xs font-mono font-semibold transition glow-cyan shrink-0">
                 <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
                 <span>Terminal</span>
                 <span id="terminal-pin-badge" class="text-[10px] text-neon-magenta font-bold">📌</span>
@@ -239,6 +239,10 @@
         <button onclick="switchHub('editor')" id="m-hub-btn-editor" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
             <i data-lucide="code" class="w-3 h-3"></i>
             <span>Editor</span>
+        </button>
+        <button onclick="openMobileTerminalTab()" id="m-hub-btn-terminal" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-neon-amber hover:text-white bg-cyber-900 border border-neon-amber/40 shrink-0">
+            <i data-lucide="terminal" class="w-3 h-3"></i>
+            <span>Terminal</span>
         </button>
         <button onclick="switchHub('tasks')" id="m-hub-btn-tasks" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
             <i data-lucide="check-square" class="w-3 h-3"></i>
@@ -489,6 +493,16 @@
                             </div>
                         </form>
                     </div>
+
+                    <!-- Terms & Conditions Footer Bar (adds clean bottom spacing below Chat bar) -->
+                    <footer class="mt-3 pt-2.5 pb-1 border-t border-cyber-800/80 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500">
+                        <span>© 2026 <strong class="text-slate-400">Git-Fix</strong> · AI Code Review Engine</span>
+                        <div class="flex items-center gap-3">
+                            <a href="./index.html#security" class="hover:text-neon-cyan transition">Terms &amp; Conditions</a>
+                            <a href="./index.html#security" class="hover:text-neon-cyan transition">Privacy</a>
+                            <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-neon-cyan transition">MIT License</a>
+                        </div>
+                    </footer>
                 </div>
             </section>
 
@@ -1050,7 +1064,7 @@
         <!-- ========================================================================= -->
         <!-- TERMINAL DRAWER (Can be docked at Bottom or Right side; has 📌 & ❌)      -->
         <!-- ========================================================================= -->
-        <div id="terminal-drawer" class="terminal-bottom absolute bottom-0 left-0 right-0 h-52 sm:h-60 md:h-64 bg-cyber-950 border-t border-cyber-700/80 flex flex-col z-40 transition-all duration-300 shadow-2xl">
+        <div id="terminal-drawer" class="terminal-bottom hidden md:flex absolute bottom-0 left-0 right-0 h-52 sm:h-60 md:h-64 bg-cyber-950 border-t border-cyber-700/80 flex-col z-40 transition-all duration-300 shadow-2xl">
             <!-- Terminal Header Controls -->
             <div class="h-9 bg-cyber-900 border-b border-cyber-700/80 px-2 sm:px-4 flex items-center justify-between text-xs font-mono overflow-x-auto scrollbar-thin">
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -1166,6 +1180,21 @@
             showToast(`Opened ${hubName.toUpperCase()} Hub`);
         }
 
+        function openMobileTerminalTab() {
+            if (typeof closeTerminal === 'function') closeTerminal();
+            switchHub('editor');
+            setEditorView('terminal');
+            document.querySelectorAll('.m-hub-btn').forEach(btn => {
+                btn.classList.remove('bg-cyber-800', 'text-neon-cyan', 'border-neon-cyan/40');
+                btn.classList.add('bg-cyber-900', 'text-slate-400', 'border-cyber-800');
+            });
+            const mTerm = document.getElementById('m-hub-btn-terminal');
+            if (mTerm) {
+                mTerm.classList.remove('bg-cyber-900', 'text-slate-400', 'border-cyber-800');
+                mTerm.classList.add('bg-cyber-800', 'text-neon-amber', 'border-neon-amber/60');
+            }
+        }
+
         // =========================================================================
         // LEFT PANEL CONTROLS (📌 PIN & ❌ CLOSE)
         // =========================================================================
@@ -1264,9 +1293,9 @@
             const drawer = document.getElementById('terminal-drawer');
             if (!drawer) return;
             if (terminalDockPosition === 'bottom') {
-                drawer.className = `terminal-bottom absolute bottom-0 left-0 right-0 ${terminalHeights[terminalSizeState].bottomClass} bg-cyber-950 border-t border-cyber-700/80 flex flex-col z-40 transition-all duration-300 shadow-2xl`;
+                drawer.className = `terminal-bottom hidden md:flex absolute bottom-0 left-0 right-0 ${terminalHeights[terminalSizeState].bottomClass} bg-cyber-950 border-t border-cyber-700/80 flex-col z-40 transition-all duration-300 shadow-2xl`;
             } else {
-                drawer.className = "terminal-right absolute top-0 right-0 bottom-0 w-full sm:w-96 max-w-full bg-cyber-950 border-l border-cyber-700/80 flex flex-col z-40 transition-all duration-300 shadow-2xl";
+                drawer.className = "terminal-right hidden md:flex absolute top-0 right-0 bottom-0 w-full sm:w-96 max-w-full bg-cyber-950 border-l border-cyber-700/80 flex-col z-40 transition-all duration-300 shadow-2xl";
             }
         }
 
