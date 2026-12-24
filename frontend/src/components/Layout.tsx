@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Outlet, NavLink } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useTheme } from '../contexts/ThemeContext'
 import { useAuth } from '../contexts/AuthContext'
 import { useWebSocket } from '../contexts/WebSocketContext'
@@ -40,7 +40,31 @@ export default function Layout() {
   const { theme, toggleTheme } = useTheme()
   const { user, logout } = useAuth()
   const { isConnected } = useWebSocket()
+  const navigate = useNavigate()
   const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!userMenuOpen) return
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as Node
+      if (
+        (!menuRef.current || !menuRef.current.contains(target)) &&
+        (!mobileMenuRef.current || !mobileMenuRef.current.contains(target))
+      ) {
+        setUserMenuOpen(false)
+      }
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
+  }, [userMenuOpen])
+
+  const handleLogout = () => {
+    setUserMenuOpen(false)
+    logout()
+    navigate('/login', { replace: true })
+  }
 
   return (
     <div className="min-h-screen bg-cyber-900 flex flex-col">
@@ -113,9 +137,10 @@ export default function Layout() {
                   Sign In
                 </NavLink>
               ) : (
-              <div className="relative">
+              <div className="relative" ref={menuRef}>
                 <button
-                  onClick={() => setUserMenuOpen(!userMenuOpen)}
+                  type="button"
+                  onClick={() => setUserMenuOpen((v) => !v)}
                   className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyber-800/50 border border-cyber-700/50 hover:bg-cyber-700/50 hover:border-neon-magenta/50 transition-all duration-200 min-h-[44px] cursor-pointer"
                   aria-label="User menu"
                 >
@@ -127,9 +152,7 @@ export default function Layout() {
                 </button>
 
                 {userMenuOpen && (
-                  <>
-                    <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)} />
-                    <div className="absolute right-0 mt-2 w-56 z-50 card-cyber-glow py-2 animate-in fade-in zoom-in-95 duration-200">
+                  <div className="absolute right-0 mt-2 w-56 z-50 card-cyber-glow py-2 animate-in fade-in zoom-in-95 duration-200">
                       <div className="px-4 py-3 border-b border-cyber-700/50">
                         <p className="font-medium text-cyber-100">{user?.username}</p>
                         <p className="text-xs text-cyber-400 font-mono">{user?.email}</p>
@@ -144,14 +167,14 @@ export default function Layout() {
                         Settings
                       </NavLink>
                       <button
-                        onClick={() => { logout(); setUserMenuOpen(false); }}
+                        type="button"
+                        onClick={handleLogout}
                         className="flex items-center gap-2 w-full px-4 py-3 text-red-400 hover:text-red-300 hover:bg-cyber-800/50 transition-colors min-h-[44px] cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
                         Logout
                       </button>
-                    </div>
-                  </>
+                  </div>
                 )}
               </div>
               )}
@@ -181,33 +204,41 @@ export default function Layout() {
             >
               {theme === 'dark' ? <Sun className="w-5 h-5 text-neon-amber" /> : <Moon className="w-5 h-5 text-neon-cyan" />}
             </button>
-            <div className="relative">
+            {!user ? (
+              <NavLink
+                to="/login"
+                className="min-h-[44px] px-3 rounded-lg bg-neon-magenta/15 border border-neon-magenta/40 text-neon-magenta text-xs font-mono flex items-center"
+              >
+                Sign In
+              </NavLink>
+            ) : (
+            <div className="relative" ref={mobileMenuRef}>
               <button
-                onClick={() => setUserMenuOpen(!userMenuOpen)}
+                type="button"
+                onClick={() => setUserMenuOpen((v) => !v)}
                 className="w-9 h-9 rounded-full bg-gradient-to-tr from-neon-magenta to-neon-cyan flex items-center justify-center text-cyber-900 font-bold text-sm min-h-[44px] min-w-[44px] cursor-pointer"
                 aria-label="User menu"
               >
                 {user?.username?.charAt(0).toUpperCase() || 'U'}
               </button>
               {userMenuOpen && (
-                <>
-                  <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-48 z-50 card-cyber-glow py-2 animate-in fade-in zoom-in-95 duration-200">
+                <div className="absolute right-0 mt-2 w-48 z-50 card-cyber-glow py-2 animate-in fade-in zoom-in-95 duration-200">
                     <div className="px-4 py-3 border-b border-cyber-700/50">
                       <p className="font-medium text-cyber-100 text-sm">{user?.username}</p>
-                      <span className="badge-cyber bg-cyber-700 text-cyber-300 capitalize mt-1 inline-block text-[10px]">{user?.role}</span>
+                      <span className="badge-cyber bg-cyber-700 text-cyber-300 capitalize mt-1 inline-block text-[11px]">{user?.role}</span>
                     </div>
                     <button
-                      onClick={() => { logout(); setUserMenuOpen(false); }}
+                      type="button"
+                      onClick={handleLogout}
                       className="flex items-center gap-2 w-full px-4 py-3 text-red-400 hover:text-red-300 hover:bg-cyber-800/50 transition-colors min-h-[44px] cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                       Logout
                     </button>
-                  </div>
-                </>
+                </div>
               )}
             </div>
+            )}
           </div>
         </div>
       </header>

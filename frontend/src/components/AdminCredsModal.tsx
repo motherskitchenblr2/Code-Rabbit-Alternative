@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { KeyRound, ShieldCheck, X } from 'lucide-react'
+import { useAuth } from '../contexts/AuthContext'
 
 interface Props {
   buttonLabel?: string
@@ -18,6 +19,7 @@ export default function AdminCredsModal({
   buttonClassName = 'min-h-[44px] px-3.5 rounded-lg bg-cyber-800 hover:bg-cyber-700 border border-neon-cyan/40 text-neon-cyan text-xs font-mono flex items-center gap-1.5 cursor-pointer',
   onUpdated,
 }: Props) {
+  const { logout } = useAuth()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [status, setStatus] = useState<CredStatus | null>(null)
   const [curUser, setCurUser] = useState('')
@@ -70,9 +72,8 @@ export default function AdminCredsModal({
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
-      // Clear local session tokens since Worker revoked all old sessions
-      localStorage.removeItem('access_token')
-      localStorage.removeItem('refresh_token')
+      // Sync React auth state & clear local tokens since Worker revoked all old sessions
+      logout()
       setCurPass('')
       setNewPass('')
       setConfirmPass('')

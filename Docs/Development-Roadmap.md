@@ -4,7 +4,7 @@
 > **Tagline**: *Principled AI Engineering. Verified Code, Self-Learning Memory.*  
 > **Current Stage**: **Phase 1 — Experiment & Ground Test (Completed & Live)**  
 > **Maintained By**: Axiom Engineering / AI Pair Programmer  
-> **Last Updated**: `2026-12-25 00:10 IST`
+> **Last Updated**: `2026-12-25 00:21 IST`
 
 > **Living Document Rule**: This file MUST be updated after every completed task (feature, fix, deployment, refactor, or audit) with grounded commit hashes, exact verification results, failures encountered, root causes, and open follow-ups. **Never record raw secrets, API tokens, passwords, or private keys here.**
 
@@ -40,7 +40,7 @@ flowchart LR
 | Component | Platform | Live URL / Identifier | Notes |
 | :--- | :--- | :--- | :--- |
 | Landing / Swarm WebUI / Simulator | Vercel | `https://code-rabbit-alternative.vercel.app` (`/`, `/app`, `/simulator`) | Global security headers + `COOP`/`COEP` on `/app` |
-| React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `386293d1` (`frontend/dist`, Axiom + `AdminCredsModal` on `/login` & `/simulator`) |
+| React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `e265d8d1` (`frontend/dist`, Axiom + `AdminCredsModal` + logout/auth-me fixes) |
 | Sandboxed Linux VM | Cloudflare Pages | `https://git-fix-webvm.pages.dev` | Deployment `888035ad` (CheerpX, boots as `root` `uid: 0`) |
 | Edge Backend API | Cloudflare Workers | `https://code-rabbit-backend.mothers-kitchen.workers.dev` | Live `v3.5.0` (`VAULT_KEY`, D1 PBKDF2 admin creds + optional `CF_SYNC_TOKEN` sync) |
 | Database | Cloudflare D1 | `git-fix-db` (`0044a1d5-5923-46a5-8856-b4deea34a36a`) | 10 core tables + lazy `moe_settings` & `moe_memory` |
@@ -165,6 +165,15 @@ flowchart LR
   - Worker `v3.5.0` deploy: `200 success=True`; `/api/v1/health` → `v3.5.0` (`cf_secret_sync: "not_configured"`); `/api/v1/auth/credentials/status` → `200`; bad current password → `401`; cleared test KV counter.
   - Frontend build: `tsc && vite build` OK (`2218` modules); CF Pages deploy **`386293d1`** live (`200`).
 - **Next / Open Items**: To enable automatic overwriting of Cloudflare Worker `ADMIN_PASSWORD` secret from the modal, add a least-privilege **`CF_SYNC_TOKEN`** (`Workers Scripts:Edit` only) + **`CF_ACCOUNT_ID`** as Worker secrets (kept unset by default to avoid putting a broad account token inside the Worker).
+
+### 2026-12-25 — Fix Logout Flow & Mobile Header Auth State (4 Stacked Bugs)
+- **Root Causes Found**:
+  1. `AdminCredsModal.tsx`: wiped `localStorage` without calling `logout()`, leaving React `AuthContext.user` stale in memory.
+  2. `Layout.tsx` mobile header: always rendered the user avatar (`U`) even when `user === null` (missing `Sign In` guard).
+  3. `Layout.tsx`: `Logout` never navigated to `/login`, and `<div className="fixed inset-0 z-40">` inside the `backdrop-blur` sticky header intercepted mobile taps → replaced with `pointerdown` outside-click refs + `navigate('/login', { replace: true })`.
+  4. `AuthContext.tsx`: `/api/v1/auth/me` returned `{ user: { username, role } }`, while client ran `setUser(userData)` instead of `setUser(data?.user ?? data)` + added best-effort server session revoke on `logout()`.
+- **Verification**: `tsc && vite build` OK (`2218` modules); CF Pages deploy **`e265d8d1`** live (`200`).
+- **Next / Open Items**: Hard-refresh `git-fix.pages.dev` on mobile if cached; Dependabot #34, optional `CF_SYNC_TOKEN`, Vercel cutover, and CF API token rotation remain open.
 
 ---
 
