@@ -86,7 +86,7 @@ flowchart LR
 - **`638493f`**: Rebranded entire ecosystem from `Code-Rabbit-Alternative` / `Git-Fix` to **`Axiom`** (*"Principled AI Engineering. Verified Code, Self-Learning Memory."*) across 7 files (`index.html`, `app.html`, `simulator.html`, `wrangler.toml`, `worker/index.js`, `deploy/cloudflare/README.md`, `SECURITY_AUDIT.md`). Preserved live GitHub URLs, Vercel domain, Worker name, `CORS_ORIGINS`, `CODE_RABBIT_KV`, `localStorage` keys, and `.coderabbit.yaml` filename to avoid breaking production.
 - **`f6e23ed`**: Deep `/security-audit` & fixes across 6 files (see Section 5). Verified `10/10` Worker security assertions, Python `py_compile`, `vercel.json` JSON validation, HTML JS syntax, and `0` `target="_blank"` links missing `rel="noopener noreferrer"`.
 - **Live Worker Deployment (`2026-12-24 21:15 IST`)**: Deployed `code-rabbit-backend` **`v3.2.0`** (`HTTP 200`, `success: true`, `modified_on: 2026-12-24T15:45:10.774523Z`) via Cloudflare REST API v4 using MCP token, preserving all 9 bindings. Live verification: `/api/v1/health` → `v3.2.0` `healthy`, `/api/v1/moe/persona` → `Axiom MOE Principal Full-Stack Agent`, `/api/self-improvement/status` → `active` (`d1`, `ask_imp`), all 5 private routes → `HTTP 401`, Vercel `/app` → all security headers live.
-- **`32aca7a` (Axiom repo)**: Created `Doc/Development-Roadmap.md` and saved Section 5 permanent update rule in `AGENTS.md`.
+- **`32aca7a` (Axiom repo)**: Created `Docs/Development-Roadmap.md` and saved Section 5 permanent update rule in `AGENTS.md`.
 - **`0d44059` (`webvm` repo)**: Committed & pushed `config_public_terminal.js` (`uid: 0`, `gid: 0`, `HOME=/root`, `USER=root`) and `static/_headers` (`COOP`, `COEP`, `CORP`, `nosniff`, `Referrer-Policy`). Skipped unrelated 19-line `package-lock.json` diff.
 - **Standalone Ecosystem Integration — Worker `v3.3.0` & Swarm WebUI Hub (5 Engines, Zero External Repo Links)**:
   - Cloned & inspected 5 compact repos (`git-ctx` 55 KB, `github-guardian` 622 KB, `second-brain-os` 1.1 MB, `SkillSpector` 7.6 MB, `dopbase` 24 MB) and fetched `OmniRoute`'s core free-tier configs (`4.4 KB` via API — aborted full 1.19 GB clone to avoid bloat!).
@@ -107,7 +107,7 @@ flowchart LR
     - Configs: `vercel.json`, `frontend/package.json`, `worker/index.js` valid.
 - **Session Fork & Handoff (`2026-12-24 21:56 IST`)**:
   - Forked Phase 1 (`f7ecbaa8-ccf7-4391-b125-8e40f171f686`) into new Phase 2 conversation `19f207b0-8664-4c46-bc56-a482e4f38010` (*"Axiom — Phase 2 (Forked from Phase 1)"*).
-  - Created `Doc/Compaction_Handoff.md` summarizing live state, commits, API surface, verification baseline, and Phase 2 backlog (zero raw secrets).
+  - Created `Docs/Compaction_Handoff.md` summarizing live state, commits, API surface, verification baseline, and Phase 2 backlog (zero raw secrets).
 
 ---
 

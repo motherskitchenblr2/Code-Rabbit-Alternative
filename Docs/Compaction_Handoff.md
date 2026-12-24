@@ -11,14 +11,14 @@
 
 ## 1. Quick-Start Context for Incoming Agent
 
-1. Read `Doc/Development-Roadmap.md` for full chronological history, root causes, and security audit details.
+1. Read `Docs/Development-Roadmap.md` for full chronological history, root causes, and security audit details.
 2. **Primary Repo (Termux/Debian)**: `/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/rootfs/root/Code-Rabbit-Alternative` (`origin/main` at **`4d843c0`**, synced `0/0`).
 3. **Companion WebVM Repo**: `/data/data/com.termux/files/home/webvm` (`origin/main` at **`0d44059`**, synced `0/0`, unrelated 19-line unstaged `package-lock.json` diff left untouched).
 4. **Cloudflare Deployment Method**: `wrangler` fails on Termux Android ARM64 (`Unsupported platform`). Deploy Worker scripts via **Cloudflare REST API v4** in Python using `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` from `~/.gemini/config/mcp_config.json` (`mcpServers.cloudflare.env`, never echo values!). Always include `"keep_bindings": ["secret_text"]` in `metadata` so Worker secrets remain intact.
 5. **Standing Rules (`AGENTS.md`)**:
    - Respond in concise bullet points (**AI Guide V4**); put critical caveats under `### <u>Important Note!</u>`.
    - Include the **URLs** footer after every task involving a deployed app, backend, or repo.
-   - Update **`Doc/Development-Roadmap.md`** after every completed task (grounded commits, failures, fixes, exact verification).
+   - Update **`Docs/Development-Roadmap.md`** after every completed task (grounded commits, failures, fixes, exact verification).
    - Never print raw secrets; delete any temporary cloned repos immediately after integrating.
 
 ---
@@ -55,7 +55,7 @@
 | `a763c2b` | 6-expert **MOE Principal Agent** + synced **`Yolo / Ask Imp / P.A`** policy + Self-Learning Memory + Terminal Guard |
 | `638493f` | Ecosystem rebrand to **Axiom** (preserving live URLs, repo slug, Worker/KV bindings & `.coderabbit.yaml` filename) |
 | `f6e23ed` | Deep `/security-audit` fixes (fail-closed webhook HMAC, auth-gated `/events` & `/github/repos`, DOM XSS fix, `weights_only=True` `torch.load`, attachment traversal guard, `isSafeHttpUrl`, `timingSafeEq` username, `128 KB` JSON cap, Vercel global headers, `rel="noopener noreferrer"`) |
-| `32aca7a`, `4317a33` | Created `Doc/Development-Roadmap.md` + standing update rule in `AGENTS.md` |
+| `32aca7a`, `4317a33` | Created `Docs/Development-Roadmap.md` + standing update rule in `AGENTS.md` |
 | `0d44059` (`webvm`) | Pushed `root` boot config (`config_public_terminal.js`) & `static/_headers` |
 | `aa82b23` | Worker `v3.3.0` + `app.html` `ECO` Hub: integrated **5 standalone engines** (zero external repo links): Router (`OmniRoute`), Digest (`git-ctx`), Inspect + Merge Gate (`SkillSpector` + `github-guardian`), Vault & Audit Ledger (`dopbase`), Read-only Curator (`second-brain-os`). Deleted all cloned debris (`scratch/eco_src`). |
 | `4d843c0` | Fixed `SyntaxError` in `backend/autofix/manager.py:131-152` (`64/64` Python clean) + full live verification sweep |
@@ -99,5 +99,5 @@
 
 - **Axiom Repo**: `https://github.com/motherskitchenblr2/Code-Rabbit-Alternative`
 - **WebVM Repo**: `https://github.com/motherskitchenblr2/webvm`
-- **Roadmap**: `https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/Doc/Development-Roadmap.md`
-- **This Handoff**: `https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/Doc/Compaction_Handoff.md`
+- **Roadmap**: `https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/Docs/Development-Roadmap.md`
+- **This Handoff**: `https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/Docs/Compaction_Handoff.md`
