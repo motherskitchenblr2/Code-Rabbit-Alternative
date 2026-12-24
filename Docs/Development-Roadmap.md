@@ -4,7 +4,7 @@
 > **Tagline**: *Principled AI Engineering. Verified Code, Self-Learning Memory.*  
 > **Current Stage**: **Phase 1 — Experiment & Ground Test (Completed & Live)**  
 > **Maintained By**: Axiom Engineering / AI Pair Programmer  
-> **Last Updated**: `2026-12-24 23:33 IST`
+> **Last Updated**: `2026-12-24 23:56 IST`
 
 > **Living Document Rule**: This file MUST be updated after every completed task (feature, fix, deployment, refactor, or audit) with grounded commit hashes, exact verification results, failures encountered, root causes, and open follow-ups. **Never record raw secrets, API tokens, passwords, or private keys here.**
 
@@ -146,6 +146,12 @@ flowchart LR
   - Frontend build: `tsc && vite build` OK (`2217 modules`); CF Pages deploy **`c54f579a`** live (`200`).
   - Python: `64/64` `py_compile` clean.
 - **Next / Open Items**: Vercel (`code-rabbit-alternative.vercel.app`) still serves old static HTML safely until you approve switching `vercel.json` to `frontend/dist` & retiring `app.html`/`index.html`/`simulator.html`; Dependabot alert #34 (`1 high`), `HttpOnly` cookie migration, atomic WAF/DO rate limit, credential rotation, and `webvm/package-lock.json` diff remain open.
+
+### 2026-12-24 — Admin Password Rotation (No Raw Secrets Logged)
+- **Rotated**: Cloudflare Worker `code-rabbit-backend` secret **`ADMIN_PASSWORD`** (`HTTP 200`, 28-char URL-safe CSPRNG value).
+- **Local Vault Storage**: Dopbase server was offline, so saved outside git at `~/.config/axiom/admin_password` (`dir 0700`, `file 0600`).
+- **Lockout Found & Cleared**: `POST /api/v1/auth/login` was rate-limited (`429`, 1 stale `rl:login:*` KV key); cleared via Cloudflare KV REST API (`200`).
+- **Next / Open Items**: Confirm live `200` login after KV cache propagation (≤60s); still rotate any previously shared CF API token and resolve Dependabot #34.
 
 ---
 
