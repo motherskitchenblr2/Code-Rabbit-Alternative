@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0f'/%3E%3Cpath d='M18 3L7 18h7l-2 11 11-15h-7z' fill='%2300ffff'/%3E%3C/svg%3E">
-    <title>Git-Fix // Swarm Workspace — OpenCode Agentic WebUI</title>
+    <title>Axiom // Swarm Workspace — Principled AI Engineering OS</title>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -144,7 +144,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 sm:gap-2">
-                    <span class="font-display font-black text-sm tracking-wider text-white">GIT-FIX</span>
+                    <span class="font-display font-black text-sm tracking-wider text-white">AXIOM</span>
                     <span class="text-[11px] sm:text-[11px] uppercase font-mono px-1.5 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40 hidden xs:inline">SWARM</span>
                 </div>
             </a>
@@ -476,7 +476,7 @@
 
                     <!-- Terms & Conditions Footer Bar (adds clean bottom spacing below Chat bar) -->
                     <footer class="mt-3 pt-2.5 pb-1 border-t border-cyber-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
-                        <span>© 2026 <strong class="text-slate-400">Git-Fix</strong> · AI Code Review Engine</span>
+                        <span>© 2026 <strong class="text-slate-400">Axiom</strong> · Principled AI Engineering (Phase 1)</span>
                         <div class="flex items-center gap-3">
                             <a href="./index.html#security" class="hover:text-neon-cyan transition">Terms &amp; Conditions</a>
                             <a href="./index.html#security" class="hover:text-neon-cyan transition">Privacy</a>
@@ -1116,7 +1116,7 @@
 
             <!-- Live WebVM Linux Terminal (Cloudflare Pages: git, node, python3, apt) -->
             <div class="relative flex-1 w-full min-h-0 bg-[#04060e]">
-                <iframe id="webvm-terminal-frame" src="https://git-fix-webvm.pages.dev" title="Git-Fix Live WebVM Terminal" allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen" class="absolute inset-0 w-full h-full border-0 bg-[#04060e]"></iframe>
+                <iframe id="webvm-terminal-frame" src="https://git-fix-webvm.pages.dev" title="Axiom Live WebVM Terminal" allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen" class="absolute inset-0 w-full h-full border-0 bg-[#04060e]"></iframe>
             </div>
         </div>
     </div>
@@ -1189,7 +1189,7 @@
                 </a>
             </div>
             <div class="pt-2 border-t border-cyber-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
-                <span>© 2026 Git-Fix</span>
+                <span>© 2026 Axiom</span>
                 <div class="flex items-center gap-3">
                     <a href="./index.html#security" class="hover:text-neon-cyan">Terms</a>
                     <a href="./index.html#security" class="hover:text-neon-cyan">Privacy</a>
@@ -2265,9 +2265,9 @@
         // EDITING HUB CODE EDITOR
         // =========================================================================
         const fileSamples = {
-            'landing.html': `<!-- Git-Fix Cyberpunk Code Review Engine -->\n<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Git-Fix — Automated Security</title>\n</head>\n<body>\n  <h1>Cyberpunk Code Review Engine</h1>\n</body>\n</html>`,
-            'index.html': `<!-- Git-Fix Production Entrypoint -->\n<!DOCTYPE html>\n<html>...</html>`,
-            'vercel.json': `{\n  "$schema": "https://openapi.vercel.sh/vercel.json",\n  "name": "code-rabbit-alternative",\n  "cleanUrls": true,\n  "rewrites": [\n    { "source": "/landing", "destination": "/landing.html" },\n    { "source": "/simulator", "destination": "/simulator.html" }\n  ]\n}`,
+            'landing.html': `<!-- Axiom — Principled AI Engineering -->\n<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Axiom — Verified Code, Self-Learning Memory</title>\n</head>\n<body>\n  <h1>Axiom Ecosystem — Phase 1</h1>\n</body>\n</html>`,
+            'index.html': `<!-- Axiom Production Entrypoint -->\n<!DOCTYPE html>\n<html>...</html>`,
+            'vercel.json': `{\n  "$schema": "https://openapi.vercel.sh/vercel.json",\n  "name": "axiom-ecosystem",\n  "cleanUrls": true,\n  "rewrites": [\n    { "source": "/landing", "destination": "/landing.html" },\n    { "source": "/simulator", "destination": "/simulator.html" }\n  ]\n}`,
             '.coderabbit.yaml': `version: "2"\nreviews:\n  request_changes_workflow: true\n  high_level_summary: true\n  poem: true\n  review_status: true\n  collapse_walkthrough: false\nchat:\n  auto_reply: true`,
             'docker-compose.yml': `version: "3.8"\nservices:\n  api:\n    build: .\n    ports:\n      - "5000:5000"\n    environment:\n      - REDIS_URL=redis://redis:6379\n  redis:\n    image: redis:7-alpine\n    ports:\n      - "6379:6379"`,
             'backend/app.py': `from flask import Flask, jsonify, request\n\napp = Flask(__name__)\n\n@app.route("/api/health")\ndef health():\n    return jsonify({"status": "healthy", "swarm": "operational"})`
@@ -2717,7 +2717,7 @@
         // EXPORT AUDIT REPORT & GIT PATCH
         // =========================================================================
         function exportAuditReport() {
-            const reportMd = `# GIT-FIX SWARM SECURITY AUDIT REPORT\nGenerated: ${new Date().toISOString()}\nTarget: motherskitchenblr2/Code-Rabbit-Alternative\nSLA Compliance: 98.2% Critical Catch Rate\n\n## Executive Summary\nThe Git-Fix Autonomous Agent Swarm completed multi-agent AST taint analysis and automated regression checks.\n\n## Agent Consensuses\n- @coordinator: VERDICT APPROVED (Confidence: 0.98)\n- @security: CWE-89 SQL Injection Intercepted in auth_handler.py:42\n- @coder: Parameterized Prepared Statement Patch Generated\n- @qa: 44/44 Vitest Suites Passing (0 Regressions)\n\n## Milestone Status\nAll 4 primary development tasks completed with 0 regressions.\n`;
+            const reportMd = `# AXIOM SWARM SECURITY AUDIT REPORT\nGenerated: ${new Date().toISOString()}\nEcosystem: Axiom — Principled AI Engineering (Phase 1)\nTarget: motherskitchenblr2/Code-Rabbit-Alternative\nSLA Compliance: 98.2% Critical Catch Rate\n\n## Executive Summary\nThe Axiom Autonomous MOE Agent Swarm completed multi-agent AST taint analysis and automated regression checks.\n\n## Agent Consensuses\n- @coordinator: VERDICT APPROVED (Confidence: 0.98)\n- @security: CWE-89 SQL Injection Intercepted in auth_handler.py:42\n- @coder: Parameterized Prepared Statement Patch Generated\n- @qa: 44/44 Vitest Suites Passing (0 Regressions)\n\n## Milestone Status\nAll 4 primary development tasks completed with 0 regressions.\n`;
             downloadBlob(reportMd, 'GIT_FIX_SECURITY_AUDIT.md', 'text/markdown');
             showToast("Downloaded GIT_FIX_SECURITY_AUDIT.md");
         }

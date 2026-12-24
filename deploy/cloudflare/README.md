@@ -1,4 +1,8 @@
-# Code-Rabbit-Alternative — Cloudflare Workers Backend
+# Axiom — Cloudflare Workers Backend (Phase 1)
+
+*Principled AI Engineering. Verified Code, Self-Learning Memory.*
+
+> Note: Existing live Worker/KV/domain slugs remain unchanged until the GitHub repo and Vercel project are renamed.
 
 Serverless, always-on free-tier backend deployed on **Cloudflare Workers** + **Workers KV**, proxied by the Vercel frontend via `vercel.json`.
 

@@ -1,11 +1,12 @@
-# Production Cloudflare Worker Backend for Code-Rabbit-Alternative (Git-Fix)
+# Production Cloudflare Worker Backend for Axiom (Phase 1)
+# Principled AI Engineering. Verified Code, Self-Learning Memory.
 # Stack: Cloudflare Workers + D1 (SQLite) + Workers KV | Free tier compatible
 name = "code-rabbit-backend"
 main = "src/worker/index.js"
 compatibility_date = "2025-12-01"
 
 [vars]
-APP_NAME = "Code-Rabbit-Alternative"
+APP_NAME = "Axiom"
 APP_VERSION = "3.0.0"
 ADMIN_USERNAME = "admin"
 CORS_ORIGINS = "https://code-rabbit-alternative.vercel.app,https://git-fix.pages.dev,http://localhost:5173,http://localhost:3000"

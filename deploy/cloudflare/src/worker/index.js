@@ -1,4 +1,5 @@
-// Production Cloudflare Worker Backend for Code-Rabbit-Alternative (Git-Fix)
+// Production Cloudflare Worker Backend for Axiom (Phase 1)
+// Principled AI Engineering. Verified Code, Self-Learning Memory.
 // Runtime: Cloudflare Workers + D1 (SQLite) + Workers KV | Zero npm dependencies.
 
 const DEFAULT_ORIGINS = [
@@ -107,7 +108,7 @@ function analyzeWithMoe(input, mode, memories = []) {
   if (!advisories.length) advisories.push("Low blast radius: safe to iterate; log any unexpected behavior to MOE memory so future runs avoid repeating it.");
 
   return {
-    persona: "MOE Principal Full-Stack Agent",
+    persona: "Axiom MOE Principal Full-Stack Agent",
     mode: policy,
     risk,
     gate,
@@ -563,7 +564,7 @@ export default {
       if (method === "GET" && path === "/api/v1/moe/persona") {
         return json(
           {
-            persona: "MOE Principal Full-Stack Agent",
+            persona: "Axiom MOE Principal Full-Stack Agent",
             memory_backend: "cloudflare-d1",
             experts: MOE_EXPERTS,
             policies: Object.values(MOE_POLICIES),
