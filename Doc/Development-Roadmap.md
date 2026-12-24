@@ -1,0 +1,150 @@
+# Axiom — Development Roadmap & Engineering Log
+
+> **Ecosystem**: **Axiom** (*formerly Code-Rabbit-Alternative / Git-Fix*)  
+> **Tagline**: *Principled AI Engineering. Verified Code, Self-Learning Memory.*  
+> **Current Stage**: **Phase 1 — Experiment & Ground Test (Completed & Live)**  
+> **Maintained By**: Axiom Engineering / AI Pair Programmer  
+> **Last Updated**: `2026-12-24 21:20 IST`
+
+> **Living Document Rule**: This file MUST be updated after every completed task (feature, fix, deployment, refactor, or audit) with grounded commit hashes, exact verification results, failures encountered, root causes, and open follow-ups. **Never record raw secrets, API tokens, passwords, or private keys here.**
+
+---
+
+## 1. Multi-Phase Ecosystem Roadmap
+
+| Phase | Scope | Status |
+| :--- | :--- | :--- |
+| **Phase 1** | **Ground Test & Foundation**: Serverless Cloudflare Worker + D1 + KV backend, React SPA & static HTML frontends, real sandboxed WebVM (`root`), Tailscale connectivity controls, 6-expert MOE Agent with `Yolo / Ask Imp / P.A` policy + D1 Self-Learning Memory, Axiom rebrand, security audit & hardening. | **DONE (Live)** |
+| **Phase 2** | *Pending user brief* (Suggested hardening backlog included in Section 6) | Planned |
+| **Phase 3** | *Pending user brief* | Planned |
+| **Phase 4** | *Pending user brief* | Planned |
+| **Phase 5** | *Pending user brief* | Planned |
+
+---
+
+## 2. Live Architecture & Infrastructure Map
+
+```mermaid
+flowchart LR
+    U[User Browser / Mobile] --> V[Vercel: /, /app, /simulator]
+    U --> P[CF Pages: git-fix.pages.dev React SPA]
+    U --> VM[CF Pages: git-fix-webvm.pages.dev Debian root]
+    V -->|/api/* rewrite| W[CF Worker: code-rabbit-backend v3.2.0]
+    P -->|/api/* proxy| W
+    W --> D1[(CF D1: git-fix-db)]
+    W --> KV[(CF KV: CODE_RABBIT_KV)]
+    GH[GitHub Webhooks HMAC-SHA256] --> W
+    VM -.->|BrowserPod Edge or Tailscale #authKey| NET[External Internet / Packages]
+```
+
+| Component | Platform | Live URL / Identifier | Notes |
+| :--- | :--- | :--- | :--- |
+| Landing / Swarm WebUI / Simulator | Vercel | `https://code-rabbit-alternative.vercel.app` (`/`, `/app`, `/simulator`) | Global security headers + `COOP`/`COEP` on `/app` |
+| React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `c653a79f` (`frontend/dist`) |
+| Sandboxed Linux VM | Cloudflare Pages | `https://git-fix-webvm.pages.dev` | Deployment `888035ad` (CheerpX, boots as `root` `uid: 0`) |
+| Edge Backend API | Cloudflare Workers | `https://code-rabbit-backend.mothers-kitchen.workers.dev` | Live `v3.2.0` (`APP_NAME="Axiom"`), deployed `2026-12-24T15:45:10Z` |
+| Database | Cloudflare D1 | `git-fix-db` (`0044a1d5-5923-46a5-8856-b4deea34a36a`) | 10 core tables + lazy `moe_settings` & `moe_memory` |
+| Key-Value Store | Cloudflare KV | `CODE_RABBIT_KV` (`b090e8f7739f4196a9309116c9b2cc04`) | Login brute-force rate-limit tracking |
+| Encrypted Worker Secrets | Cloudflare Secrets | `GITHUB_WEBHOOK_SECRET`, `JWT_SECRET`, `ADMIN_PASSWORD` | Preserved via `keep_bindings: ["secret_text"]` |
+| Source Repositories | GitHub | `motherskitchenblr2/Code-Rabbit-Alternative` · `motherskitchenblr2/webvm` | Slugs preserved until formal repo/domain rename |
+
+---
+
+## 3. Complete Chronological Development Log
+
+### 2026-12-19 — Initial Cleanup & Build Stabilization
+- **`fbdb92b`** (`frontend/package-lock.json`): Resolved remaining `node-semver` vulnerability via `npm audit fix --legacy-peer-deps`.
+- **`24e7a91`** (Ponytail audit): Removed over-engineered unused integrations (`azure_devops.py`, `bitbucket.py`, trimmed `gitlab.py` / `base.py`) and duplicate `landing.html` (`-1,724` lines).
+- **`82246bf` & `2577c86`**: Added ESLint flat config (`frontend/eslint.config.js`) and fixed lockfile so `npm run build` and `npm run lint` pass cleanly.
+
+### 2026-12-20 — Infrastructure Pivot: Tunnel → Fresh Serverless Cloudflare Worker
+- **`d6287e7`**: Initial Cloudflare Tunnel deployment config (`config.yml`, `start-backend.sh`).
+- **Decommissioned mistaken route**: Removed `api.mediahustles.online` DNS CNAME, deleted `gitfix-backend` tunnel (`b3e01c7e-3161-4f0b-9e89-a50d0f1b01fd`), removed `/root/.cloudflared/`, `/tmp/cloudflared*`, stopped stale Waitress process (port `5002`).
+- **`622aff0`**: Replaced tunnel architecture with a fresh zero-dependency **Cloudflare Workers** backend (`deploy/cloudflare/src/worker/index.js`). Deleted legacy `build.sh`, `config.yml`, `start-backend.sh`, and `index.ts`.
+- **`9ba872e`**: Fixed first half of `/simulator` freeze (premature `</script>` tag at line 1340, mismatched sample keys/IDs `usefree` / `sample-btn-deser`, and dead `localhost:5000` fetch).
+
+### 2026-12-22 — Backend v3.0.0, Frozen Simulator Fix & Repo Hygiene
+- **`b8f4e6b`**: Upgraded Worker backend to **`v3.0.0`** with **D1 SQLite** persistence (10 tables: `events`, `providers`, `mcp_servers`, `tokens`, `webhooks`, `agent_sessions`, `scans`, `api_keys`, `auth_sessions`, `stats`), **KV** binding, JWT auth, HMAC-SHA256 webhook verification, and React SPA API parity.
+- **`af546b8`**: Fixed second half of `/simulator` freeze by moving `.neon-overlay` from `<body>` to `::after` pseudo-element.
+- **`1682008`**: Removed broken symlink `Landing.html`, orphan script `fix_checkout.py`, and 5 zero-import dependencies (`axios`, `zustand`, `date-fns`, `clsx`, `tailwind-merge`) from `frontend/package.json`.
+- **Cloudflare Pages React SPA deploy**: Built `frontend/dist` (`tsc && vite build`, 2212 modules, exit `0`) and deployed via Direct Upload API v4 to `https://git-fix.pages.dev` (`c653a79f`) with `_redirects` and `_headers`.
+
+### 2026-12-23 — Frontend Audit, Header Fixes & Real WebVM Integration
+- **`dd96305` & `009e255`**: Added inline SVG favicons to `index.html`, `app.html`, `simulator.html`; added `.catch()` to clipboard promises; fixed broken `<img src="">` in `app.html`; eliminated 1280px horizontal header overflow on `/` and `/app`.
+- **WebVM deployment**: Cloned `motherskitchenblr2/webvm`, configured `config_public_terminal.js` to boot as **`root` (`uid: 0, gid: 0, HOME=/root, USER=root, cwd: "/root"`)** so `apt` runs cleanly, added `static/_headers` (`COOP: same-origin`, `COEP: require-corp`, `CORP: cross-origin`), deployed to `https://git-fix-webvm.pages.dev` (`888035ad`).
+- **`0a2e697`**: Added WebVM links and `/webvm` rewrite in `vercel.json`.
+- **`c572157`**: Replaced dummy `#terminal-stdout` drawer in Swarm Chat and added 4th **Terminal** tab in Editing Hub; enabled `COOP: same-origin` and `COEP: credentialless` for `/app` in `vercel.json`.
+
+### 2026-12-24 — Mobile Enterprise UI, Phase 1 Auth Gate, Tailscale, MOE Agent, Axiom Rebrand & Deep Security Audit
+- **`cdedc6a` & `08813a4`**: Fixed collapsed WebVM iframe (`0px` / `150px` → `551px` on mobile) by restoring `flex` in `switchHub()` and wrapping iframes in `relative flex-1 min-h-0` + `absolute inset-0`.
+- **`6fbe00d`**: Worker **`v3.1.0`** — enforced JWT auth gate (`401`) on `/api/v1/admin/*`, `/api/v1/integrations/*`, `/api/v1/agents/sessions*`, and `POST .../scan`; added KV-backed login rate limiting (`10` fails / `5 min` / IP → `429`); enabled `HEAD /api/v1/health`.
+- **`a3c37a8`**: Added Terms & Conditions footer bar with spacing below Swarm Chat input, dedicated mobile `#m-hub-btn-terminal` tab, and hid `#terminal-drawer` / top toggle below `md`.
+- **`73c2ba8`**: Enterprise mobile UI upgrade — fixed bottom thumb-zone tab bar (`Chat · Editor · Terminal · TODO · More`, `52px`), native `<dialog id="mobile-actions-sheet">`, `44px` tap targets, upgraded tiny `9px/10px` text to `11px` (`tinyTextNodes: 0`), fixed `/simulator` mobile horizontal overflow (`812px` → `492px`).
+- **`c6d4aae`**: Replaced hardcoded fake `"ephemeral container"` chat runner output with honest WebVM launcher card (`Copy Command` using XSS-safe `data-cmd` + `Open Real WebVM →`); added sticky mobile CTA bar on `index.html`.
+- **`4111f36`**: Added **WebVM Tailscale Settings** native `<dialog id="tailscale-settings-dialog">` (**Manual / Auto / Disable** modes, `authKey` password field, optional Headscale `controlUrl`, localStorage-only storage) + 1-click **`Connect TS`** button + `#ts-mode-badge`. Fixed `setEditorView('terminal')` and `DOMContentLoaded` to call `getWebVmUrl(false)` and `refreshTsModeBadge()` so **Auto** mode activates on initial load.
+- **`a763c2b`**: Built **MOE Principal Full-Stack Agent** (6 experts: `ARCH`, `CODE`, `SEC`, `OPS`, `QA`, `MEM`) with unified **`Yolo | Ask Imp | P.A`** policy toggle synced across Header, Swarm Chat, Editing Hub Terminal toolbar, Desktop Terminal Drawer, Mobile `More` sheet, and Auto-Fix. Added native `<dialog id="moe-settings-dialog">`, `<dialog id="moe-approval-dialog">`, `<dialog id="terminal-guard-dialog">`, and **Self-Learning Memory** (local `localStorage` + optional Cloudflare D1 sync via lazy-created `moe_settings` & `moe_memory` tables). Upgraded Worker to **`v3.2.0`** (`+748/-39` lines). Verified `node --check` + `5/5` Worker MOE assertions.
+- **`638493f`**: Rebranded entire ecosystem from `Code-Rabbit-Alternative` / `Git-Fix` to **`Axiom`** (*"Principled AI Engineering. Verified Code, Self-Learning Memory."*) across 7 files (`index.html`, `app.html`, `simulator.html`, `wrangler.toml`, `worker/index.js`, `deploy/cloudflare/README.md`, `SECURITY_AUDIT.md`). Preserved live GitHub URLs, Vercel domain, Worker name, `CORS_ORIGINS`, `CODE_RABBIT_KV`, `localStorage` keys, and `.coderabbit.yaml` filename to avoid breaking production.
+- **`f6e23ed`**: Deep `/security-audit` & fixes across 6 files (see Section 5). Verified `10/10` Worker security assertions, Python `py_compile`, `vercel.json` JSON validation, HTML JS syntax, and `0` `target="_blank"` links missing `rel="noopener noreferrer"`.
+- **Live Worker Deployment (`2026-12-24 21:15 IST`)**: Deployed `code-rabbit-backend` **`v3.2.0`** (`HTTP 200`, `success: true`, `modified_on: 2026-12-24T15:45:10.774523Z`) via Cloudflare REST API v4 using MCP token, preserving all 9 bindings. Live verification: `/api/v1/health` → `v3.2.0` `healthy`, `/api/v1/moe/persona` → `Axiom MOE Principal Full-Stack Agent`, `/api/self-improvement/status` → `active` (`d1`, `ask_imp`), all 5 private routes → `HTTP 401`, Vercel `/app` → all security headers live.
+
+---
+
+## 4. Detailed Failures, Root Causes & Bug Fixes Log
+
+| # | Area / Symptom | Root Cause | Resolution & Fix | Verification |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Wrong Cloudflare Tunnel (`api.mediahustles.online → 127.0.0.1:500`) | Pre-existing tunnel config belonged to another project | Deleted tunnel, CNAME, local creds & Waitress process; built fresh serverless Worker (`622aff0`) | Tunnel gone; Worker live |
+| 2 | `wrangler` failed on Termux (`Unsupported platform: android arm64 LE`) | `workerd` binary lacks Android ARM64 build | Switched to direct Cloudflare REST API v4 uploads via Python `urllib` (zero npm deps) | Worker `v3.2.0` & Pages deployed (`HTTP 200`) |
+| 3 | `/tmp/live_sim.html: Permission denied` | Termux `/tmp` is non-writable by app UID | Used conversation scratch directory (`.../brain/<id>/scratch/`) | Scripts wrote & ran cleanly |
+| 4 | `cloudflared` DNS error on `[::1]:53` | Termux DNS resolver path mismatch | Ran inside Debian proot (later tunnel removed entirely) | Resolved |
+| 5 | `pkill -f "cloudflared"` killed its own shell | Pattern matched the running subshell command line | Used bracket trick (`[c]loudflared` / `[w]aitress`) | Process stopped cleanly |
+| 6 | `/simulator` page completely frozen | **2 stacked bugs**: (1) premature `</script>` at line 1340 left lines 1341–1699 as raw text; (2) `.neon-overlay` applied `position: fixed; pointer-events: none` on `<body>` | Fixed script tag & sample IDs (`9ba872e`), moved `.neon-overlay` to `::after` (`af546b8`) | Verified interactive in headless Chromium |
+| 7 | Embedded WebVM iframe height `0px` / `150px` on mobile | `switchHub()` removed `hidden` without adding `flex`; iframe lacked absolute fill wrapper | Added `flex` toggle in `switchHub()` + `relative flex-1 min-h-0` / `absolute inset-0` (`cdedc6a`, `08813a4`) | Mobile iframe rendered at `551px` |
+| 8 | `apt upgrade` → `Permission denied` inside WebVM | `config_public_terminal.js` booted CheerpX as `user` (`uid: 1000`); plus user browser cached old build | Switched image config to `uid: 0, gid: 0, HOME=/root, USER=root` (`888035ad`); provided Android Chrome hard-refresh steps | Live `git-fix-webvm.pages.dev` boots as `root` |
+| 9 | WebVM `apt` stuck at `0% [Working]` with Networking modal | CheerpX cannot open raw browser TCP/UDP sockets directly; Cloudflare Worker cannot act as a raw TCP/UDP relay | Integrated **BrowserPod Edge** guidance + **Tailscale/Headscale** 1-click connect & settings dialog (`4111f36`) | Live on `/app` |
+| 10 | Chat `/run pip install` printed `"ephemeral container"` | Hardcoded fake mock string in `app.html:getSimulatedCommandOutput()` | Replaced with honest card containing XSS-safe `data-cmd` **Copy Command** + **Open Real WebVM →** (`c6d4aae`) | Live on `/app` |
+| 11 | `app.html` Tailscale `Auto` mode didn't connect on first open | `setEditorView('terminal')` used `frame.dataset.src` directly instead of `getWebVmUrl(false)`; `DOMContentLoaded` never called `refreshTsModeBadge()` | Patched both call sites before committing `4111f36` | `node --check` + live markers verified |
+| 12 | `urllib` JSONDecodeError hitting `/auth/login` immediately after secret put | Default Python UA blocked / brief secret propagation delay | Added custom `User-Agent` header + waited ~3s propagation | `401` → `200` confirmed |
+| 13 | First Worker curl check showed `v3.1.0` & `idle` right after deploy | Cloudflare global edge propagation (~2–5s) | Re-checked with `?cb=1` after 3s | Returned `v3.2.0` & `active` |
+| 14 | Unrelated `edit_file` target mismatches (`index.html`, `worker/index.js`) | Slight whitespace/indent mismatch & overlapping edit spans | Read exact line windows first, re-applied cleanly | All edits applied cleanly |
+| 15 | Hardcoded `chmod +x /data/data/com.termux/...` paths inside 5 build scripts | Pre-existing author local paths discovered during Axiom audit | Documented as backlog item (not blindly altered during branding pass) | Tracked in Section 6 |
+
+---
+
+## 5. Security Audit Register (`f6e23ed`)
+
+| Severity | Finding | File(s) | Fix Applied | Verified |
+| :--- | :--- | :--- | :--- | :--- |
+| **HIGH** | Unsafe `torch.load()` pickle deserialization (RCE risk on untrusted checkpoints) | `backend/ml/models.py:359-367` | Added `map_location="cpu", weights_only=True` | `py_compile` OK |
+| **HIGH** | GitHub webhook HMAC verification failed open when secret was unset | `deploy/cloudflare/src/worker/index.js:373-386` | Fail-closed: `503` if secret unset, `413` if `> 1 MB`, `401` on invalid HMAC | Worker test passed + deployed |
+| **HIGH** | Unauthenticated disclosure of tracked repos, GitHub senders, events & scans | `deploy/cloudflare/src/worker/index.js` | Auth-gated `/events`, `/github/dashboard`, `/github/repos`, `/github/repos/refresh`, `GET .../scan` | `401` locally & live |
+| **HIGH** | DOM XSS via HTML-escaped JS string inside `onclick="setActiveOllamaModel('${escapeHtml(tag)}')"` | `app.html:2456`, `app.html:2355` | Replaced with `data-tag` + `this.dataset.tag`; escaped `agent` in `addNewTodo` | `node --check` OK |
+| **MEDIUM** | Attachment route lacked `session_id` validation & canonical containment check | `backend/agents/api.py:143-150` | Enforced `os.path.basename` equality + `path.resolve().is_relative_to(base_dir)` | `py_compile` OK |
+| **MEDIUM** | Missing URL scheme validation, non-timing-safe username compare, unbounded JSON body | `deploy/cloudflare/src/worker/index.js` | Added `isSafeHttpUrl()` (`http`/`https` only), `timingSafeEq()` on username, `128 KB` JSON cap | `10/10` Worker assertions |
+| **MEDIUM** | Missing global security headers on Vercel routes | `vercel.json` | Added `/(.*)` block: `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `HSTS`, `Permissions-Policy` (kept `COOP`/`COEP` on `/app`) | Valid JSON + live `curl -I` |
+| **LOW** | 14 `target="_blank"` links missing `rel="noopener noreferrer"` | `app.html:230`, `index.html` | Added `rel="noopener noreferrer"` to all 14 links | Automated check: `0` missing |
+
+---
+
+## 6. Open Backlog & Needs-Validation Items (For Phase 2+)
+
+1. **GitHub Dependabot Alert (`1 high`)**: Review and patch `/security/dependabot/34` in `motherskitchenblr2/Code-Rabbit-Alternative`.
+2. **Infrastructure Slug Rename** *(when ready)*: Rename GitHub repo, Vercel project (`code-rabbit-alternative.vercel.app`), Worker name (`code-rabbit-backend`), and update `CORS_ORIGINS` / `README` URLs in one atomic pass.
+3. **Token & Secret Rotation**: Rotate any Cloudflare API tokens or Admin passwords previously shared in chat transcripts.
+4. **Client Token Storage Hardening**: Migrate `localStorage` JWTs to `HttpOnly; Secure; SameSite=Strict` cookies to reduce XSS blast radius.
+5. **Atomic Rate Limiting**: Upgrade KV login rate limiter (eventually consistent) to a Cloudflare WAF Rate-Limiting Rule or Durable Object counter.
+6. **Hardcoded Paths in Build Scripts**: Remove dead `/data/data/com.termux/files/home/Code-Rabbit-Alternative` `chmod +x` lines from `deploy/linux/install.sh`, `deploy/termux/install.sh`, `deploy/vercel/vercel-build.sh`, `deploy/github-pages/build.sh`, and `deploy/github-pages/.github/workflows/pages.yml`.
+7. **Stack Consolidation**: Decide whether to unify the diverging static HTML UI (`app.html`, `index.html`, `simulator.html` on Vercel) with the React SPA (`frontend/` on `git-fix.pages.dev`).
+8. **Worker `wrangler.toml` Version Sync**: Bump `APP_VERSION = "3.0.0"` in `wrangler.toml` to `"3.2.0"` to match the live deployed Worker.
+
+---
+
+## 7. Entry Template (Append After Every Completed Task)
+
+```markdown
+### YYYY-MM-DD — <Short Task Title> (`<commit-hash>`)
+- **Implemented**: <Exact files & behavior added/changed>
+- **Failures / Bugs Hit**: <Root cause & fix, or "None">
+- **Verification**: <Commands run & exact observed results>
+- **Next / Open Items**: <Anything deferred or needing validation>
+```
