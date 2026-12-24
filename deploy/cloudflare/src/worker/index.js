@@ -15,6 +15,110 @@ const AGENT_ROSTER = [
   { id: "fixer", name: "AutoFixer", role: "Patch & Refactor Generator", status: "ready" },
 ];
 
+const MOE_EXPERTS = [
+  { id: "architect", name: "Architect", role: "System Design, API Contracts & Tradeoffs", badge: "ARCH" },
+  { id: "fullstack", name: "Full-Stack Coder", role: "Frontend, Backend, DB & Clean Minimal Diffs", badge: "CODE" },
+  { id: "security", name: "Security Sentinel", role: "OWASP, Auth, Secrets & Taint Analysis", badge: "SEC" },
+  { id: "devops", name: "DevOps & Terminal", role: "Shell, Git, Docker, Cloudflare & WebVM", badge: "OPS" },
+  { id: "qa", name: "QA & Verifier", role: "Edge Cases, Tests & Regression Checks", badge: "QA" },
+  { id: "learner", name: "Self-Learner", role: "Captures Mistakes, Fixes & Evolving Rules", badge: "MEM" },
+];
+
+const MOE_POLICIES = {
+  yolo: {
+    id: "yolo",
+    label: "Yolo",
+    desc: "Proceed always without asking; always output future consequences & better-result suggestions.",
+    ask_level: "none",
+  },
+  ask_imp: {
+    id: "ask_imp",
+    label: "Ask Imp",
+    desc: "Auto-run safe tasks; ask only on destructive commands, critical task decisions, or high/critical security risks.",
+    ask_level: "important",
+  },
+  pa: {
+    id: "pa",
+    label: "P.A",
+    desc: "Personal Assistant mode: always ask explicit approval before executing any task or command.",
+    ask_level: "always",
+  },
+};
+
+const DESTRUCTIVE_RE = /\b(rm\s+-rf|rm\s+-fr|rm\s+-r\s+\/|git\s+reset\s+--hard|git\s+push\s+(?:-f|--force)|git\s+clean\s+-fd|drop\s+table|drop\s+database|truncate\s+table|mkfs\.|dd\s+if=|chmod\s+777|chown\s+-R|apt(?:-get)?\s+purge|kill\s+-9|pkill\s+-9|shutdown|reboot|curl[^|]*\|\s*(?:ba)?sh|wget[^|]*\|\s*(?:ba)?sh)\b/i;
+const CRITICAL_SEC_RE = /\b(secret|api[_-]?key|password|token|private[_-]?key|eval\s*\(|exec\s*\(|innerHTML|--no-verify|rejectUnauthorized\s*:\s*false|disable.{0,8}(?:tls|ssl|cors|auth)|sql.{0,12}inject|xss|rce|0\.0\.0\.0)\b/i;
+const IMPORTANT_DECISION_RE = /\b(deploy|publish|prod(?:uction)?|migrat(?:e|ion)|delete|remove|overwrite|rewrite|rotate|billing|upgrade|downgrade|schema|dns|tunnel|firewall|wipe|reset)\b/i;
+
+async function ensureMoeTables(env) {
+  await env.DB.batch([
+    env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS moe_settings (id TEXT PRIMARY KEY, mode TEXT NOT NULL, auto_learn INTEGER NOT NULL DEFAULT 1, persona_name TEXT NOT NULL DEFAULT 'MOE Principal Full-Stack', updated_at TEXT NOT NULL)"
+    ),
+    env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS moe_memory (id TEXT PRIMARY KEY, category TEXT NOT NULL, trigger_kw TEXT NOT NULL, lesson TEXT NOT NULL, impact TEXT NOT NULL DEFAULT 'medium', hits INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)"
+    ),
+  ]);
+}
+
+function analyzeWithMoe(input, mode, memories = []) {
+  const text = String(input || "").trim();
+  const isShell = text.startsWith("/run ") || /^\s*(git|npm|npx|pip|python3?|apt|curl|wget|rm|ls|cat|chmod|chown|docker|wrangler|node|kill|pkill|dd|mkfs)\b/i.test(text);
+  const destructive = DESTRUCTIVE_RE.test(text);
+  const securityHit = CRITICAL_SEC_RE.test(text);
+  const importantHit = IMPORTANT_DECISION_RE.test(text);
+
+  let risk = "low";
+  const reasons = [];
+  if (destructive) {
+    risk = "critical";
+    reasons.push("Destructive shell/data command detected");
+  }
+  if (securityHit) {
+    risk = risk === "critical" ? "critical" : "high";
+    reasons.push("Security/secret/injection-sensitive pattern detected");
+  }
+  if (!destructive && !securityHit && importantHit) {
+    risk = "medium";
+    reasons.push("High-impact architectural/deployment decision detected");
+  }
+
+  const experts = new Set(["learner"]);
+  if (isShell || /\b(deploy|docker|cloudflare|worker|tunnel|apt|webvm|ci|cd)\b/i.test(text)) experts.add("devops");
+  if (securityHit || /\b(auth|jwt|cors|xss|sql|sec|vuln|owasp|audit)\b/i.test(text)) experts.add("security");
+  if (importantHit || /\b(arch|design|plan|schema|api|db|d1|supabase|firebase|scale)\b/i.test(text)) experts.add("architect");
+  if (/\b(test|bug|fix|error|fail|verify|assert|qa|lint|check)\b/i.test(text)) experts.add("qa");
+  if (!isShell || experts.size <= 2) experts.add("fullstack");
+
+  const low = text.toLowerCase();
+  const matchedLessons = (memories || []).filter((m) => {
+    const kws = String(m.trigger_kw || "").toLowerCase().split(/[,;\s]+/).filter((k) => k.length >= 2);
+    return kws.some((k) => low.includes(k));
+  }).slice(0, 4);
+
+  const policy = MOE_POLICIES[mode] ? mode : "ask_imp";
+  let gate = "proceed";
+  if (policy === "pa") gate = "ask";
+  else if (policy === "ask_imp" && (destructive || securityHit || importantHit)) gate = "ask";
+
+  const advisories = [];
+  if (destructive) advisories.push("Future risk: irreversible data/state loss. Create a backup or dry-run (`--dry-run` / `git stash`) first.");
+  if (securityHit) advisories.push("Security impact: verify no plaintext secrets leak into logs, git, or client bundles; prefer env/Dopbase/Worker secrets.");
+  if (importantHit) advisories.push("Better result tip: verify rollback path, run health/smoke check right after change, and diff before committing.");
+  if (!advisories.length) advisories.push("Low blast radius: safe to iterate; log any unexpected behavior to MOE memory so future runs avoid repeating it.");
+
+  return {
+    persona: "MOE Principal Full-Stack Agent",
+    mode: policy,
+    risk,
+    gate,
+    is_shell: isShell,
+    reasons,
+    experts: MOE_EXPERTS.filter((e) => experts.has(e.id)),
+    matched_lessons: matchedLessons,
+    advisories,
+  };
+}
+
 const TOKEN_PLATFORMS = {
   github: { name: "GitHub", hint: "ghp_... or github_pat_..." },
   gitlab: { name: "GitLab", hint: "glpat-..." },
@@ -216,7 +320,7 @@ export default {
             status: d1Ok ? "healthy" : "degraded",
             service: "code-rabbit-backend",
             runtime: "cloudflare-workers",
-            version: "3.1.0",
+            version: "3.2.0",
             timestamp: new Date().toISOString(),
             checks: {
               d1: d1Ok ? "connected" : "error",
@@ -441,15 +545,113 @@ export default {
         return json({ revoked: "all" }, 200, request, env, requestId);
       }
 
-      // ---- Global Auth Gate for Admin / Integrations / Agent Sessions / Scan Trigger ----
+      // ---- Global Auth Gate for Admin / Integrations / Agent Sessions / Scan Trigger / MOE private ----
       const isProtected =
         path.startsWith("/api/v1/admin/") ||
         path.startsWith("/api/v1/integrations/") ||
         path.startsWith("/api/v1/agents/sessions") ||
+        path === "/api/v1/moe/settings" ||
+        path === "/api/v1/moe/memory" ||
+        path.startsWith("/api/v1/moe/memory/") ||
         (method === "POST" && /^\/api\/v1\/github\/repos\/[^/]+\/[^/]+\/scan$/.test(path));
       if (isProtected) {
         const auth = await getAuth(request, env);
         if (!auth) return json({ error: "Unauthorized" }, 401, request, env, requestId);
+      }
+
+      // ---- MOE Principal Full-Stack Agent (Persona, Policy, Self-Learning Memory on D1) ----
+      if (method === "GET" && path === "/api/v1/moe/persona") {
+        return json(
+          {
+            persona: "MOE Principal Full-Stack Agent",
+            memory_backend: "cloudflare-d1",
+            experts: MOE_EXPERTS,
+            policies: Object.values(MOE_POLICIES),
+          },
+          200,
+          request,
+          env,
+          requestId
+        );
+      }
+
+      if (path === "/api/v1/moe/settings") {
+        await ensureMoeTables(env);
+        if (method === "GET") {
+          const row = await env.DB.prepare("SELECT * FROM moe_settings WHERE id = 'default'").first();
+          return json(
+            row
+              ? { mode: row.mode, auto_learn: Boolean(row.auto_learn), persona_name: row.persona_name, updated_at: row.updated_at }
+              : { mode: "ask_imp", auto_learn: true, persona_name: "MOE Principal Full-Stack", updated_at: null },
+            200,
+            request,
+            env,
+            requestId
+          );
+        }
+        if (method === "PUT" || method === "POST") {
+          const b = (await readJson(request)) || {};
+          const mode = MOE_POLICIES[b.mode] ? b.mode : "ask_imp";
+          const autoLearn = b.auto_learn === false ? 0 : 1;
+          const personaName = String(b.persona_name || "MOE Principal Full-Stack").slice(0, 80);
+          const now = new Date().toISOString();
+          await env.DB.prepare(
+            "INSERT INTO moe_settings (id, mode, auto_learn, persona_name, updated_at) VALUES ('default', ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET mode = excluded.mode, auto_learn = excluded.auto_learn, persona_name = excluded.persona_name, updated_at = excluded.updated_at"
+          )
+            .bind(mode, autoLearn, personaName, now)
+            .run();
+          return json({ mode, auto_learn: Boolean(autoLearn), persona_name: personaName, updated_at: now }, 200, request, env, requestId);
+        }
+      }
+
+      if (path === "/api/v1/moe/memory" || path.startsWith("/api/v1/moe/memory/")) {
+        await ensureMoeTables(env);
+        if (method === "GET" && path === "/api/v1/moe/memory") {
+          const rows = (await env.DB.prepare("SELECT * FROM moe_memory ORDER BY created_at DESC LIMIT 100").all()).results || [];
+          return json({ lessons: rows, count: rows.length, backend: "cloudflare-d1" }, 200, request, env, requestId);
+        }
+        if (method === "POST" && path === "/api/v1/moe/memory") {
+          const b = (await readJson(request)) || {};
+          const lesson = String(b.lesson || "").trim().slice(0, 600);
+          const triggerKw = String(b.trigger_kw || b.trigger || "").trim().slice(0, 120);
+          if (!lesson || !triggerKw) {
+            return json({ error: "Both trigger_kw and lesson are required" }, 400, request, env, requestId);
+          }
+          const allowedCats = ["mistake", "pattern", "security", "preference", "command"];
+          const category = allowedCats.includes(b.category) ? b.category : "mistake";
+          const allowedImp = ["low", "medium", "high", "critical"];
+          const impact = allowedImp.includes(b.impact) ? b.impact : "medium";
+          const id = `mem_${crypto.randomUUID().slice(0, 8)}`;
+          const now = new Date().toISOString();
+          await env.DB.prepare(
+            "INSERT INTO moe_memory (id, category, trigger_kw, lesson, impact, hits, created_at) VALUES (?, ?, ?, ?, ?, 0, ?)"
+          )
+            .bind(id, category, triggerKw, lesson, impact, now)
+            .run();
+          return json({ id, category, trigger_kw: triggerKw, lesson, impact, hits: 0, created_at: now }, 201, request, env, requestId);
+        }
+        if (method === "DELETE" && path.startsWith("/api/v1/moe/memory/")) {
+          const id = path.slice("/api/v1/moe/memory/".length);
+          await env.DB.prepare("DELETE FROM moe_memory WHERE id = ?").bind(id).run();
+          return json({ deleted: id }, 200, request, env, requestId);
+        }
+      }
+
+      if (method === "POST" && path === "/api/v1/moe/analyze") {
+        const b = (await readJson(request)) || {};
+        const input = String(b.input || b.prompt || b.command || "").slice(0, 4000);
+        if (!input) return json({ error: "input is required" }, 400, request, env, requestId);
+        let memories = Array.isArray(b.local_memory) ? b.local_memory.slice(0, 50) : [];
+        let mode = MOE_POLICIES[b.mode] ? b.mode : "ask_imp";
+        const auth = await getAuth(request, env);
+        if (auth) {
+          await ensureMoeTables(env);
+          const sRow = await env.DB.prepare("SELECT mode FROM moe_settings WHERE id = 'default'").first();
+          if (sRow && !b.mode) mode = sRow.mode;
+          const mRows = (await env.DB.prepare("SELECT * FROM moe_memory ORDER BY created_at DESC LIMIT 100").all()).results || [];
+          memories = mRows;
+        }
+        return json(analyzeWithMoe(input, mode, memories), 200, request, env, requestId);
       }
 
       // ---- Admin Overview (aligned with Admin.tsx:93) ----
@@ -746,7 +948,16 @@ export default {
       }
 
       if (method === "GET" && path === "/api/self-improvement/status") {
-        return json({ status: "idle", runtime: "cloudflare-workers", mode: "edge" }, 200, request, env, requestId);
+        let count = 0;
+        let mode = "ask_imp";
+        try {
+          await ensureMoeTables(env);
+          const cRow = await env.DB.prepare("SELECT COUNT(*) AS c FROM moe_memory").first();
+          const sRow = await env.DB.prepare("SELECT mode FROM moe_settings WHERE id = 'default'").first();
+          count = Number(cRow?.c || 0);
+          if (sRow?.mode) mode = sRow.mode;
+        } catch {}
+        return json({ status: "active", runtime: "cloudflare-workers", memory_backend: "d1", learned_lessons: count, policy_mode: mode }, 200, request, env, requestId);
       }
 
       return json({ error: "Not found", path }, 404, request, env, requestId);

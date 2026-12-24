@@ -211,6 +211,12 @@
                 <span class="hidden xl:inline">Patch</span>
             </button>
 
+            <!-- MOE Autonomy Policy Toggle (Yolo / Ask Imp / P.A) -->
+            <button id="moe-header-btn" onclick="openMoeSettings()" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-neon-cyan/50 text-neon-cyan text-[11px] sm:text-xs font-mono font-bold transition shrink-0" title="MOE Agent Persona & Access Policy (Yolo / Ask Imp / P.A)">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span id="moe-header-label">ASK IMP</span>
+            </button>
+
             <!-- Terminal Drawer Trigger (Desktop only; mobile uses dedicated Terminal tab) -->
             <button id="toggle-terminal-btn" onclick="toggleTerminal()" class="hidden md:flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-cyber-600 text-neon-cyan text-xs font-mono font-semibold transition glow-cyan shrink-0">
                 <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
@@ -686,6 +692,12 @@
                                 <span class="hidden sm:inline text-slate-500">git · node · python3 · apt</span>
                             </div>
                             <div class="flex items-center gap-1.5">
+                                <button onclick="openMoeSettings()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 border border-neon-cyan/40 text-neon-cyan flex items-center gap-1 transition" title="Terminal Access Policy (Yolo / Ask Imp / P.A)">
+                                    <span id="term-moe-badge">ASK IMP</span>
+                                </button>
+                                <button onclick="openTerminalGuard()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-amber flex items-center gap-1 transition" title="Check any shell command with MOE Guard before running">
+                                    <span>Guard</span>
+                                </button>
                                 <button onclick="openTailscaleSettings()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-cyan flex items-center gap-1 transition" title="WebVM Tailscale Connectivity (Manual / Auto / Disabled)">
                                     <i data-lucide="wifi" class="w-3 h-3"></i>
                                     <span id="ts-mode-badge" class="hidden xs:inline">Manual</span>
@@ -1075,6 +1087,12 @@
                     </button>
 
                     <!-- Pin Button "📌" -->
+                    <button onclick="openMoeSettings()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 border border-neon-cyan/40 text-neon-cyan text-[11px] font-bold transition" title="MOE Access Policy (Yolo / Ask Imp / P.A)">
+                        <span id="drawer-moe-badge">ASK IMP</span>
+                    </button>
+                    <button onclick="openTerminalGuard()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-amber text-[11px] transition" title="Check command with MOE Guard">
+                        Guard
+                    </button>
                     <button onclick="toggleTerminalPin()" id="terminal-pin-btn" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-magenta text-[11px] transition" title="Pin / Hold Terminal Open">
                         📌<span class="hidden xs:inline"> Pin</span>
                     </button>
@@ -1153,6 +1171,13 @@
                 <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-amber flex items-center gap-2 text-neon-amber">
                     <i data-lucide="external-link" class="w-4 h-4"></i><span>WebVM Full</span>
                 </a>
+                <button onclick="this.closest('dialog').close(); openMoeSettings()" class="min-h-[44px] px-3 rounded-xl bg-neon-cyan/15 border border-neon-cyan/50 flex items-center justify-between text-left text-neon-cyan col-span-2">
+                    <span class="flex items-center gap-2"><i data-lucide="brain-circuit" class="w-4 h-4"></i><span>MOE Agent &amp; Policy</span></span>
+                    <span id="mobile-moe-badge" class="px-2 py-0.5 rounded bg-cyber-950 border border-neon-cyan/40 text-[11px] font-bold">ASK IMP</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); openTerminalGuard()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-amber flex items-center gap-2 text-left text-neon-amber col-span-2">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i><span>Terminal Command Guard (MOE Risk Check)</span>
+                </button>
                 <button onclick="this.closest('dialog').close(); openTailscaleSettings()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-cyan flex items-center gap-2 text-left text-neon-cyan col-span-2">
                     <i data-lucide="wifi" class="w-4 h-4"></i><span>WebVM Tailscale Settings</span>
                 </button>
@@ -1170,6 +1195,117 @@
                     <a href="./index.html#security" class="hover:text-neon-cyan">Privacy</a>
                     <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-neon-cyan">MIT</a>
                 </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for MOE Principal Full-Stack Agent, Policy (Yolo / Ask Imp / P.A) & Self-Learning Memory -->
+    <dialog id="moe-settings-dialog" onclick="if(event.target===this)this.close()" class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-4 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2.5">
+                <div>
+                    <div class="font-display font-bold text-sm text-white flex items-center gap-2">
+                        <i data-lucide="brain-circuit" class="w-4 h-4 text-neon-cyan"></i>MOE Principal Agent
+                    </div>
+                    <div class="text-[11px] text-slate-400">6-Expert Mixture of Experts · Self-Learning Memory</div>
+                </div>
+                <button onclick="this.closest('dialog').close()" class="min-w-[40px] min-h-[40px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300 flex items-center justify-center" aria-label="Close MOE settings">✕</button>
+            </div>
+
+            <!-- 6 MOE Experts -->
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-neon-cyan font-bold">ARCH</span> <span class="text-slate-400">Design</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-neon-green font-bold">CODE</span> <span class="text-slate-400">Full-Stack</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-red-400 font-bold">SEC</span> <span class="text-slate-400">Security</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-neon-amber font-bold">OPS</span> <span class="text-slate-400">Terminal</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-purple-400 font-bold">QA</span> <span class="text-slate-400">Verify</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-neon-magenta font-bold">MEM</span> <span class="text-slate-400">Learner</span></div>
+            </div>
+
+            <!-- Unified Access Policy Toggle (Swarm Chat + Terminal + Auto-Fix) -->
+            <div class="space-y-1.5">
+                <label class="block text-slate-400 text-[11px] uppercase">Access Policy (Chat &amp; Terminal Synced)</label>
+                <div class="grid grid-cols-3 gap-1.5" id="moe-mode-group">
+                    <button type="button" data-moe-mode="yolo" onclick="setMoeMode('yolo')" class="min-h-[42px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Yolo</button>
+                    <button type="button" data-moe-mode="ask_imp" onclick="setMoeMode('ask_imp')" class="min-h-[42px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Ask Imp</button>
+                    <button type="button" data-moe-mode="pa" onclick="setMoeMode('pa')" class="min-h-[42px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">P.A</button>
+                </div>
+                <p id="moe-mode-desc" class="text-[11px] text-slate-400 leading-relaxed bg-cyber-900/70 border border-cyber-800 rounded-lg p-2.5"></p>
+            </div>
+
+            <!-- Self-Improvement Memory -->
+            <div class="space-y-2 border-t border-cyber-800 pt-3">
+                <div class="flex items-center justify-between gap-2">
+                    <label class="text-[11px] uppercase text-neon-magenta font-bold">Self-Learning Memory (<span id="moe-mem-count">0</span>)</label>
+                    <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+                        <input id="moe-autolearn" type="checkbox" onchange="localStorage.setItem('gitfix_moe_autolearn', this.checked ? '1' : '0')" class="accent-neon-cyan">
+                        <span>Auto-learn</span>
+                    </label>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                    <select id="moe-mem-cat" class="min-h-[38px] px-2 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                        <option value="mistake">Mistake</option>
+                        <option value="security">Security</option>
+                        <option value="pattern">Pattern</option>
+                        <option value="command">Command</option>
+                        <option value="preference">Preference</option>
+                    </select>
+                    <input id="moe-mem-kw" type="text" placeholder="Trigger keyword (e.g. apt)" class="sm:col-span-2 min-h-[38px] px-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px] focus:border-neon-cyan focus:outline-none">
+                </div>
+                <div class="flex gap-1.5">
+                    <input id="moe-mem-lesson" type="text" placeholder="What MOE should remember next time..." class="flex-1 min-h-[38px] px-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px] focus:border-neon-cyan focus:outline-none">
+                    <button type="button" onclick="addMoeLessonFromForm()" class="min-h-[38px] px-3 rounded-lg bg-neon-magenta/20 border border-neon-magenta/50 text-neon-magenta font-bold hover:bg-neon-magenta/30 shrink-0">Save</button>
+                </div>
+                <div id="moe-mem-list" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                    <div class="flex gap-2">
+                        <button type="button" onclick="exportMoeMemory()" class="px-2.5 py-1.5 rounded bg-cyber-900 border border-cyber-700 text-slate-300 hover:text-neon-cyan">Export JSON</button>
+                        <button type="button" onclick="syncMoeToCloudflare()" class="px-2.5 py-1.5 rounded bg-cyber-900 border border-neon-cyan/40 text-neon-cyan hover:bg-neon-cyan/10">Sync D1</button>
+                    </div>
+                    <span class="text-slate-500">Local + optional CF D1</span>
+                </div>
+                <input id="moe-d1-jwt" type="password" placeholder="Optional Worker Admin JWT (leave blank for local-only memory)" autocomplete="off" class="w-full min-h-[36px] px-2.5 rounded-lg bg-cyber-900 border border-cyber-800 text-[11px] text-slate-200 focus:border-neon-cyan focus:outline-none">
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for MOE Approval Gate (Ask Imp & P.A modes) -->
+    <dialog id="moe-approval-dialog" onclick="if(event.target===this)resolveMoeApproval(false)" class="w-full max-w-md rounded-2xl bg-cyber-950 border border-neon-amber/60 text-slate-200 p-0 shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2">
+                <div class="flex items-center gap-2">
+                    <span id="moe-gate-policy" class="px-2 py-0.5 rounded bg-neon-cyan/20 text-neon-cyan font-bold text-[11px]">ASK IMP</span>
+                    <span id="moe-gate-risk" class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 font-bold text-[11px]">HIGH</span>
+                </div>
+                <button onclick="resolveMoeApproval(false)" class="min-w-[36px] min-h-[36px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300" aria-label="Cancel action">✕</button>
+            </div>
+            <div class="space-y-1">
+                <div class="text-white font-bold text-sm" id="moe-gate-title">Approval Required</div>
+                <ul id="moe-gate-reasons" class="list-disc list-inside text-[11px] text-neon-amber space-y-0.5"></ul>
+            </div>
+            <code id="moe-gate-cmd" class="block p-2.5 rounded-lg bg-[#03050c] border border-cyber-800 text-neon-cyan break-all whitespace-pre-wrap max-h-28 overflow-y-auto"></code>
+            <div id="moe-gate-lessons" class="hidden p-2 rounded-lg bg-purple-950/30 border border-purple-500/40 text-[11px] text-purple-200 space-y-1"></div>
+            <div id="moe-gate-advisory" class="p-2 rounded-lg bg-cyber-900 border border-cyber-700 text-[11px] text-slate-300 space-y-1"></div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="resolveMoeApproval(false)" class="min-h-[42px] rounded-xl bg-cyber-900 border border-cyber-700 text-slate-300 font-bold hover:border-red-400 hover:text-red-400 transition">Deny</button>
+                <button type="button" onclick="resolveMoeApproval(true)" class="min-h-[42px] rounded-xl bg-neon-amber text-cyber-950 font-bold hover:bg-white transition">Approve &amp; Proceed</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for Terminal Command Guard -->
+    <dialog id="terminal-guard-dialog" onclick="if(event.target===this)this.close()" class="w-full max-w-md rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2">
+                <span class="font-display font-bold text-sm text-white flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-neon-amber"></i>Terminal Command Guard</span>
+                <button onclick="this.closest('dialog').close()" class="min-w-[36px] min-h-[36px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300" aria-label="Close guard">✕</button>
+            </div>
+            <p class="text-[11px] text-slate-400">Paste any shell command. MOE checks risk, matched memory lessons, and your active policy (<strong id="guard-policy-label" class="text-neon-cyan">ASK IMP</strong>).</p>
+            <textarea id="guard-cmd-input" rows="2" placeholder="e.g. rm -rf node_modules && npm install" class="w-full p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-amber focus:outline-none resize-none"></textarea>
+            <div id="guard-result" class="hidden space-y-2"></div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="runTerminalGuardCheck()" class="min-h-[42px] rounded-xl bg-neon-cyan text-cyber-950 font-bold hover:bg-white transition">Analyze &amp; Gate</button>
+                <button type="button" onclick="copyGuardCommand()" class="min-h-[42px] rounded-xl bg-neon-amber/20 border border-neon-amber/50 text-neon-amber font-bold hover:bg-neon-amber/30 transition">Copy for WebVM</button>
             </div>
         </div>
     </dialog>
@@ -1603,22 +1739,355 @@
             handleChatSubmit(new Event('submit'));
         }
 
-        function handleChatSubmit(e) {
+        // =========================================================================
+        // MOE PRINCIPAL FULL-STACK AGENT (6 Experts + Yolo / Ask Imp / P.A + Memory)
+        // =========================================================================
+        const MOE_API_BASE = 'https://code-rabbit-backend.mothers-kitchen.workers.dev';
+        const MOE_EXPERTS = [
+            { id: 'architect', badge: 'ARCH', name: 'Architect', color: 'text-neon-cyan border-neon-cyan/40 bg-neon-cyan/10' },
+            { id: 'fullstack', badge: 'CODE', name: 'Full-Stack Coder', color: 'text-neon-green border-neon-green/40 bg-neon-green/10' },
+            { id: 'security', badge: 'SEC', name: 'Security Sentinel', color: 'text-red-400 border-red-500/40 bg-red-500/10' },
+            { id: 'devops', badge: 'OPS', name: 'DevOps & Terminal', color: 'text-neon-amber border-neon-amber/40 bg-neon-amber/10' },
+            { id: 'qa', badge: 'QA', name: 'QA & Verifier', color: 'text-purple-400 border-purple-500/40 bg-purple-500/10' },
+            { id: 'learner', badge: 'MEM', name: 'Self-Learner', color: 'text-neon-magenta border-neon-magenta/40 bg-neon-magenta/10' },
+        ];
+        const MOE_POLICY_META = {
+            yolo: {
+                label: 'YOLO',
+                btnCls: 'border-neon-amber/60 text-neon-amber',
+                desc: 'YOLO: Proceeds always with zero permission prompts. Always shows future consequences, blast radius & better-result suggestions.',
+            },
+            ask_imp: {
+                label: 'ASK IMP',
+                btnCls: 'border-neon-cyan/50 text-neon-cyan',
+                desc: 'Ask Imp: Auto-proceeds on safe tasks. Pauses for approval ONLY on destructive shell commands, important task decisions, or high/critical security issues.',
+            },
+            pa: {
+                label: 'P.A',
+                btnCls: 'border-neon-magenta/60 text-neon-magenta',
+                desc: 'P.A (Personal Assistant): Always asks explicit approval before running any chat action, code fix, or terminal command.',
+            },
+        };
+        const MOE_DESTRUCTIVE_RE = /\b(rm\s+-rf|rm\s+-fr|rm\s+-r\s+\/|git\s+reset\s+--hard|git\s+push\s+(?:-f|--force)|git\s+clean\s+-fd|drop\s+table|drop\s+database|truncate\s+table|mkfs\.|dd\s+if=|chmod\s+777|chown\s+-R|apt(?:-get)?\s+purge|kill\s+-9|pkill\s+-9|shutdown|reboot|curl[^|]*\|\s*(?:ba)?sh|wget[^|]*\|\s*(?:ba)?sh)\b/i;
+        const MOE_CRITICAL_SEC_RE = /\b(secret|api[_-]?key|password|token|private[_-]?key|eval\s*\(|exec\s*\(|innerHTML|--no-verify|rejectUnauthorized\s*:\s*false|disable.{0,8}(?:tls|ssl|cors|auth)|sql.{0,12}inject|xss|rce|0\.0\.0\.0)\b/i;
+        const MOE_IMPORTANT_RE = /\b(deploy|publish|prod(?:uction)?|migrat(?:e|ion)|delete|remove|overwrite|rewrite|rotate|billing|upgrade|downgrade|schema|dns|tunnel|firewall|wipe|reset)\b/i;
+        const MOE_DEFAULT_MEMORY = [
+            { id: 'def_1', category: 'command', trigger_kw: 'apt upgrade install', lesson: 'WebVM boots as root on git-fix-webvm.pages.dev. Hard-refresh browser cache if you see user:~$ Permission denied.', impact: 'high' },
+            { id: 'def_2', category: 'security', trigger_kw: 'secret token api_key password', lesson: 'Never echo or commit raw secrets; store them in Worker secrets, Dopbase, or localStorage-only client fields.', impact: 'critical' },
+            { id: 'def_3', category: 'mistake', trigger_kw: 'rm reset drop deploy', lesson: 'Always verify backup/git stash and dry-run path before destructive or production-impacting commands.', impact: 'high' },
+        ];
+        let _moePendingResolve = null;
+
+        function getMoeMode() {
+            const m = localStorage.getItem('gitfix_moe_mode') || 'ask_imp';
+            return MOE_POLICY_META[m] ? m : 'ask_imp';
+        }
+
+        function getMoeMemory() {
+            try {
+                const raw = localStorage.getItem('gitfix_moe_memory');
+                if (!raw) {
+                    localStorage.setItem('gitfix_moe_memory', JSON.stringify(MOE_DEFAULT_MEMORY));
+                    return MOE_DEFAULT_MEMORY.slice();
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : MOE_DEFAULT_MEMORY.slice();
+            } catch {
+                return MOE_DEFAULT_MEMORY.slice();
+            }
+        }
+
+        function saveMoeMemory(list) {
+            localStorage.setItem('gitfix_moe_memory', JSON.stringify(list.slice(0, 200)));
+            renderMoeMemoryList();
+        }
+
+        function refreshMoeBadges() {
+            const mode = getMoeMode();
+            const meta = MOE_POLICY_META[mode];
+            const lbl = document.getElementById('moe-header-label');
+            const hBtn = document.getElementById('moe-header-btn');
+            if (lbl) lbl.textContent = meta.label;
+            if (hBtn) {
+                hBtn.className = `inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border text-[11px] sm:text-xs font-mono font-bold transition shrink-0 ${meta.btnCls}`;
+            }
+            ['term-moe-badge', 'drawer-moe-badge', 'mobile-moe-badge', 'guard-policy-label'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = meta.label;
+            });
+            document.querySelectorAll('#moe-mode-group [data-moe-mode]').forEach(btn => {
+                const active = btn.dataset.moeMode === mode;
+                const activeStyle = mode === 'yolo'
+                    ? 'border-neon-amber bg-neon-amber/20 text-neon-amber'
+                    : mode === 'pa'
+                        ? 'border-neon-magenta bg-neon-magenta/20 text-neon-magenta'
+                        : 'border-neon-cyan bg-neon-cyan/20 text-neon-cyan';
+                btn.className = `min-h-[42px] rounded-lg border font-bold transition ${active ? activeStyle : 'border-cyber-700 bg-cyber-900 text-slate-400 hover:text-white'}`;
+            });
+            const desc = document.getElementById('moe-mode-desc');
+            if (desc) desc.textContent = meta.desc;
+        }
+
+        function setMoeMode(mode) {
+            if (!MOE_POLICY_META[mode]) return;
+            localStorage.setItem('gitfix_moe_mode', mode);
+            refreshMoeBadges();
+            showToast(`MOE Policy → ${MOE_POLICY_META[mode].label} (Chat + Terminal synced)`);
+        }
+
+        function renderMoeMemoryList() {
+            const list = getMoeMemory();
+            const countEl = document.getElementById('moe-mem-count');
+            if (countEl) countEl.textContent = String(list.length);
+            const box = document.getElementById('moe-mem-list');
+            if (!box) return;
+            if (!list.length) {
+                box.innerHTML = '<div class="text-[11px] text-slate-500 italic p-2">No learned lessons yet. Teach MOE above.</div>';
+                return;
+            }
+            box.innerHTML = list.map(m => `
+                <div class="p-2 rounded-lg bg-cyber-900/90 border border-cyber-800 flex items-start justify-between gap-2 text-[11px]">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                            <span class="px-1.5 rounded bg-neon-magenta/15 text-neon-magenta uppercase font-bold">${escapeHtml(m.category || 'mistake')}</span>
+                            <span class="text-neon-cyan truncate">${escapeHtml(m.trigger_kw || '')}</span>
+                        </div>
+                        <div class="text-slate-300 font-sans leading-snug">${escapeHtml(m.lesson || '')}</div>
+                    </div>
+                    <button type="button" data-mem-id="${escapeHtml(m.id)}" onclick="deleteMoeLesson(this.dataset.memId)" class="text-slate-500 hover:text-red-400 px-1 shrink-0" title="Remove lesson">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function openMoeSettings(prefillKw = '') {
+            const dlg = document.getElementById('moe-settings-dialog');
+            if (!dlg) return;
+            const autoEl = document.getElementById('moe-autolearn');
+            if (autoEl) autoEl.checked = localStorage.getItem('gitfix_moe_autolearn') !== '0';
+            const jwtEl = document.getElementById('moe-d1-jwt');
+            if (jwtEl) jwtEl.value = localStorage.getItem('gitfix_moe_d1_jwt') || '';
+            if (prefillKw) {
+                const kwEl = document.getElementById('moe-mem-kw');
+                if (kwEl) kwEl.value = String(prefillKw).slice(0, 60);
+            }
+            refreshMoeBadges();
+            renderMoeMemoryList();
+            dlg.showModal();
+        }
+
+        function addMoeLessonFromForm() {
+            const cat = document.getElementById('moe-mem-cat')?.value || 'mistake';
+            const kw = (document.getElementById('moe-mem-kw')?.value || '').trim();
+            const lesson = (document.getElementById('moe-mem-lesson')?.value || '').trim();
+            if (!kw || !lesson) {
+                showToast('Enter both trigger keyword and lesson');
+                return;
+            }
+            const list = getMoeMemory();
+            list.unshift({ id: `mem_${Date.now()}`, category: cat, trigger_kw: kw, lesson, impact: cat === 'security' ? 'critical' : 'medium' });
+            saveMoeMemory(list);
+            document.getElementById('moe-mem-kw').value = '';
+            document.getElementById('moe-mem-lesson').value = '';
+            showToast('MOE learned a new lesson!');
+        }
+
+        function deleteMoeLesson(id) {
+            saveMoeMemory(getMoeMemory().filter(m => m.id !== id));
+            showToast('Lesson removed');
+        }
+
+        function exportMoeMemory() {
+            const blob = new Blob([JSON.stringify({ mode: getMoeMode(), exported_at: new Date().toISOString(), lessons: getMoeMemory() }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'gitfix-moe-memory.json';
+            a.click();
+            URL.revokeObjectURL(a.href);
+            showToast('Exported MOE memory JSON');
+        }
+
+        async function syncMoeToCloudflare() {
+            const jwtInput = (document.getElementById('moe-d1-jwt')?.value || '').trim();
+            if (jwtInput) localStorage.setItem('gitfix_moe_d1_jwt', jwtInput);
+            const jwt = jwtInput || localStorage.getItem('gitfix_moe_d1_jwt') || localStorage.getItem('token') || '';
+            if (!jwt) {
+                showToast('Local-only mode active (paste Worker Admin JWT to sync D1)');
+                return;
+            }
+            try {
+                const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` };
+                const sRes = await fetch(`${MOE_API_BASE}/api/v1/moe/settings`, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({ mode: getMoeMode(), auto_learn: localStorage.getItem('gitfix_moe_autolearn') !== '0' }),
+                });
+                if (!sRes.ok) throw new Error(`HTTP ${sRes.status}`);
+                const mRes = await fetch(`${MOE_API_BASE}/api/v1/moe/memory`, { headers });
+                if (mRes.ok) {
+                    const data = await mRes.json();
+                    const remote = Array.isArray(data.lessons) ? data.lessons : [];
+                    const local = getMoeMemory();
+                    const seen = new Set(remote.map(x => `${x.trigger_kw}|${x.lesson}`));
+                    for (const l of local) {
+                        if (!seen.has(`${l.trigger_kw}|${l.lesson}`) && !String(l.id).startsWith('def_')) {
+                            await fetch(`${MOE_API_BASE}/api/v1/moe/memory`, {
+                                method: 'POST',
+                                headers,
+                                body: JSON.stringify({ category: l.category, trigger_kw: l.trigger_kw, lesson: l.lesson, impact: l.impact }),
+                            });
+                        }
+                    }
+                    const refreshed = await fetch(`${MOE_API_BASE}/api/v1/moe/memory`, { headers });
+                    if (refreshed.ok) {
+                        const rJson = await refreshed.json();
+                        if (Array.isArray(rJson.lessons) && rJson.lessons.length) saveMoeMemory(rJson.lessons);
+                    }
+                }
+                showToast('MOE policy & memory synced with Cloudflare D1!');
+            } catch (err) {
+                showToast(`D1 sync skipped (${err.message}) — local memory kept`);
+            }
+        }
+
+        function analyzeMoeAction(input) {
+            const text = String(input || '').trim();
+            const mode = getMoeMode();
+            const isShell = text.startsWith('/run ') || /^\s*(git|npm|npx|pip|python3?|apt|curl|wget|rm|ls|cat|chmod|chown|docker|wrangler|node|kill|pkill|dd|mkfs)\b/i.test(text);
+            const destructive = MOE_DESTRUCTIVE_RE.test(text);
+            const securityHit = MOE_CRITICAL_SEC_RE.test(text);
+            const importantHit = MOE_IMPORTANT_RE.test(text);
+
+            let risk = 'low';
+            const reasons = [];
+            if (destructive) { risk = 'critical'; reasons.push('Destructive shell/data command detected'); }
+            if (securityHit) { risk = risk === 'critical' ? 'critical' : 'high'; reasons.push('High/critical security or secret pattern detected'); }
+            if (!destructive && !securityHit && importantHit) { risk = 'medium'; reasons.push('Important architectural/deployment task decision'); }
+            if (mode === 'pa' && !reasons.length) reasons.push('P.A mode always asks before proceeding');
+
+            const ids = new Set(['learner']);
+            if (isShell || /\b(deploy|docker|cloudflare|worker|tunnel|apt|webvm|ci|cd)\b/i.test(text)) ids.add('devops');
+            if (securityHit || /\b(auth|jwt|cors|xss|sql|sec|vuln|owasp|audit)\b/i.test(text)) ids.add('security');
+            if (importantHit || /\b(arch|design|plan|schema|api|db|d1|supabase|firebase|scale)\b/i.test(text)) ids.add('architect');
+            if (/\b(test|bug|fix|error|fail|verify|assert|qa|lint|check)\b/i.test(text)) ids.add('qa');
+            if (!isShell || ids.size <= 2) ids.add('fullstack');
+
+            const low = text.toLowerCase();
+            const matchedLessons = getMoeMemory().filter(m => {
+                const kws = String(m.trigger_kw || '').toLowerCase().split(/[,;\s]+/).filter(k => k.length >= 2);
+                return kws.some(k => low.includes(k));
+            }).slice(0, 3);
+
+            const gate = mode === 'pa' ? 'ask' : (mode === 'ask_imp' && (destructive || securityHit || importantHit)) ? 'ask' : 'proceed';
+
+            const advisories = [];
+            if (destructive) advisories.push('Future consequence: irreversible state/data loss. Snapshot/stash or run a dry-run first.');
+            if (securityHit) advisories.push('Security consequence: never commit/log plaintext secrets; use Worker secrets, Dopbase, or env vars.');
+            if (importantHit) advisories.push('Better result: verify rollback path, run smoke/health checks immediately after, and inspect git diff.');
+            if (!advisories.length) advisories.push('Low blast radius: safe to proceed; record any mistake or surprise into MOE Memory to keep improving.');
+
+            return {
+                mode,
+                risk,
+                gate,
+                isShell,
+                reasons,
+                experts: MOE_EXPERTS.filter(e => ids.has(e.id)),
+                matchedLessons,
+                advisories,
+            };
+        }
+
+        function requestMoeApproval(text, analysis) {
+            return new Promise(resolve => {
+                if (analysis.gate !== 'ask') { resolve(true); return; }
+                const dlg = document.getElementById('moe-approval-dialog');
+                if (!dlg) { resolve(true); return; }
+                _moePendingResolve = resolve;
+                document.getElementById('moe-gate-policy').textContent = MOE_POLICY_META[analysis.mode].label;
+                const riskEl = document.getElementById('moe-gate-risk');
+                riskEl.textContent = analysis.risk.toUpperCase();
+                riskEl.className = `px-2 py-0.5 rounded font-bold text-[11px] ${
+                    analysis.risk === 'critical' || analysis.risk === 'high' ? 'bg-red-500/20 text-red-400'
+                    : analysis.risk === 'medium' ? 'bg-neon-amber/20 text-neon-amber' : 'bg-neon-green/20 text-neon-green'
+                }`;
+                document.getElementById('moe-gate-reasons').innerHTML = analysis.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join('');
+                document.getElementById('moe-gate-cmd').textContent = text;
+                const lBox = document.getElementById('moe-gate-lessons');
+                if (analysis.matchedLessons.length) {
+                    lBox.classList.remove('hidden');
+                    lBox.innerHTML = `<div class="font-bold text-purple-300">Matched Memory Lessons:</div>` +
+                        analysis.matchedLessons.map(m => `<div>• ${escapeHtml(m.lesson)}</div>`).join('');
+                } else {
+                    lBox.classList.add('hidden');
+                }
+                document.getElementById('moe-gate-advisory').innerHTML = `<div class="font-bold text-neon-cyan">Consequences &amp; Better Results:</div>` +
+                    analysis.advisories.map(a => `<div>• ${escapeHtml(a)}</div>`).join('');
+                dlg.showModal();
+            });
+        }
+
+        function resolveMoeApproval(approved) {
+            document.getElementById('moe-approval-dialog')?.close();
+            if (_moePendingResolve) {
+                const fn = _moePendingResolve;
+                _moePendingResolve = null;
+                fn(Boolean(approved));
+            }
+        }
+
+        function openTerminalGuard() {
+            const dlg = document.getElementById('terminal-guard-dialog');
+            if (!dlg) return;
+            refreshMoeBadges();
+            dlg.showModal();
+        }
+
+        async function runTerminalGuardCheck() {
+            const cmd = (document.getElementById('guard-cmd-input')?.value || '').trim();
+            const box = document.getElementById('guard-result');
+            if (!cmd || !box) { showToast('Paste a shell command first'); return; }
+            const a = analyzeMoeAction(`/run ${cmd}`);
+            const allowed = await requestMoeApproval(cmd, a);
+            const statusHtml = allowed
+                ? `<span class="text-neon-green font-bold">✓ ${a.mode === 'yolo' ? 'YOLO PROCEED' : 'APPROVED'}</span>`
+                : `<span class="text-red-400 font-bold">✕ DENIED BY POLICY</span>`;
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 space-y-1.5 text-[11px]">
+                    <div class="flex items-center justify-between">${statusHtml}<span class="uppercase font-bold text-neon-amber">Risk: ${escapeHtml(a.risk)}</span></div>
+                    <div class="text-slate-300">${a.advisories.map(x => `<div>• ${escapeHtml(x)}</div>`).join('')}</div>
+                    ${a.matchedLessons.length ? `<div class="text-purple-300 pt-1 border-t border-cyber-800">Memory: ${a.matchedLessons.map(m => escapeHtml(m.lesson)).join(' · ')}</div>` : ''}
+                </div>`;
+        }
+
+        function copyGuardCommand() {
+            const cmd = (document.getElementById('guard-cmd-input')?.value || '').trim();
+            if (!cmd) { showToast('No command to copy'); return; }
+            navigator.clipboard.writeText(cmd).then(() => showToast('Command copied — paste into WebVM!')).catch(() => showToast('Copy blocked'));
+        }
+
+        async function handleChatSubmit(e) {
             e.preventDefault();
             const input = document.getElementById('chat-input');
             const prompt = input.value.trim();
             if (!prompt) return;
 
             const target = document.getElementById('chat-agent-target').value;
+            const analysis = analyzeMoeAction(prompt);
+            const approved = await requestMoeApproval(prompt, analysis);
+            if (!approved) {
+                showToast(`Blocked under ${MOE_POLICY_META[analysis.mode].label} policy`);
+                return;
+            }
             input.value = '';
 
             // Render User Message
             renderUserMessage(prompt);
 
-            // Execute in Swarm
+            // Execute in Swarm with MOE analysis
             setTimeout(() => {
-                renderSwarmResponse(prompt, target);
-            }, 500);
+                renderSwarmResponse(prompt, target, analysis);
+            }, 300);
         }
 
         function renderUserMessage(text) {
@@ -1654,10 +2123,34 @@
             lucide.createIcons();
         }
 
-        function renderSwarmResponse(prompt, target) {
+        function renderSwarmResponse(prompt, target, analysis) {
             const container = document.getElementById('chat-messages');
             const msgDiv = document.createElement('div');
             msgDiv.className = 'flex items-start gap-3 max-w-4xl';
+
+            const a = analysis || analyzeMoeAction(prompt);
+            const policyMeta = MOE_POLICY_META[a.mode] || MOE_POLICY_META.ask_imp;
+            const riskCls = a.risk === 'critical' || a.risk === 'high' ? 'bg-red-500/20 text-red-400 border-red-500/40'
+                : a.risk === 'medium' ? 'bg-neon-amber/20 text-neon-amber border-neon-amber/40' : 'bg-neon-green/15 text-neon-green border-neon-green/30';
+            const expertBadges = a.experts.map(ex => `<span class="px-1.5 py-0.5 rounded border text-[11px] font-bold ${ex.color}">${ex.badge}</span>`).join('');
+            const kwHint = escapeHtml((prompt.replace('/run ', '').split(/\s+/)[0] || '').slice(0, 24));
+            const lessonsHtml = a.matchedLessons.length
+                ? `<div class="p-2 rounded-lg bg-purple-950/30 border border-purple-500/40 text-[11px] font-mono text-purple-200 space-y-1">
+                    <div class="font-bold text-purple-300">Applied Memory Lessons (${a.matchedLessons.length}):</div>
+                    ${a.matchedLessons.map(m => `<div>• ${escapeHtml(m.lesson)}</div>`).join('')}
+                   </div>`
+                : '';
+            const advisoryTitle = a.mode === 'yolo'
+                ? '⚡ YOLO Mode — Proceeded Without Asking (Future Consequences & Better Results):'
+                : 'Future Consequences & Recommendations:';
+            const advisoryHtml = `<div class="p-2 rounded-lg ${a.mode === 'yolo' ? 'bg-neon-amber/10 border border-neon-amber/50 text-amber-100' : 'bg-cyber-900 border border-cyber-800 text-slate-300'} text-[11px] font-mono space-y-1">
+                <div class="font-bold ${a.mode === 'yolo' ? 'text-neon-amber' : 'text-neon-cyan'}">${advisoryTitle}</div>
+                ${a.advisories.map(x => `<div>• ${escapeHtml(x)}</div>`).join('')}
+            </div>`;
+            const footerBar = `<div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-cyber-800/80">
+                <div class="flex flex-wrap items-center gap-1">${expertBadges}</div>
+                <button type="button" data-kw="${kwHint}" onclick="openMoeSettings(this.dataset.kw)" class="px-2 py-1 rounded bg-cyber-900 hover:bg-cyber-800 border border-neon-magenta/40 text-neon-magenta text-[11px] font-mono">+ Teach / Log Mistake</button>
+            </div>`;
 
             const hadImage = !!currentAttachedImage;
             clearAttachedImage();
@@ -1671,20 +2164,21 @@
                         <i data-lucide="terminal" class="w-4 h-4"></i>
                     </div>
                     <div class="flex-1 bg-cyber-950 border border-neon-amber/40 rounded-xl p-4 shadow-lg space-y-3">
-                        <div class="flex items-center justify-between text-xs font-mono">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                             <span class="text-neon-amber font-bold flex items-center gap-1.5">
-                                <span>DevOps &amp; Shell Agent</span>
-                                <span class="px-1.5 py-0.2 rounded bg-neon-amber/15 text-[11px]">Command Runner</span>
+                                <span>MOE DevOps &amp; Terminal Guard</span>
+                                <span class="px-1.5 py-0.5 rounded border text-[11px] ${policyMeta.btnCls}">${policyMeta.label}</span>
+                                <span class="px-1.5 py-0.5 rounded border text-[11px] uppercase ${riskCls}">${escapeHtml(a.risk)}</span>
                             </span>
-                            <span class="text-neon-green font-bold">EXIT CODE 0</span>
+                            <span class="text-slate-400 text-[11px]">${a.gate === 'ask' ? 'Approved' : 'Auto-Gated'}</span>
                         </div>
                         <div class="bg-[#03050c] border border-cyber-800 rounded-lg p-3 font-mono text-xs text-neon-green overflow-x-auto">
                             <span class="text-slate-500">$ ${escapeHtml(cmd)}</span><br>
                             ${getSimulatedCommandOutput(cmd)}
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="appendTerminalOutput('$ ${escapeHtml(cmd)}'); executeShellCommand('${escapeHtml(cmd)}')" class="text-[11px] px-2.5 py-1 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 font-mono transition">Send to Terminal Drawer</button>
-                        </div>
+                        ${lessonsHtml}
+                        ${advisoryHtml}
+                        ${footerBar}
                     </div>
                 `;
             } else {
@@ -1697,53 +2191,49 @@
                                 <span>Multimodal Vision Agent Analysis:</span>
                             </div>
                             <div>• Inspected UI screenshot pixels &amp; DOM hierarchy.</div>
-                            <div>• Contrast ratio 7.4:1 meets WCAG AAA standards. Zero CSS overflow detected.</div>
+                            <div>• Contrast check &amp; layout responsiveness reviewed.</div>
                         </div>
                     `;
                 }
 
                 msgDiv.innerHTML = `
                     <div class="w-8 h-8 rounded-lg bg-neon-cyan/20 border border-neon-cyan/40 text-neon-cyan flex items-center justify-center shrink-0">
-                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <i data-lucide="brain-circuit" class="w-4 h-4"></i>
                     </div>
                     <div class="flex-1 bg-cyber-950 border border-cyber-700 rounded-xl p-4 shadow-lg space-y-3">
-                        <div class="flex items-center justify-between text-xs font-mono">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                             <span class="text-neon-cyan font-bold flex items-center gap-1.5">
-                                <span>Swarm Coordinator // Consensus</span>
-                                <span class="px-1.5 py-0.2 rounded bg-neon-cyan/15 text-[11px]">Confidence 0.98</span>
+                                <span>MOE Principal Full-Stack</span>
+                                <span class="px-1.5 py-0.5 rounded border text-[11px] ${policyMeta.btnCls}">${policyMeta.label}</span>
+                                <span class="px-1.5 py-0.5 rounded border text-[11px] uppercase ${riskCls}">${escapeHtml(a.risk)}</span>
                             </span>
-                            <span class="text-slate-500">Latency: 310ms</span>
+                            <span class="text-slate-500 text-[11px]">${a.experts.length} experts active</span>
                         </div>
 
-                        <!-- Collapsible DeepSeek-R1 Thought Stream Block -->
-                        <details class="think-block group bg-cyber-900/90 border border-cyber-700/80 rounded-lg p-3 text-xs font-mono" open>
+                        <details class="think-block group bg-cyber-900/90 border border-cyber-700/80 rounded-lg p-3 text-xs font-mono">
                             <summary class="flex items-center justify-between cursor-pointer select-none text-slate-400 hover:text-neon-cyan transition">
                                 <span class="flex items-center gap-2">
-                                    <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
-                                    <span class="font-bold text-neon-cyan">DeepSeek-R1 Swarm Thought Stream</span>
-                                    <span class="text-[11px] text-slate-500">(3.4s • 312 tokens)</span>
+                                    <span class="w-2 h-2 rounded-full bg-neon-cyan"></span>
+                                    <span class="font-bold text-neon-cyan">MOE Routing Plan &amp; Reasoning Trace</span>
                                 </span>
                                 <span class="text-[11px] text-slate-400 font-bold uppercase transition-transform group-open:rotate-180">▼</span>
                             </summary>
-                            <div class="mt-2.5 pt-2 border-t border-cyber-800 text-slate-300 font-sans space-y-1.5 leading-relaxed text-[11px]">
-                                <p class="text-slate-400 italic">1. Evaluating AST AST-Taint-Tree for taint propagation sinks in target module...</p>
-                                <p class="text-slate-400 italic">2. Security Sentinel verified safe context boundaries: zero user-controlled interpolations.</p>
-                                <p class="text-slate-400 italic">3. Coder Agent synthesized sanitized AST prepared statement.</p>
-                                <p class="text-slate-400 italic">4. QA Agent validated regression suite: vitest passes 44/44 tests.</p>
+                            <div class="mt-2 pt-2 border-t border-cyber-800 text-slate-300 font-sans space-y-1 leading-relaxed text-[11px]">
+                                <p>• Active experts: ${a.experts.map(e => escapeHtml(e.name)).join(' → ')}</p>
+                                <p>• Policy check (${policyMeta.label}): ${a.gate === 'ask' ? 'Explicit user approval granted' : 'Proceeded automatically'}</p>
+                                <p>• Memory lookup: ${a.matchedLessons.length} learned lesson(s) matched</p>
                             </div>
                         </details>
 
                         ${visionCard}
+                        ${lessonsHtml}
 
                         <p class="text-slate-200 text-xs font-sans leading-relaxed">
-                            Task analyzed across the swarm. Security Auditor verified clean taint flow, DevOps verified dependencies, and Code Craftsman generated the optimized implementation.
+                            Routed across <strong>${a.experts.map(e => escapeHtml(e.name)).join(', ')}</strong>. Review the risk assessment and advisory below — click <em>+ Teach / Log Mistake</em> if anything should be remembered for future tasks.
                         </p>
 
-                        <div class="p-2.5 rounded bg-cyber-900 border border-cyber-800 text-[11px] font-mono text-neon-green">
-                            ✓ Verified zero OWASP Top-10 regressions<br>
-                            ✓ Synced with TODO Task Manager<br>
-                            ✓ Ready for review in Editing Hub
-                        </div>
+                        ${advisoryHtml}
+                        ${footerBar}
                     </div>
                 `;
             }
@@ -1802,9 +2292,16 @@
             showToast(`Saved changes to ${filename} (Local Workspace)`);
         }
 
-        function requestAgentFix() {
+        async function requestAgentFix() {
             const filename = document.getElementById('current-editor-file').textContent;
-            showToast(`Swarm Agent analyzed ${filename} — 0 syntax flaws detected!`);
+            const actionText = `Auto-fix & rewrite security/syntax issues in ${filename}`;
+            const analysis = analyzeMoeAction(actionText);
+            const approved = await requestMoeApproval(actionText, analysis);
+            if (!approved) {
+                showToast(`Auto-Fix blocked under ${MOE_POLICY_META[analysis.mode].label}`);
+                return;
+            }
+            showToast(`MOE (${MOE_POLICY_META[analysis.mode].label}) analyzed ${filename} — 0 syntax flaws`);
         }
 
         // =========================================================================
@@ -2303,6 +2800,7 @@
             restoreWorkspaceState();
             updateTodoStats();
             refreshTsModeBadge();
+            refreshMoeBadges();
             if ((localStorage.getItem('gitfix_webvm_ts_mode') || 'manual') === 'auto' && (localStorage.getItem('gitfix_webvm_ts_key') || '').trim()) {
                 const drawerFrame = document.getElementById('webvm-terminal-frame');
                 if (drawerFrame) drawerFrame.src = getWebVmUrl(false);
