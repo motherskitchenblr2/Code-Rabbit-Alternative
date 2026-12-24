@@ -1634,5 +1634,17 @@ chmod +x .git/hooks/pre-commit
             }
         }
     </script>
+    <!-- Sticky Mobile Quick-Action Bar (reduces long mobile scroll friction) -->
+    <nav aria-label="Quick actions" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cyber-950/95 backdrop-blur-lg border-t border-cyber-700 px-2 py-2 grid grid-cols-3 gap-2" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));">
+        <a href="./app.html" class="min-h-[42px] rounded-xl bg-neon-green/20 border border-neon-green/50 text-neon-green text-xs font-mono font-bold flex items-center justify-center gap-1">
+            <i data-lucide="bot" class="w-3.5 h-3.5"></i><span>Workspace</span>
+        </a>
+        <a href="./simulator.html" class="min-h-[42px] rounded-xl bg-cyber-900 border border-neon-cyan/50 text-neon-cyan text-xs font-mono font-bold flex items-center justify-center gap-1">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i><span>Simulator</span>
+        </a>
+        <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="min-h-[42px] rounded-xl bg-cyber-900 border border-neon-amber/50 text-neon-amber text-xs font-mono font-bold flex items-center justify-center gap-1">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i><span>WebVM</span>
+        </a>
+    </nav>
 </body>
 </html>

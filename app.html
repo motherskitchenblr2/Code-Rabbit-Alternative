@@ -1642,17 +1642,17 @@
         }
 
         function getSimulatedCommandOutput(cmd) {
-            const lower = cmd.toLowerCase();
-            if (lower.includes('npm')) {
-                return '[+] Checked 319 packages. Zero vulnerabilities detected.<br>[+] Dependencies up to date.';
-            }
-            if (lower.includes('git')) {
-                return 'On branch main. Commit e305f46 pushed to origin. Working tree clean.';
-            }
-            if (lower.includes('ollama')) {
-                return 'Connected to Ollama service (127.0.0.1:11434). 4 local models available.';
-            }
-            return '[+] Command executed successfully in ephemeral container.';
+            const safeCmd = escapeHtml(cmd);
+            return `
+                <div class="space-y-2">
+                    <div class="text-neon-amber font-semibold">⚠ Chat cannot execute shell commands directly. Run this inside your real WebVM Linux terminal:</div>
+                    <code class="block px-2 py-1 rounded bg-black/50 text-neon-cyan select-all">${safeCmd}</code>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" data-cmd="${safeCmd}" onclick="navigator.clipboard.writeText(this.dataset.cmd).then(() => showToast('Command copied!')).catch(() => showToast('Copy blocked'))" class="min-h-[36px] px-2.5 py-1 rounded bg-cyber-800 hover:bg-cyber-700 text-slate-200 border border-cyber-600 text-[11px] font-mono">Copy Command</button>
+                        <button type="button" onclick="window.innerWidth < 768 ? openMobileTerminalTab() : (switchHub('editor'), setEditorView('terminal'))" class="min-h-[36px] px-2.5 py-1 rounded bg-neon-amber/20 hover:bg-neon-amber/30 text-neon-amber border border-neon-amber/50 text-[11px] font-mono font-bold">Open Real WebVM →</button>
+                    </div>
+                </div>
+            `;
         }
 
         function escapeHtml(str) {
