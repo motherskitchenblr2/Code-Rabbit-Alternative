@@ -4,7 +4,7 @@
 > **Tagline**: *Principled AI Engineering. Verified Code, Self-Learning Memory.*  
 > **Current Stage**: **Phase 1 — Experiment & Ground Test (Completed & Live)**  
 > **Maintained By**: Axiom Engineering / AI Pair Programmer  
-> **Last Updated**: `2026-12-24 21:20 IST`
+> **Last Updated**: `2026-12-24 21:23 IST`
 
 > **Living Document Rule**: This file MUST be updated after every completed task (feature, fix, deployment, refactor, or audit) with grounded commit hashes, exact verification results, failures encountered, root causes, and open follow-ups. **Never record raw secrets, API tokens, passwords, or private keys here.**
 
@@ -86,6 +86,8 @@ flowchart LR
 - **`638493f`**: Rebranded entire ecosystem from `Code-Rabbit-Alternative` / `Git-Fix` to **`Axiom`** (*"Principled AI Engineering. Verified Code, Self-Learning Memory."*) across 7 files (`index.html`, `app.html`, `simulator.html`, `wrangler.toml`, `worker/index.js`, `deploy/cloudflare/README.md`, `SECURITY_AUDIT.md`). Preserved live GitHub URLs, Vercel domain, Worker name, `CORS_ORIGINS`, `CODE_RABBIT_KV`, `localStorage` keys, and `.coderabbit.yaml` filename to avoid breaking production.
 - **`f6e23ed`**: Deep `/security-audit` & fixes across 6 files (see Section 5). Verified `10/10` Worker security assertions, Python `py_compile`, `vercel.json` JSON validation, HTML JS syntax, and `0` `target="_blank"` links missing `rel="noopener noreferrer"`.
 - **Live Worker Deployment (`2026-12-24 21:15 IST`)**: Deployed `code-rabbit-backend` **`v3.2.0`** (`HTTP 200`, `success: true`, `modified_on: 2026-12-24T15:45:10.774523Z`) via Cloudflare REST API v4 using MCP token, preserving all 9 bindings. Live verification: `/api/v1/health` → `v3.2.0` `healthy`, `/api/v1/moe/persona` → `Axiom MOE Principal Full-Stack Agent`, `/api/self-improvement/status` → `active` (`d1`, `ask_imp`), all 5 private routes → `HTTP 401`, Vercel `/app` → all security headers live.
+- **`32aca7a` (Axiom repo)**: Created `Doc/Development-Roadmap.md` and saved Section 5 permanent update rule in `AGENTS.md`.
+- **`0d44059` (`webvm` repo)**: Committed & pushed `config_public_terminal.js` (`uid: 0`, `gid: 0`, `HOME=/root`, `USER=root`) and `static/_headers` (`COOP`, `COEP`, `CORP`, `nosniff`, `Referrer-Policy`). Skipped unrelated 19-line `package-lock.json` diff.
 
 ---
 
