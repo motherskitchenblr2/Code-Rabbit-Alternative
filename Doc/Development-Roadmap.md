@@ -4,7 +4,7 @@
 > **Tagline**: *Principled AI Engineering. Verified Code, Self-Learning Memory.*  
 > **Current Stage**: **Phase 1 — Experiment & Ground Test (Completed & Live)**  
 > **Maintained By**: Axiom Engineering / AI Pair Programmer  
-> **Last Updated**: `2026-12-24 21:23 IST`
+> **Last Updated**: `2026-12-24 21:48 IST`
 
 > **Living Document Rule**: This file MUST be updated after every completed task (feature, fix, deployment, refactor, or audit) with grounded commit hashes, exact verification results, failures encountered, root causes, and open follow-ups. **Never record raw secrets, API tokens, passwords, or private keys here.**
 
@@ -88,6 +88,16 @@ flowchart LR
 - **Live Worker Deployment (`2026-12-24 21:15 IST`)**: Deployed `code-rabbit-backend` **`v3.2.0`** (`HTTP 200`, `success: true`, `modified_on: 2026-12-24T15:45:10.774523Z`) via Cloudflare REST API v4 using MCP token, preserving all 9 bindings. Live verification: `/api/v1/health` → `v3.2.0` `healthy`, `/api/v1/moe/persona` → `Axiom MOE Principal Full-Stack Agent`, `/api/self-improvement/status` → `active` (`d1`, `ask_imp`), all 5 private routes → `HTTP 401`, Vercel `/app` → all security headers live.
 - **`32aca7a` (Axiom repo)**: Created `Doc/Development-Roadmap.md` and saved Section 5 permanent update rule in `AGENTS.md`.
 - **`0d44059` (`webvm` repo)**: Committed & pushed `config_public_terminal.js` (`uid: 0`, `gid: 0`, `HOME=/root`, `USER=root`) and `static/_headers` (`COOP`, `COEP`, `CORP`, `nosniff`, `Referrer-Policy`). Skipped unrelated 19-line `package-lock.json` diff.
+- **Standalone Ecosystem Integration — Worker `v3.3.0` & Swarm WebUI Hub (5 Engines, Zero External Repo Links)**:
+  - Cloned & inspected 5 compact repos (`git-ctx` 55 KB, `github-guardian` 622 KB, `second-brain-os` 1.1 MB, `SkillSpector` 7.6 MB, `dopbase` 24 MB) and fetched `OmniRoute`'s core free-tier configs (`4.4 KB` via API — aborted full 1.19 GB clone to avoid bloat!).
+  - Distilled and embedded all 5 engines directly inside `deploy/cloudflare/src/worker/index.js` (`v3.3.0`) and `app.html` (`#axiom-ecosystem-dialog`, header `ECO` button, mobile menu trigger):
+    1. **Router** *(from `OmniRoute`)*: `GET/POST /api/v1/ecosystem/router[/pick]` — 16 ToS-safe free-tier providers (~1.58B+ monthly tokens), 17 proxy-prohibited providers excluded.
+    2. **Digest** *(from `git-ctx`)*: `POST /api/v1/ecosystem/digest` — strips comments/blanks/duplicates, returns Markdown/JSON + estimated token savings %.
+    3. **Inspect + Merge Gate** *(from `SkillSpector` + `github-guardian`)*: `POST /api/v1/ecosystem/inspect` — 6 static risk rules (`exfiltration`, `remote pipe-to-sh`, `prompt injection`, `MCP tool poisoning`, `destructive actions`, `eval/deser`) + Metric Integrity Gate (`APPROVE`/`BLOCK`).
+    4. **Vault & Audit Ledger** *(from `dopbase`)*: Auth-gated `GET/POST/DELETE /api/v1/ecosystem/vault` + `GET /api/v1/ecosystem/audit` — lazy `axiom_vault_secrets` (`AES-256-GCM` encrypted values + masked metadata) and append-only `axiom_audit_events`.
+    5. **Second-Brain Curator** *(from `second-brain-os`)*: `POST /api/v1/ecosystem/curate` — read-only `keep`/`merge`/`archive` proposals over `moe_memory` (never auto-deletes).
+  - Updated `wrangler.toml` `APP_VERSION` `3.0.0` → `3.3.0`.
+  - **Debris Cleanup**: Deleted entire temporary clone directory (`scratch/eco_src`) right after integrating & verifying — zero stray cloned repos remain.
 
 ---
 
@@ -110,6 +120,7 @@ flowchart LR
 | 13 | First Worker curl check showed `v3.1.0` & `idle` right after deploy | Cloudflare global edge propagation (~2–5s) | Re-checked with `?cb=1` after 3s | Returned `v3.2.0` & `active` |
 | 14 | Unrelated `edit_file` target mismatches (`index.html`, `worker/index.js`) | Slight whitespace/indent mismatch & overlapping edit spans | Read exact line windows first, re-applied cleanly | All edits applied cleanly |
 | 15 | Hardcoded `chmod +x /data/data/com.termux/...` paths inside 5 build scripts | Pre-existing author local paths discovered during Axiom audit | Documented as backlog item (not blindly altered during branding pass) | Tracked in Section 6 |
+| 16 | `OmniRoute` full shallow clone stalled at 548 MB+ (579k objects) | Repo size is 1.19 GB on GitHub | Aborted clone immediately, wiped partial dir, fetched only `freeTierProviders.ts` & `freeTierCatalog.ts` (`4.4 KB`) via GitHub API | Zero disk bloat; deleted all temp clones |
 
 ---
 

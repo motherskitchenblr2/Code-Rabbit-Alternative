@@ -211,6 +211,12 @@
                 <span class="hidden xl:inline">Patch</span>
             </button>
 
+            <!-- Axiom Ecosystem Hub (5 Standalone Engines) -->
+            <button id="eco-header-btn" onclick="openEcosystemHub()" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-neon-magenta/40 text-neon-magenta text-[11px] sm:text-xs font-mono font-bold transition shrink-0" title="Axiom Ecosystem Hub: Free Router, Context Digest, Skill Inspector, Vault & Memory Curator">
+                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">ECO</span>
+            </button>
+
             <!-- MOE Autonomy Policy Toggle (Yolo / Ask Imp / P.A) -->
             <button id="moe-header-btn" onclick="openMoeSettings()" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-neon-cyan/50 text-neon-cyan text-[11px] sm:text-xs font-mono font-bold transition shrink-0" title="MOE Agent Persona & Access Policy (Yolo / Ask Imp / P.A)">
                 <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
@@ -1171,6 +1177,10 @@
                 <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-amber flex items-center gap-2 text-neon-amber">
                     <i data-lucide="external-link" class="w-4 h-4"></i><span>WebVM Full</span>
                 </a>
+                <button onclick="this.closest('dialog').close(); openEcosystemHub()" class="min-h-[44px] px-3 rounded-xl bg-neon-magenta/15 border border-neon-magenta/50 flex items-center justify-between text-left text-neon-magenta col-span-2">
+                    <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4"></i><span>Axiom Ecosystem (5 Engines)</span></span>
+                    <span class="text-[11px] font-bold">v3.3</span>
+                </button>
                 <button onclick="this.closest('dialog').close(); openMoeSettings()" class="min-h-[44px] px-3 rounded-xl bg-neon-cyan/15 border border-neon-cyan/50 flex items-center justify-between text-left text-neon-cyan col-span-2">
                     <span class="flex items-center gap-2"><i data-lucide="brain-circuit" class="w-4 h-4"></i><span>MOE Agent &amp; Policy</span></span>
                     <span id="mobile-moe-badge" class="px-2 py-0.5 rounded bg-cyber-950 border border-neon-cyan/40 text-[11px] font-bold">ASK IMP</span>
@@ -1195,6 +1205,65 @@
                     <a href="./index.html#security" class="hover:text-neon-cyan">Privacy</a>
                     <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-neon-cyan">MIT</a>
                 </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for Axiom Ecosystem Hub (5 Standalone Engines, Zero External Repo Links) -->
+    <dialog id="axiom-ecosystem-dialog" onclick="if(event.target===this)this.close()" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2.5">
+                <div>
+                    <div class="font-display font-bold text-sm text-white flex items-center gap-2">
+                        <i data-lucide="layers" class="w-4 h-4 text-neon-magenta"></i>Axiom Ecosystem Hub
+                    </div>
+                    <div class="text-[11px] text-slate-400">5 Standalone Built-In Engines · Zero External Repo Calls</div>
+                </div>
+                <button onclick="this.closest('dialog').close()" class="min-w-[40px] min-h-[40px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300 flex items-center justify-center" aria-label="Close ecosystem hub">✕</button>
+            </div>
+            <div class="grid grid-cols-5 gap-1 text-[11px]" id="eco-tab-bar">
+                <button type="button" data-eco-tab="router" onclick="switchEcoTab('router')" class="min-h-[38px] rounded-lg border border-neon-cyan bg-neon-cyan/20 text-neon-cyan font-bold">Router</button>
+                <button type="button" data-eco-tab="digest" onclick="switchEcoTab('digest')" class="min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold">Digest</button>
+                <button type="button" data-eco-tab="inspect" onclick="switchEcoTab('inspect')" class="min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold">Inspect</button>
+                <button type="button" data-eco-tab="vault" onclick="switchEcoTab('vault')" class="min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold">Vault</button>
+                <button type="button" data-eco-tab="curate" onclick="switchEcoTab('curate')" class="min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold">Curate</button>
+            </div>
+            <div id="eco-panel-router" class="eco-panel space-y-2.5">
+                <div class="text-[11px] text-slate-400">Free-tier AI provider router with automatic ToS-avoid exclusions (standalone built-in catalog).</div>
+                <button type="button" onclick="loadEcoRouter()" class="min-h-[38px] px-3 rounded-lg bg-neon-cyan text-cyber-950 font-bold">Pick Best Free Provider</button>
+                <div id="eco-router-out" class="space-y-1.5 text-[11px]"></div>
+            </div>
+            <div id="eco-panel-digest" class="eco-panel hidden space-y-2.5">
+                <textarea id="eco-digest-in" rows="4" placeholder="Paste code, logs, or docs to strip comments/blanks/duplicates..." class="w-full p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-cyan focus:outline-none"></textarea>
+                <div class="flex gap-2">
+                    <button type="button" onclick="runEcoDigest('markdown')" class="min-h-[38px] px-3 rounded-lg bg-neon-cyan text-cyber-950 font-bold">Compress MD</button>
+                    <button type="button" onclick="runEcoDigest('json')" class="min-h-[38px] px-3 rounded-lg bg-cyber-800 border border-cyber-600 text-white font-bold">Compress JSON</button>
+                </div>
+                <div id="eco-digest-out" class="space-y-1.5 text-[11px]"></div>
+            </div>
+            <div id="eco-panel-inspect" class="eco-panel hidden space-y-2.5">
+                <textarea id="eco-inspect-in" rows="4" placeholder="Paste any agent skill, script, diff, or prompt to scan + run PR merge gate..." class="w-full p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-amber focus:outline-none"></textarea>
+                <button type="button" onclick="runEcoInspect()" class="min-h-[38px] px-3 rounded-lg bg-neon-amber text-cyber-950 font-bold">Scan &amp; Check Merge Gate</button>
+                <div id="eco-inspect-out" class="space-y-1.5 text-[11px]"></div>
+            </div>
+            <div id="eco-panel-vault" class="eco-panel hidden space-y-2.5">
+                <div class="text-[11px] text-slate-400">AES-256-GCM encrypted secret vault &amp; append-only audit log on Cloudflare D1 (uses optional Admin JWT from MOE Settings).</div>
+                <div class="grid grid-cols-3 gap-1.5">
+                    <input id="eco-v-proj" type="text" value="axiom" placeholder="project" class="min-h-[36px] px-2 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                    <input id="eco-v-env" type="text" value="prod" placeholder="env" class="min-h-[36px] px-2 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                    <input id="eco-v-key" type="text" placeholder="SECRET_KEY" class="min-h-[36px] px-2 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                </div>
+                <div class="flex gap-1.5">
+                    <input id="eco-v-val" type="password" placeholder="Secret value (optional, stored encrypted)" autocomplete="off" class="flex-1 min-h-[36px] px-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                    <button type="button" onclick="saveEcoVaultSecret()" class="min-h-[36px] px-3 rounded-lg bg-neon-green/20 border border-neon-green/50 text-neon-green font-bold">Save</button>
+                    <button type="button" onclick="loadEcoVault()" class="min-h-[36px] px-3 rounded-lg bg-cyber-800 border border-cyber-600 text-slate-200 font-bold">Refresh</button>
+                </div>
+                <div id="eco-vault-out" class="space-y-1.5 text-[11px] max-h-48 overflow-y-auto"></div>
+            </div>
+            <div id="eco-panel-curate" class="eco-panel hidden space-y-2.5">
+                <div class="text-[11px] text-slate-400">Read-only Second-Brain Curator: proposes merges/archives on MOE memory (never auto-deletes).</div>
+                <button type="button" onclick="runEcoCurate()" class="min-h-[38px] px-3 rounded-lg bg-neon-magenta/20 border border-neon-magenta/50 text-neon-magenta font-bold">Analyze Memory</button>
+                <div id="eco-curate-out" class="space-y-1.5 text-[11px]"></div>
             </div>
         </div>
     </dialog>
@@ -1737,6 +1806,157 @@
         function sendQuickPrompt(promptText) {
             document.getElementById('chat-input').value = promptText;
             handleChatSubmit(new Event('submit'));
+        }
+
+        // =========================================================================
+        // AXIOM ECOSYSTEM HUB (5 Standalone Built-In Engines — Zero External Repos)
+        // =========================================================================
+        function openEcosystemHub(tab = 'router') {
+            const dlg = document.getElementById('axiom-ecosystem-dialog');
+            if (!dlg) return;
+            switchEcoTab(tab);
+            dlg.showModal();
+        }
+
+        function switchEcoTab(tab) {
+            document.querySelectorAll('.eco-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`eco-panel-${tab}`)?.classList.remove('hidden');
+            document.querySelectorAll('#eco-tab-bar [data-eco-tab]').forEach(b => {
+                const active = b.dataset.ecoTab === tab;
+                b.className = active
+                    ? 'min-h-[38px] rounded-lg border border-neon-cyan bg-neon-cyan/20 text-neon-cyan font-bold'
+                    : 'min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold hover:text-white';
+            });
+            if (tab === 'router') loadEcoRouter();
+            if (tab === 'vault') loadEcoVault();
+        }
+
+        async function loadEcoRouter() {
+            const out = document.getElementById('eco-router-out');
+            if (!out) return;
+            out.innerHTML = '<div class="text-slate-400">Querying Axiom Router...</div>';
+            try {
+                const d = await (await fetch(`${MOE_API_BASE}/api/v1/ecosystem/router`)).json();
+                const sel = d.selected ? `${escapeHtml(d.selected.id)} (${Math.round(d.selected.monthly_tokens / 1e6)}M/mo)` : 'none';
+                const rows = (d.fallbacks || []).map(f => `<span class="px-2 py-0.5 rounded bg-cyber-900 border border-cyber-800">${escapeHtml(f.id)} ${Math.round(f.monthly_tokens / 1e6)}M</span>`).join(' ');
+                out.innerHTML = `
+                    <div class="p-2.5 rounded-lg bg-cyber-900 border border-neon-green/40 space-y-1.5">
+                        <div class="text-neon-green font-bold">Best Free Provider: ${sel}</div>
+                        <div class="text-slate-300">${d.provider_count} ToS-safe providers · ${(d.total_monthly_tokens / 1e9).toFixed(2)}B tokens/mo · ${d.tos_excluded_count} proxy-prohibited excluded</div>
+                        <div class="flex flex-wrap gap-1 pt-1">Fallbacks: ${rows}</div>
+                    </div>`;
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Router error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
+        }
+
+        async function runEcoDigest(fmt) {
+            const text = (document.getElementById('eco-digest-in')?.value || '').trim();
+            const out = document.getElementById('eco-digest-out');
+            if (!text || !out) { showToast('Paste content first'); return; }
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/digest`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content: text, format: fmt }),
+                });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                out.innerHTML = `
+                    <div class="p-2.5 rounded-lg bg-cyber-900 border border-neon-cyan/40 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="text-neon-green font-bold">Saved ${d.saved_percent}% (~${d.est_original_tokens} → ${d.est_compressed_tokens} tokens)</span>
+                        <button type="button" data-digest="${escapeHtml(d.digest)}" onclick="navigator.clipboard.writeText(this.dataset.digest).then(()=>showToast('Digest copied!')).catch(()=>showToast('Copy blocked'))" class="px-2 py-0.5 rounded bg-cyber-800 border border-cyber-600 text-slate-200">Copy</button></div>
+                        <pre class="max-h-40 overflow-auto p-2 rounded bg-black/50 text-slate-200 whitespace-pre-wrap">${escapeHtml(d.digest)}</pre>
+                    </div>`;
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Digest error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
+        }
+
+        async function runEcoInspect() {
+            const content = (document.getElementById('eco-inspect-in')?.value || '').trim();
+            const out = document.getElementById('eco-inspect-out');
+            if (!content || !out) { showToast('Paste content to inspect'); return; }
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/inspect`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content }),
+                });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                const ok = d.merge_gate?.verdict === 'APPROVE';
+                const fHtml = (d.findings || []).map(f => `<div class="text-amber-200">• [${escapeHtml(f.severity.toUpperCase())}] <strong>${escapeHtml(f.rule)}</strong>: ${escapeHtml(f.message)}</div>`).join('') || '<div class="text-neon-green">• Zero risk signatures matched.</div>';
+                out.innerHTML = `
+                    <div class="p-2.5 rounded-lg bg-cyber-900 border ${ok ? 'border-neon-green/50' : 'border-red-500/60'} space-y-1.5">
+                        <div class="flex items-center justify-between font-bold"><span class="${ok ? 'text-neon-green' : 'text-red-400'}">Merge Gate: ${escapeHtml(d.merge_gate.verdict)}</span><span class="uppercase text-neon-amber">Risk: ${escapeHtml(d.risk)}</span></div>
+                        ${fHtml}
+                    </div>`;
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Inspect error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
+        }
+
+        function _ecoJwt() {
+            return localStorage.getItem('gitfix_moe_d1_jwt') || localStorage.getItem('token') || '';
+        }
+
+        async function loadEcoVault() {
+            const out = document.getElementById('eco-vault-out');
+            if (!out) return;
+            const jwt = _ecoJwt();
+            if (!jwt) {
+                out.innerHTML = '<div class="p-2 rounded bg-cyber-900 border border-cyber-800 text-slate-400">Add your Worker Admin JWT inside <strong>MOE Settings</strong> to manage encrypted D1 Vault secrets &amp; audit events.</div>';
+                return;
+            }
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/vault`, { headers: { Authorization: `Bearer ${jwt}` } });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                const rows = (d.secrets || []).map(s => `<div class="p-2 rounded bg-cyber-900 border border-cyber-800 flex justify-between"><span>${escapeHtml(s.project)}/${escapeHtml(s.env_name)} · <strong class="text-neon-cyan">${escapeHtml(s.secret_key)}</strong></span><span class="text-slate-400">${escapeHtml(s.masked)} v${s.version}</span></div>`).join('');
+                out.innerHTML = rows || '<div class="text-slate-500 italic">Vault empty — save your first secret metadata above.</div>';
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Vault error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
+        }
+
+        async function saveEcoVaultSecret() {
+            const jwt = _ecoJwt();
+            if (!jwt) { showToast('Paste Worker Admin JWT in MOE Settings first'); openMoeSettings(); return; }
+            const project = document.getElementById('eco-v-proj')?.value.trim() || 'axiom';
+            const env_name = document.getElementById('eco-v-env')?.value.trim() || 'prod';
+            const key = document.getElementById('eco-v-key')?.value.trim();
+            const value = document.getElementById('eco-v-val')?.value || '';
+            if (!key) { showToast('Enter a secret key name'); return; }
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/vault`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
+                    body: JSON.stringify({ project, env_name, key, value }),
+                });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                document.getElementById('eco-v-val').value = '';
+                showToast(`Encrypted & logged ${project}/${env_name}/${key}`);
+                loadEcoVault();
+            } catch (err) {
+                showToast(`Vault save failed: ${err.message}`);
+            }
+        }
+
+        async function runEcoCurate() {
+            const out = document.getElementById('eco-curate-out');
+            if (!out) return;
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/curate`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ lessons: getMoeMemory() }),
+                });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                const props = (d.proposals || []).map(p => `<div>• <strong class="uppercase text-neon-cyan">${escapeHtml(p.action)}</strong> (${escapeHtml(p.id)}): ${escapeHtml(p.reason)}</div>`).join('') || '<div class="text-neon-green">• Memory looks clean — no merges or archives proposed.</div>';
+                out.innerHTML = `<div class="p-2.5 rounded-lg bg-cyber-900 border border-neon-magenta/40 space-y-1"><div class="text-neon-magenta font-bold">Read-Only Curation (${d.total_lessons} lessons · ${d.summary.keep} keep · ${d.summary.merge} merge · ${d.summary.archive} archive)</div>${props}</div>`;
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Curate error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
         }
 
         // =========================================================================

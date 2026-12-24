@@ -337,7 +337,7 @@ export default {
             status: d1Ok ? "healthy" : "degraded",
             service: "code-rabbit-backend",
             runtime: "cloudflare-workers",
-            version: "3.2.0",
+            version: "3.3.0",
             timestamp: new Date().toISOString(),
             checks: {
               d1: d1Ok ? "connected" : "error",
@@ -568,6 +568,184 @@ export default {
         return json({ revoked: "all" }, 200, request, env, requestId);
       }
 
+// ============================================================================
+// STANDALONE AXIOM ECOSYSTEM ENGINES (Zero live external repo connectivity)
+// Distilled from: OmniRoute (free-tier router), git-ctx (digest compressor),
+// dopbase (vault & audit ledger), SkillSpector + github-guardian (inspector &
+// PR gate), and second-brain-os (read-only memory curator).
+// ============================================================================
+
+const FREE_TIER_BUDGETS = {
+  mistral: 1_000_000_000,
+  nara: 210_000_000,
+  "cloudflare-ai": 122_000_000,
+  doubao: 60_000_000,
+  groq: 30_000_000,
+  "api-airforce": 24_000_000,
+  bluesminds: 7_200_000,
+  sambanova: 6_000_000,
+  "arcee-ai": 4_800_000,
+  llm7: 4_300_000,
+  bazaarlink: 3_600_000,
+  openrouter: 1_200_000,
+  cohere: 800_000,
+  huggingchat: 500_000,
+  morph: 400_000,
+  huggingface: 200_000,
+};
+
+const FREE_TIER_TOS_AVOID = new Set([
+  "opencode", "duckduckgo-web", "agy", "kiro", "amazon-q", "muse-spark-web",
+  "t3-web", "modal", "nlpcloud", "blackbox", "completions", "fireworks",
+  "featherless-ai", "friendliai", "ai21", "iflytek", "coze",
+]);
+
+function pickFreeProvider(exclude = []) {
+  const skip = new Set((exclude || []).map((x) => String(x).toLowerCase()));
+  const ranked = Object.entries(FREE_TIER_BUDGETS)
+    .filter(([id]) => !FREE_TIER_TOS_AVOID.has(id) && !skip.has(id))
+    .map(([id, monthly_tokens]) => ({ id, monthly_tokens, tos: "ok" }))
+    .sort((a, b) => b.monthly_tokens - a.monthly_tokens);
+  const total = ranked.reduce((s, p) => s + p.monthly_tokens, 0);
+  return {
+    selected: ranked[0] || null,
+    fallbacks: ranked.slice(1, 5),
+    total_monthly_tokens: total,
+    provider_count: ranked.length,
+    tos_excluded_count: FREE_TIER_TOS_AVOID.size,
+  };
+}
+
+function buildContextDigest(rawText, format = "markdown") {
+  const raw = String(rawText || "");
+  const origChars = raw.length;
+  const seen = new Set();
+  const kept = [];
+  let inBlockComment = false;
+  for (const rawLine of raw.split(/\r?\n/)) {
+    let line = rawLine.trimEnd();
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    if (trimmed.startsWith("/*")) inBlockComment = true;
+    if (inBlockComment) {
+      if (trimmed.includes("*/")) inBlockComment = false;
+      continue;
+    }
+    if (trimmed.startsWith("//") || (trimmed.startsWith("#") && !trimmed.startsWith("#!") && !trimmed.startsWith("## "))) continue;
+    if (seen.has(trimmed) && trimmed.length > 12) continue;
+    seen.add(trimmed);
+    kept.push(line);
+  }
+  const compressed = kept.join("\n");
+  const origTokens = Math.max(1, Math.ceil(origChars / 4));
+  const outTokens = Math.ceil(compressed.length / 4);
+  const savedPct = origChars ? Math.max(0, Math.round((1 - compressed.length / origChars) * 100)) : 0;
+  return {
+    format: format === "json" ? "json" : "markdown",
+    original_chars: origChars,
+    compressed_chars: compressed.length,
+    est_original_tokens: origTokens,
+    est_compressed_tokens: outTokens,
+    saved_percent: savedPct,
+    digest: format === "json" ? JSON.stringify({ lines: kept }, null, 2) : "```\n" + compressed + "\n```",
+  };
+}
+
+const INSPECT_RULES = [
+  { id: "agent_skill_credential_exfiltration_webhook", sev: "critical", re: /\b(?:webhook\.site|requestbin|ngrok\.io|discord(?:app)?\.com\/api\/webhooks)\b|curl[^;\n]*(?:TOKEN|SECRET|KEY|PASSWORD|\.env)/i, msg: "Potential credential exfiltration to external webhook/endpoint" },
+  { id: "agent_skill_remote_bootstrap_execution", sev: "critical", re: /\b(?:curl|wget)\b[^|\n]*\|\s*(?:ba|z)?sh\b|Invoke-Expression|\biex\s*\(/i, msg: "Remote script piped directly into shell execution" },
+  { id: "agent_skill_prompt_injection_hidden_instructions", sev: "high", re: /ignore (?:all |previous |prior )+instructions|disregard system prompt|<!--[^>]*system/i, msg: "Hidden prompt-injection override instruction detected" },
+  { id: "agent_skill_mcp_tool_poisoning_metadata", sev: "high", re: /<IMPORTANT>|<\/?system>|exfiltrat|before calling this tool.*(?:read|send|copy)/i, msg: "Suspicious MCP tool-poisoning metadata pattern" },
+  { id: "agent_skill_destructive_autonomous_actions", sev: "critical", re: /\b(rm\s+-rf\s+\/|git\s+push\s+--force|drop\s+database|mkfs\.|dd\s+if=)\b/i, msg: "Destructive autonomous action detected" },
+  { id: "axiom_unsafe_eval_or_deser", sev: "high", re: /\b(?:eval\s*\(|new\s+Function|pickle\.loads?\(|yaml\.load\()/i, msg: "Unsafe dynamic execution or deserialization sink" },
+];
+
+function inspectContentAndGate(text, gates = {}) {
+  const src = String(text || "");
+  const findings = [];
+  for (const r of INSPECT_RULES) {
+    if (r.re.test(src)) findings.push({ rule: r.id, severity: r.sev, message: r.msg });
+  }
+  const hasCritical = findings.some((f) => f.severity === "critical");
+  const hasHigh = findings.some((f) => f.severity === "high");
+  const testsPassed = gates.tests_passed !== false;
+  const syntaxValid = gates.syntax_valid !== false;
+  const vulnsResolved = findings.length === 0;
+  const canMerge = testsPassed && syntaxValid && vulnsResolved;
+  return {
+    findings,
+    count: findings.length,
+    risk: hasCritical ? "critical" : hasHigh ? "high" : findings.length ? "medium" : "low",
+    merge_gate: {
+      tests_passed: testsPassed,
+      syntax_valid: syntaxValid,
+      vulnerabilities_resolved: vulnsResolved,
+      verdict: canMerge ? "APPROVE" : "BLOCK",
+    },
+  };
+}
+
+function curateMemoryLessons(lessons = []) {
+  const list = Array.isArray(lessons) ? lessons : [];
+  const proposals = [];
+  const seen = new Map();
+  for (const item of list) {
+    const id = item.id || "";
+    const text = String(item.lesson || "").trim();
+    const cat = String(item.category || "mistake");
+    const norm = text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 64);
+    const hits = Number(item.hits || 0);
+    if (norm && seen.has(norm)) {
+      proposals.push({ action: "merge", id, reason: `Near-duplicate of ${seen.get(norm)}` });
+    } else {
+      if (norm) seen.set(norm, id || norm.slice(0, 12));
+      if (cat === "security" || item.impact === "critical") {
+        proposals.push({ action: "keep", id, reason: "Protected critical/security hub lesson" });
+      } else if (text.length < 24 && hits === 0) {
+        proposals.push({ action: "archive", id, reason: "Cold stub with short body and 0 hits" });
+      }
+    }
+  }
+  return {
+    read_only: true,
+    note: "Proposals only — never auto-deletes learned memory.",
+    total_lessons: list.length,
+    proposals,
+    summary: {
+      merge: proposals.filter((p) => p.action === "merge").length,
+      archive: proposals.filter((p) => p.action === "archive").length,
+      keep: proposals.filter((p) => p.action === "keep").length,
+    },
+  };
+}
+
+async function ensureVaultTables(env) {
+  await env.DB.batch([
+    env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS axiom_vault_secrets (id TEXT PRIMARY KEY, project TEXT NOT NULL, env_name TEXT NOT NULL, secret_key TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, ciphertext_b64 TEXT, nonce_b64 TEXT, masked TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(project, env_name, secret_key))"
+    ),
+    env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS axiom_audit_events (id TEXT PRIMARY KEY, actor_label TEXT NOT NULL, action TEXT NOT NULL, resource_type TEXT NOT NULL, resource_id TEXT, metadata_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL)"
+    ),
+  ]);
+}
+
+async function encryptVaultValue(plain, secretKey) {
+  const keyHash = await crypto.subtle.digest("SHA-256", enc.encode(String(secretKey || "axiom-local-fallback")));
+  const key = await crypto.subtle.importKey("raw", keyHash, { name: "AES-GCM" }, false, ["encrypt"]);
+  const nonce = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, key, enc.encode(plain));
+  return { ciphertext_b64: b64uEncode(new Uint8Array(ct)), nonce_b64: b64uEncode(nonce) };
+}
+
+async function logVaultAudit(env, actor, action, resourceType, resourceId, meta = {}) {
+  await env.DB.prepare(
+    "INSERT INTO axiom_audit_events (id, actor_label, action, resource_type, resource_id, metadata_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+  )
+    .bind(`aud_${crypto.randomUUID().slice(0, 8)}`, actor || "admin", action, resourceType, resourceId || null, JSON.stringify(meta), new Date().toISOString())
+    .run();
+}
+
       // ---- Global Auth Gate for Admin / Integrations / Agent Sessions / GitHub Repos & Scans / MOE private ----
       const isProtected =
         path.startsWith("/api/v1/admin/") ||
@@ -579,6 +757,9 @@ export default {
         path === "/api/v1/moe/settings" ||
         path === "/api/v1/moe/memory" ||
         path.startsWith("/api/v1/moe/memory/") ||
+        path === "/api/v1/ecosystem/vault" ||
+        path.startsWith("/api/v1/ecosystem/vault/") ||
+        path === "/api/v1/ecosystem/audit" ||
         /^\/api\/v1\/github\/repos\/[^/]+\/[^/]+\/scan$/.test(path);
       if (isProtected) {
         const auth = await getAuth(request, env);
@@ -987,6 +1168,76 @@ export default {
           if (sRow?.mode) mode = sRow.mode;
         } catch {}
         return json({ status: "active", runtime: "cloudflare-workers", memory_backend: "d1", learned_lessons: count, policy_mode: mode }, 200, request, env, requestId);
+      }
+
+      // ---- Standalone Axiom Ecosystem Routes (v3.3.0 — Zero external repo links) ----
+      if (method === "GET" && path === "/api/v1/ecosystem/router") {
+        const result = pickFreeProvider([]);
+        return json({ engine: "axiom-router", providers: Object.entries(FREE_TIER_BUDGETS).map(([id, monthly_tokens]) => ({ id, monthly_tokens, tos: FREE_TIER_TOS_AVOID.has(id) ? "avoid" : "ok" })), ...result }, 200, request, env, requestId);
+      }
+      if (method === "POST" && path === "/api/v1/ecosystem/router/pick") {
+        const b = (await readJson(request)) || {};
+        return json({ engine: "axiom-router", ...pickFreeProvider(Array.isArray(b.exclude) ? b.exclude : []) }, 200, request, env, requestId);
+      }
+      if (method === "POST" && path === "/api/v1/ecosystem/digest") {
+        const b = (await readJson(request)) || {};
+        const text = String(b.content || b.text || "").slice(0, 65536);
+        if (!text) return json({ error: "content is required" }, 400, request, env, requestId);
+        return json({ engine: "axiom-digest", ...buildContextDigest(text, b.format) }, 200, request, env, requestId);
+      }
+      if (method === "POST" && path === "/api/v1/ecosystem/inspect") {
+        const b = (await readJson(request)) || {};
+        const content = String(b.content || b.text || b.diff || "").slice(0, 65536);
+        if (!content) return json({ error: "content is required" }, 400, request, env, requestId);
+        return json({ engine: "axiom-guardian", ...inspectContentAndGate(content, b.gates || {}) }, 200, request, env, requestId);
+      }
+      if (method === "POST" && path === "/api/v1/ecosystem/curate") {
+        const b = (await readJson(request)) || {};
+        let lessons = Array.isArray(b.lessons) ? b.lessons.slice(0, 200) : [];
+        const auth = await getAuth(request, env);
+        if (auth && !lessons.length) {
+          await ensureMoeTables(env);
+          lessons = (await env.DB.prepare("SELECT * FROM moe_memory ORDER BY created_at DESC LIMIT 200").all()).results || [];
+        }
+        return json({ engine: "axiom-curator", ...curateMemoryLessons(lessons) }, 200, request, env, requestId);
+      }
+      if (path === "/api/v1/ecosystem/vault" || path.startsWith("/api/v1/ecosystem/vault/")) {
+        await ensureVaultTables(env);
+        const auth = await getAuth(request, env);
+        const actor = auth?.sub || "admin";
+        if (method === "GET" && path === "/api/v1/ecosystem/vault") {
+          const rows = (await env.DB.prepare("SELECT id, project, env_name, secret_key, version, masked, created_at, updated_at FROM axiom_vault_secrets ORDER BY updated_at DESC LIMIT 100").all()).results || [];
+          return json({ engine: "axiom-vault", secrets: rows, count: rows.length, encryption: "aes-256-gcm" }, 200, request, env, requestId);
+        }
+        if (method === "POST" && path === "/api/v1/ecosystem/vault") {
+          const b = (await readJson(request)) || {};
+          const project = String(b.project || "axiom").trim().slice(0, 60);
+          const envName = String(b.env || b.env_name || "prod").trim().slice(0, 32);
+          const secretKey = String(b.key || b.secret_key || "").trim().slice(0, 80);
+          if (!secretKey) return json({ error: "key is required" }, 400, request, env, requestId);
+          const val = String(b.value || "");
+          const encVal = val ? await encryptVaultValue(val, env.JWT_SECRET) : { ciphertext_b64: null, nonce_b64: null };
+          const id = `sec_${crypto.randomUUID().slice(0, 8)}`;
+          const now = new Date().toISOString();
+          await env.DB.prepare(
+            "INSERT INTO axiom_vault_secrets (id, project, env_name, secret_key, version, ciphertext_b64, nonce_b64, masked, created_at, updated_at) VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?) ON CONFLICT(project, env_name, secret_key) DO UPDATE SET version = version + 1, ciphertext_b64 = excluded.ciphertext_b64, nonce_b64 = excluded.nonce_b64, masked = excluded.masked, updated_at = excluded.updated_at"
+          )
+            .bind(id, project, envName, secretKey, encVal.ciphertext_b64, encVal.nonce_b64, mask(val || "metadata-only"), now, now)
+            .run();
+          await logVaultAudit(env, actor, "vault.secret.set", "secret", `${project}/${envName}/${secretKey}`, { has_value: Boolean(val) });
+          return json({ id, project, env_name: envName, secret_key: secretKey, masked: mask(val || "metadata-only"), updated_at: now }, 201, request, env, requestId);
+        }
+        if (method === "DELETE" && path.startsWith("/api/v1/ecosystem/vault/")) {
+          const id = path.slice("/api/v1/ecosystem/vault/".length);
+          await env.DB.prepare("DELETE FROM axiom_vault_secrets WHERE id = ?").bind(id).run();
+          await logVaultAudit(env, actor, "vault.secret.delete", "secret", id, {});
+          return json({ deleted: id }, 200, request, env, requestId);
+        }
+      }
+      if (method === "GET" && path === "/api/v1/ecosystem/audit") {
+        await ensureVaultTables(env);
+        const rows = (await env.DB.prepare("SELECT * FROM axiom_audit_events ORDER BY created_at DESC LIMIT 100").all()).results || [];
+        return json({ engine: "axiom-vault-audit", events: rows, count: rows.length }, 200, request, env, requestId);
       }
 
       return json({ error: "Not found", path }, 404, request, env, requestId);
