@@ -227,7 +227,7 @@
             <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex p-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-neon-amber border border-neon-amber/40 transition shrink-0" title="Open Live WebVM (git, node, python, apt)">
                 <i data-lucide="hard-drive" class="w-4 h-4"></i>
             </a>
-            <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative" target="_blank" class="hidden sm:inline-flex p-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-white border border-cyber-700 transition shrink-0" title="GitHub Repo">
+            <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex p-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-white border border-cyber-700 transition shrink-0" title="GitHub Repo">
                 <i data-lucide="github" class="w-4 h-4"></i>
             </a>
             <a href="./index.html" class="p-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-neon-cyan border border-cyber-700 transition shrink-0" title="Landing Page">
@@ -2352,7 +2352,7 @@
                     <input type="checkbox" onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                     <div>
                         <span class="text-white font-bold">${escapeHtml(title)}</span>
-                        <div class="text-[11px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@${agent}</strong> • Priority: High</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@${escapeHtml(agent)}</strong> • Priority: High</div>
                     </div>
                 </div>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-yellow-500/10 text-neon-amber border border-yellow-500/30">PENDING</span>
@@ -2453,7 +2453,7 @@
                 <td class="p-3 text-slate-400">Custom</td>
                 <td class="p-3 text-neon-green">Downloaded</td>
                 <td class="p-3 text-slate-400">Q4_K_M</td>
-                <td class="p-3"><button onclick="setActiveOllamaModel('${escapeHtml(tag)}')" class="px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan hover:bg-neon-cyan hover:text-black transition">Set Active</button></td>
+                <td class="p-3"><button type="button" data-tag="${escapeHtml(tag)}" onclick="setActiveOllamaModel(this.dataset.tag)" class="px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan hover:bg-neon-cyan hover:text-black transition">Set Active</button></td>
             `;
             table.insertBefore(tr, table.firstChild);
         }

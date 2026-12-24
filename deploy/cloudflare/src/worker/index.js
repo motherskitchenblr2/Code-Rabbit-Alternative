@@ -170,11 +170,27 @@ function json(data, status, request, env, requestId) {
   });
 }
 
+const MAX_JSON_BYTES = 131072; // 128 KB
+
 async function readJson(request) {
   try {
-    return await request.json();
+    const cl = Number(request.headers.get("Content-Length") || 0);
+    if (cl > MAX_JSON_BYTES) return null;
+    const text = await request.text();
+    if (text.length > MAX_JSON_BYTES) return null;
+    return JSON.parse(text || "{}");
   } catch {
     return null;
+  }
+}
+
+function isSafeHttpUrl(val) {
+  if (!val) return true;
+  try {
+    const u = new URL(String(val));
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
   }
 }
 
@@ -370,16 +386,20 @@ export default {
         });
       }
 
-      // ---- Inbound GitHub Webhooks (HMAC-SHA256 verified -> D1) ----
+      // ---- Inbound GitHub Webhooks (HMAC-SHA256 fail-closed -> D1) ----
       if (method === "POST" && (path === "/api/v1/webhook" || path === "/api/v1/github/webhook")) {
+        if (!env.GITHUB_WEBHOOK_SECRET) {
+          return json({ error: "Webhook secret not configured" }, 503, request, env, requestId);
+        }
         const bodyText = await request.text();
+        if (bodyText.length > MAX_JSON_BYTES * 8) {
+          return json({ error: "Webhook payload too large" }, 413, request, env, requestId);
+        }
         const sig = request.headers.get("X-Hub-Signature-256") || "";
         const ghEvent = request.headers.get("X-GitHub-Event") || "unknown";
         const delivery = request.headers.get("X-GitHub-Delivery") || crypto.randomUUID();
-        if (env.GITHUB_WEBHOOK_SECRET) {
-          if (!(await verifyGitHubSig(bodyText, sig, env.GITHUB_WEBHOOK_SECRET))) {
-            return json({ error: "Invalid webhook signature" }, 401, request, env, requestId);
-          }
+        if (!(await verifyGitHubSig(bodyText, sig, env.GITHUB_WEBHOOK_SECRET))) {
+          return json({ error: "Invalid webhook signature" }, 401, request, env, requestId);
         }
         let payload = {};
         try {
@@ -397,7 +417,7 @@ export default {
             payload.action || null,
             payload.repository?.full_name || null,
             payload.sender?.login || null,
-            env.GITHUB_WEBHOOK_SECRET ? 1 : 0,
+            1,
             now
           )
           .run();
@@ -405,8 +425,10 @@ export default {
         return json({ status: "accepted", event_id: delivery, event: ghEvent }, 202, request, env, requestId);
       }
 
-      // ---- Events ----
+      // ---- Events (authenticated: contains repo names & sender logins) ----
       if (method === "GET" && path === "/api/v1/events") {
+        const auth = await getAuth(request, env);
+        if (!auth) return json({ error: "Unauthorized" }, 401, request, env, requestId);
         const rows = (
           await env.DB.prepare(
             "SELECT id, event, action, repository, sender, signature_verified, received_at FROM events ORDER BY received_at DESC LIMIT 50"
@@ -429,7 +451,7 @@ export default {
           return json({ error: "Too many login attempts. Retry in 5 minutes." }, 429, request, env, requestId);
         }
         const body = (await readJson(request)) || {};
-        const userOk = (body.username || body.email || "") === (env.ADMIN_USERNAME || "admin");
+        const userOk = await timingSafeEq(String(body.username || body.email || ""), String(env.ADMIN_USERNAME || "admin"));
         const passOk = await timingSafeEq(String(body.password || ""), String(env.ADMIN_PASSWORD));
         if (!userOk || !passOk) {
           await env.CODE_RABBIT_KV.put(rlKey, String(fails + 1), { expirationTtl: 300 });
@@ -546,15 +568,18 @@ export default {
         return json({ revoked: "all" }, 200, request, env, requestId);
       }
 
-      // ---- Global Auth Gate for Admin / Integrations / Agent Sessions / Scan Trigger / MOE private ----
+      // ---- Global Auth Gate for Admin / Integrations / Agent Sessions / GitHub Repos & Scans / MOE private ----
       const isProtected =
         path.startsWith("/api/v1/admin/") ||
         path.startsWith("/api/v1/integrations/") ||
         path.startsWith("/api/v1/agents/sessions") ||
+        path === "/api/v1/github/dashboard" ||
+        path === "/api/v1/github/repos" ||
+        path === "/api/v1/github/repos/refresh" ||
         path === "/api/v1/moe/settings" ||
         path === "/api/v1/moe/memory" ||
         path.startsWith("/api/v1/moe/memory/") ||
-        (method === "POST" && /^\/api\/v1\/github\/repos\/[^/]+\/[^/]+\/scan$/.test(path));
+        /^\/api\/v1\/github\/repos\/[^/]+\/[^/]+\/scan$/.test(path);
       if (isProtected) {
         const auth = await getAuth(request, env);
         if (!auth) return json({ error: "Unauthorized" }, 401, request, env, requestId);
@@ -688,6 +713,7 @@ export default {
       }
       if (path === "/api/v1/admin/providers" && method === "POST") {
         const b = (await readJson(request)) || {};
+        if (!isSafeHttpUrl(b.base_url)) return json({ error: "Invalid base_url scheme (http/https only)" }, 400, request, env, requestId);
         const id = b.id || `prov_${crypto.randomUUID().slice(0, 8)}`;
         const now = new Date().toISOString();
         await env.DB.prepare(
@@ -715,6 +741,7 @@ export default {
       }
       if (path === "/api/v1/admin/mcp/servers" && method === "POST") {
         const b = (await readJson(request)) || {};
+        if (!isSafeHttpUrl(b.url)) return json({ error: "Invalid MCP server URL scheme (http/https only)" }, 400, request, env, requestId);
         const id = b.id || `mcp_${crypto.randomUUID().slice(0, 8)}`;
         const now = new Date().toISOString();
         await env.DB.prepare(
@@ -842,6 +869,7 @@ export default {
       }
       if (path === "/api/v1/integrations/webhooks" && method === "POST") {
         const b = (await readJson(request)) || {};
+        if (!isSafeHttpUrl(b.url)) return json({ error: "Invalid webhook URL scheme (http/https only)" }, 400, request, env, requestId);
         const id = `wh_${crypto.randomUUID().slice(0, 8)}`;
         const now = new Date().toISOString();
         await env.DB.prepare(
