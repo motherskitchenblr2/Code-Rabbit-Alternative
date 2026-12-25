@@ -4,7 +4,7 @@
 > **Tagline**: *Principled AI Engineering. Verified Code, Self-Learning Memory.*  
 > **Current Stage**: **Phase 1 — Experiment & Ground Test (Completed & Live)**  
 > **Maintained By**: Axiom Engineering / AI Pair Programmer  
-> **Last Updated**: `2026-12-25 10:43 IST`
+> **Last Updated**: `2026-12-25 12:17 IST`
 
 > **Living Document Rule**: This file MUST be updated after every completed task (feature, fix, deployment, refactor, or audit) with grounded commit hashes, exact verification results, failures encountered, root causes, and open follow-ups. **Never record raw secrets, API tokens, passwords, or private keys here.**
 
@@ -40,9 +40,9 @@ flowchart LR
 | Component | Platform | Live URL / Identifier | Notes |
 | :--- | :--- | :--- | :--- |
 | Landing / Swarm WebUI / Simulator | Vercel | `https://code-rabbit-alternative.vercel.app` (`/`, `/app`, `/simulator`) | Global security headers + `COOP`/`COEP` on `/app` |
-| React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `e265d8d1` (`frontend/dist`, Axiom + `AdminCredsModal` + logout/auth-me fixes) |
+| React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `3573d45f` (`frontend/dist`, all 10 audit bugs fixed) |
 | Sandboxed Linux VM | Cloudflare Pages | `https://git-fix-webvm.pages.dev` | Deployment `a5827ac7` (`5464062`, boots as `root` `uid: 0`, `VITE_BP_APIKEY` wired directly) |
-| Edge Backend API | Cloudflare Workers | `https://code-rabbit-backend.mothers-kitchen.workers.dev` | Live `v3.5.0` (`VAULT_KEY`, D1 PBKDF2 admin creds + optional `CF_SYNC_TOKEN` sync) |
+| Edge Backend API | Cloudflare Workers | `https://code-rabbit-backend.mothers-kitchen.workers.dev` | Live `v3.6.0` (all 10 audit bugs resolved, SSRF-safe `/test` probes, `FormData`+JSON sessions) |
 | Database | Cloudflare D1 | `git-fix-db` (`0044a1d5-5923-46a5-8856-b4deea34a36a`) | 10 core tables + lazy `moe_settings` & `moe_memory` |
 | Key-Value Store | Cloudflare KV | `CODE_RABBIT_KV` (`b090e8f7739f4196a9309116c9b2cc04`) | Login brute-force rate-limit tracking |
 | Encrypted Worker Secrets | Cloudflare Secrets | `GITHUB_WEBHOOK_SECRET`, `JWT_SECRET`, `ADMIN_PASSWORD` | Preserved via `keep_bindings: ["secret_text"]` |
@@ -207,6 +207,22 @@ flowchart LR
 - **Failure Hit & Fixed**: Server restart interrupted post-build notification so old `888035ad` build remained live (`"Origin not allowed"`); deployed built `61`-file `webvm/build/` via Cloudflare Pages Direct Upload API v4 → **`a5827ac7`**.
 - **Verification**: Live `git-fix-webvm.pages.dev` → `200`, `COOP`/`COEP`/`CORP` intact, `_app/immutable/chunks/Bvs00X3U.js` → `200` (`LIVE_HAS_KEY: True`, `ROOT_CONFIG_IN_BUILD: True`, zero raw values printed); `.env` verified ignored & untracked; `webvm` pushed **`5464062`**.
 - **Next / Open Items**: Hard-refresh `git-fix-webvm.pages.dev` and test BrowserPod connect + `apt update`; **do not delete** `/storage/emulated/0/Download/api-key.txt` until user confirms live connection.
+
+### 2026-12-25 — All 10 Audited SPA/Worker Bugs Fixed (Worker `v3.6.0`, CF Pages `3573d45f`)
+- **Fixed & Verified (10/10)**:
+  1. `Simulator.tsx`: fixed **false-pass security UI bug** (`merge_gate.verdict`, `risk`, `count`, `findings[].message` instead of `gate.decision`/`risk_score`).
+  2. `Simulator.tsx`: fixed hidden digest banner (`saved_percent`, `compressed_chars` instead of `savings_pct`/`digest_chars`).
+  3. `worker/index.js` `buildContextDigest()`: dedupes short repeated lines (`const a = 1;`) while preserving structural braces (`}`, `]`, `)`).
+  4. `worker/index.js` `/api/v1/admin/overview` + `Admin.tsx`: added `access_tokens` + `auth_enabled` (plus null-safe fallback) — eliminates `TypeError` crash.
+  5. `worker/index.js` `/api/v1/github/repos`: returns full `Repo` shape with `configured: true`, `synced_at`, `private`, `public`, `total`, `html_url`, `default_branch`.
+  6. `worker/index.js` `/api/v1/github/repos/:owner/:repo/scan`: returns `{ scanning: false, report: { full_name, scanner, ref, scanned_at, status, summary, findings } }`.
+  7. `worker/index.js` `/api/v1/status` & `/api/v1/events`: added `pipeline_state`, `pipeline`, `totals`, `type`, `status`, `timestamp` for `Dashboard.tsx`.
+  8. `worker/index.js` `POST /api/v1/auth/password` + `Settings.tsx`: wired to live D1 PBKDF2-SHA256 rotation (12-char min, revokes old sessions, optional CF sync); `/2fa/*` returns honest `501`.
+  9. `worker/index.js` `readBodyFields()`: accepts both JSON and `multipart/form-data` on `POST /api/v1/agents/sessions` & `.../message` (fixes empty `""` saves) and returns `{ session }` on `/stop`.
+  10. `worker/index.js` `/test` endpoints: replaced blind `ok` stubs with SSRF-guarded `HEAD` probes (`isSafePublicHost()`, 4s timeout) for providers/MCP/webhooks and honest `unverified_masked` for masked tokens.
+- **Verification**: `node --check` OK; Worker unit asserts (digest dedup + SSRF guard) OK; `tsc && vite build` OK (`2218` modules); Worker `v3.6.0` deploy `200` (`/health` `v3.6.0`, `/status` includes `pipeline_state` with `events_processed: 64`, `reviews_created: 3`, `/digest` `saved_percent: 56`, `/auth/password` `401` gate, `/2fa/setup` `501`); CF Pages deploy **`3573d45f`** live (`200`).
+- **Untouched**: `webvm` / BrowserPod deployment (`a5827ac7`) untouched; no secrets logged or committed.
+- **Next / Open Items**: Tab/nav consolidation (`MobileNav` *More* dialog so `Settings` + 6 routes are reachable on mobile, deduplicate `/moe` vs `/self-improvement` memory & `/ecosystem` vs `/simulator`), Dependabot #34, optional `CF_SYNC_TOKEN`, Vercel cutover, and CF API token rotation.
 
 ---
 

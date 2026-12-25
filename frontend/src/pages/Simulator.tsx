@@ -22,10 +22,10 @@ const SAMPLES: Record<string, { label: string; code: string }> = {
 }
 
 interface InspectResp {
-  verdict?: string
-  risk_score?: number
-  findings?: { rule: string; severity: string; match?: string }[]
-  gate?: { decision: string; reasons?: string[] }
+  risk?: string
+  count?: number
+  findings?: { rule: string; severity: string; message?: string }[]
+  merge_gate?: { verdict?: string; vulnerabilities_resolved?: boolean; tests_passed?: boolean; syntax_valid?: boolean }
 }
 
 export default function Simulator() {
@@ -53,8 +53,8 @@ export default function Simulator() {
       ])
       setRes(await iRes.json())
       const d = await dRes.json()
-      if (d && typeof d.savings_pct === 'number') {
-        setDigestStats(`Digest saved ${d.savings_pct}% tokens (${d.original_chars} → ${d.digest_chars} chars)`)
+      if (d && typeof d.saved_percent === 'number') {
+        setDigestStats(`Digest saved ${d.saved_percent}% tokens (${d.original_chars} → ${d.compressed_chars} chars)`)
       }
     } finally {
       setRunning(false)
@@ -108,10 +108,11 @@ export default function Simulator() {
           {res && (
             <div className="space-y-3 text-xs font-mono">
               <div className="flex items-center gap-3">
-                <span className={`px-2.5 py-1 rounded font-bold ${res.gate?.decision === 'BLOCK' ? 'bg-red-500/20 text-red-300' : 'bg-neon-green/20 text-neon-green'}`}>
-                  {res.gate?.decision || res.verdict || 'DONE'}
+                <span className={`px-2.5 py-1 rounded font-bold ${res.merge_gate?.verdict === 'BLOCK' ? 'bg-red-500/20 text-red-300' : 'bg-neon-green/20 text-neon-green'}`}>
+                  {res.merge_gate?.verdict || 'PASS'}
                 </span>
-                {typeof res.risk_score === 'number' && <span className="text-cyber-300">Risk score: {res.risk_score}</span>}
+                {res.risk && <span className="text-cyber-300">Risk: <strong>{res.risk}</strong></span>}
+                {typeof res.count === 'number' && <span className="text-cyber-400">({res.count} findings)</span>}
               </div>
               {digestStats && <p className="text-neon-cyan">{digestStats}</p>}
               {(res.findings || []).length === 0 ? (
@@ -119,8 +120,9 @@ export default function Simulator() {
               ) : (
                 <ul className="space-y-2">
                   {(res.findings || []).map((f, i) => (
-                    <li key={i} className="rounded-lg bg-cyber-900 border border-red-500/30 p-3">
-                      <span className="text-red-300 font-bold">[{f.severity}]</span> {f.rule}
+                    <li key={i} className="rounded-lg bg-cyber-900 border border-red-500/30 p-3 space-y-1">
+                      <div><span className="text-red-300 font-bold">[{f.severity}]</span> {f.rule}</div>
+                      {f.message && <p className="text-cyber-300">{f.message}</p>}
                     </li>
                   ))}
                 </ul>

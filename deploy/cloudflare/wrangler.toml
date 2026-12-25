@@ -7,7 +7,7 @@ compatibility_date = "2025-12-01"
 
 [vars]
 APP_NAME = "Axiom"
-APP_VERSION = "3.5.0"
+APP_VERSION = "3.6.0"
 ADMIN_USERNAME = "admin"
 CORS_ORIGINS = "https://code-rabbit-alternative.vercel.app,https://git-fix.pages.dev,http://localhost:5173,http://localhost:3000"
 

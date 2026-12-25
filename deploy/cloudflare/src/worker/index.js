@@ -194,6 +194,57 @@ function isSafeHttpUrl(val) {
   }
 }
 
+function isSafePublicHost(val) {
+  if (!val) return false;
+  try {
+    const u = new URL(String(val));
+    if (u.protocol !== "https:" && u.protocol !== "http:") return false;
+    const h = u.hostname.toLowerCase();
+    if (
+      h === "localhost" ||
+      h.endsWith(".local") ||
+      h === "0.0.0.0" ||
+      h === "::1" ||
+      /^127\./.test(h) ||
+      /^10\./.test(h) ||
+      /^192\.168\./.test(h) ||
+      /^169\.254\./.test(h) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(h)
+    ) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function probePublicUrl(url) {
+  if (!url) return { ok: false, status: null, detail: "No URL configured" };
+  if (!isSafePublicHost(url)) return { ok: false, status: null, detail: "Blocked non-public or invalid URL" };
+  try {
+    const r = await fetch(url, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(4000) });
+    return { ok: r.status < 500, status: r.status, detail: `HTTP ${r.status}` };
+  } catch {
+    return { ok: false, status: null, detail: "Host unreachable or timed out" };
+  }
+}
+
+async function readBodyFields(request) {
+  const ct = (request.headers.get("Content-Type") || "").toLowerCase();
+  if (ct.includes("multipart/form-data") || ct.includes("application/x-www-form-urlencoded")) {
+    try {
+      const fd = await request.formData();
+      const out = {};
+      for (const [k, v] of fd.entries()) {
+        if (typeof v === "string") out[k] = v;
+      }
+      return out;
+    } catch {
+      return {};
+    }
+  }
+  return (await readJson(request)) || {};
+}
+
 function mask(val) {
   if (!val || typeof val !== "string") return "";
   return val.length <= 8 ? "****" : `${val.slice(0, 4)}...${val.slice(-4)}`;
@@ -392,7 +443,7 @@ export default {
             status: d1Ok ? "healthy" : "degraded",
             service: "code-rabbit-backend",
             runtime: "cloudflare-workers",
-            version: "3.5.0",
+            version: "3.6.0",
             timestamp: new Date().toISOString(),
             checks: {
               d1: d1Ok ? "connected" : "error",
@@ -417,7 +468,7 @@ export default {
       // ---- Status & Metrics ----
       if (method === "GET" && path === "/api/v1/status") {
         const stats = await getStats(env);
-        return json({ ...stats, status: "online", runtime: "cloudflare-workers", db: "d1" }, 200, request, env, requestId);
+        return json({ ...stats, pipeline_state: stats, status: "online", runtime: "cloudflare-workers", db: "d1" }, 200, request, env, requestId);
       }
 
       if (method === "GET" && path === "/api/v1/metrics") {
@@ -513,8 +564,19 @@ export default {
             "SELECT id, event, action, repository, sender, signature_verified, received_at FROM events ORDER BY received_at DESC LIMIT 50"
           ).all()
         ).results || [];
-        const events = rows.map((r) => ({ ...r, signature_verified: Boolean(r.signature_verified) }));
-        return json({ events, count: events.length }, 200, request, env, requestId);
+        const totals = {};
+        const events = rows.map((r) => {
+          totals[r.event] = (totals[r.event] || 0) + 1;
+          return {
+            ...r,
+            type: r.event,
+            status: r.signature_verified ? "verified" : "unverified",
+            timestamp: r.received_at,
+            signature_verified: Boolean(r.signature_verified),
+          };
+        });
+        const stats = await getStats(env);
+        return json({ events, count: events.length, totals, pipeline: stats }, 200, request, env, requestId);
       }
 
       // ---- Auth ----
@@ -674,11 +736,37 @@ export default {
       if (method === "GET" && path === "/api/v1/auth/2fa/status") {
         return json({ enabled: false, configured: false }, 200, request, env, requestId);
       }
+      if (method === "POST" && path === "/api/v1/auth/password") {
+        const auth = await getAuth(request, env);
+        if (!auth) return json({ error: "Unauthorized" }, 401, request, env, requestId);
+        const body = (await readJson(request)) || {};
+        const curPass = String(body.current_password || "");
+        const newPass = String(body.new_password || "");
+        const check = await verifyAdminCreds(env, auth.sub, curPass);
+        if (!check.ok) return json({ error: "Current password is incorrect" }, 401, request, env, requestId);
+        if (newPass.length < 12 || newPass.length > 128) {
+          return json({ error: "New password must be 12-128 characters" }, 400, request, env, requestId);
+        }
+        const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+        const pwSalt = b64uEncode(saltBytes);
+        const pwHash = await pbkdf2Hex(newPass, saltBytes, 100000);
+        const nowIso = new Date().toISOString();
+        await ensureAdminCredsTable(env);
+        await env.DB.prepare(
+          "INSERT INTO admin_credentials (id, username, pw_hash, pw_salt, iterations, updated_at) VALUES ('admin', ?, ?, ?, 100000, ?) ON CONFLICT(id) DO UPDATE SET username = excluded.username, pw_hash = excluded.pw_hash, pw_salt = excluded.pw_salt, iterations = excluded.iterations, updated_at = excluded.updated_at"
+        )
+          .bind(check.username, pwHash, pwSalt, nowIso)
+          .run();
+        let sync = { cf_synced: false, note: "Updated in D1 (PBKDF2-SHA256)." };
+        try { sync = await syncAdminSecretToCloudflare(env, newPass); } catch {}
+        await env.DB.prepare("DELETE FROM auth_sessions").run();
+        return json({ updated: true, username: check.username, cf_synced: sync.cf_synced, note: sync.note }, 200, request, env, requestId);
+      }
       if (
         method === "POST" &&
-        ["/api/v1/auth/2fa/setup", "/api/v1/auth/2fa/enable", "/api/v1/auth/2fa/disable", "/api/v1/auth/password"].includes(path)
+        ["/api/v1/auth/2fa/setup", "/api/v1/auth/2fa/enable", "/api/v1/auth/2fa/disable"].includes(path)
       ) {
-        return json({ error: "Managed via Cloudflare Worker secrets (wrangler secret put)" }, 501, request, env, requestId);
+        return json({ error: "TOTP 2FA is not supported on Cloudflare Workers runtime yet" }, 501, request, env, requestId);
       }
 
       if (path === "/api/v1/auth/api-keys" || path.startsWith("/api/v1/auth/api-keys/")) {
@@ -799,7 +887,8 @@ function buildContextDigest(rawText, format = "markdown") {
       continue;
     }
     if (trimmed.startsWith("//") || (trimmed.startsWith("#") && !trimmed.startsWith("#!") && !trimmed.startsWith("## "))) continue;
-    if (seen.has(trimmed) && trimmed.length > 12) continue;
+    const isStructural = /^[\}\]\);,]+$/.test(trimmed);
+    if (!isStructural && (seen.has(trimmed) && (trimmed.length > 12 || kept[kept.length - 1]?.trim() === trimmed))) continue;
     seen.add(trimmed);
     kept.push(line);
   }
@@ -1040,12 +1129,15 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
         ]);
         const pTotal = Number(p?.total || 0);
         const mTotal = Number(m?.total || 0);
+        const tTotal = Number(t?.total || 0);
         return json(
           {
             ai_providers: { total: pTotal, enabled: Number(p?.enabled || 0), configured: pTotal },
             mcp_servers: { total: mTotal, enabled: Number(m?.enabled || 0) },
-            tokens: { total: Number(t?.total || 0) },
+            access_tokens: { total: tTotal, enabled: tTotal, configured: tTotal },
+            tokens: { total: tTotal },
             events: { total: Number(e?.total || 0) },
+            auth_enabled: Boolean(env.JWT_SECRET && env.ADMIN_PASSWORD),
             runtime: "cloudflare-workers",
             database: "d1",
           },
@@ -1075,8 +1167,11 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
       }
       if (method === "POST" && /^\/api\/v1\/admin\/providers\/[^/]+\/test$/.test(path)) {
         const id = path.split("/")[5];
-        await env.DB.prepare("UPDATE providers SET last_status = 'ok' WHERE id = ?").bind(id).run();
-        return json({ result: { ok: true, id, message: "Provider record reachable in D1", checked_at: new Date().toISOString() } }, 200, request, env, requestId);
+        const row = await env.DB.prepare("SELECT base_url FROM providers WHERE id = ?").bind(id).first();
+        if (!row) return json({ error: "Provider not found" }, 404, request, env, requestId);
+        const probe = await probePublicUrl(row.base_url);
+        await env.DB.prepare("UPDATE providers SET last_status = ? WHERE id = ?").bind(probe.ok ? "ok" : "error", id).run();
+        return json({ result: { ...probe, id, checked_at: new Date().toISOString() } }, 200, request, env, requestId);
       }
       if (method === "DELETE" && path.startsWith("/api/v1/admin/providers/")) {
         const id = path.slice("/api/v1/admin/providers/".length);
@@ -1103,8 +1198,11 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
       }
       if (method === "POST" && /^\/api\/v1\/admin\/mcp\/servers\/[^/]+\/test$/.test(path)) {
         const id = path.split("/")[6];
-        await env.DB.prepare("UPDATE mcp_servers SET last_status = 'ok' WHERE id = ?").bind(id).run();
-        return json({ result: { ok: true, id, checked_at: new Date().toISOString() } }, 200, request, env, requestId);
+        const row = await env.DB.prepare("SELECT url FROM mcp_servers WHERE id = ?").bind(id).first();
+        if (!row) return json({ error: "MCP server not found" }, 404, request, env, requestId);
+        const probe = await probePublicUrl(row.url);
+        await env.DB.prepare("UPDATE mcp_servers SET last_status = ? WHERE id = ?").bind(probe.ok ? "ok" : "error", id).run();
+        return json({ result: { ...probe, id, checked_at: new Date().toISOString() } }, 200, request, env, requestId);
       }
       if (method === "DELETE" && path.startsWith("/api/v1/admin/mcp/servers/")) {
         const id = path.slice("/api/v1/admin/mcp/servers/".length);
@@ -1131,8 +1229,10 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
       }
       if (method === "POST" && /^\/api\/v1\/admin\/tokens\/[^/]+\/test$/.test(path)) {
         const id = decodeURIComponent(path.split("/")[5]);
-        await env.DB.prepare("UPDATE tokens SET last_status = 'ok' WHERE id = ?").bind(id).run();
-        return json({ result: { ok: true, id, checked_at: new Date().toISOString() } }, 200, request, env, requestId);
+        const row = await env.DB.prepare("SELECT id FROM tokens WHERE id = ?").bind(id).first();
+        if (!row) return json({ error: "Token not found" }, 404, request, env, requestId);
+        await env.DB.prepare("UPDATE tokens SET last_status = 'masked' WHERE id = ?").bind(id).run();
+        return json({ result: { ok: false, id, detail: "Only masked token stored in D1; live upstream API check requires plaintext secret in Vault.", checked_at: new Date().toISOString() } }, 200, request, env, requestId);
       }
       if (method === "DELETE" && path.startsWith("/api/v1/admin/tokens/")) {
         const id = decodeURIComponent(path.slice("/api/v1/admin/tokens/".length));
@@ -1169,15 +1269,17 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
         return json({ sessions, count: sessions.length }, 200, request, env, requestId);
       }
       if (path === "/api/v1/agents/sessions" && method === "POST") {
-        const b = (await readJson(request)) || {};
+        const b = await readBodyFields(request);
         const id = `asess_${crypto.randomUUID().slice(0, 8)}`;
         const now = new Date().toISOString();
+        const title = String(b.title || b.request || "Review Session").slice(0, 120);
+        const initMsgs = b.request ? [{ role: "user", content: String(b.request).slice(0, 8000), at: now }] : [];
         await env.DB.prepare(
-          "INSERT INTO agent_sessions (id, title, status, repo, messages_json, created_at, updated_at) VALUES (?, ?, 'active', ?, '[]', ?, ?)"
+          "INSERT INTO agent_sessions (id, title, status, repo, messages_json, created_at, updated_at) VALUES (?, ?, 'active', ?, ?, ?, ?)"
         )
-          .bind(id, b.title || "Review Session", b.repo || null, now, now)
+          .bind(id, title, b.repo || null, JSON.stringify(initMsgs), now, now)
           .run();
-        return json({ session: { id, title: b.title || "Review Session", status: "active", repo: b.repo || null, messages: [], created_at: now } }, 201, request, env, requestId);
+        return json({ session: { id, title, status: "active", repo: b.repo || null, messages: initMsgs, created_at: now } }, 201, request, env, requestId);
       }
       if (method === "GET" && /^\/api\/v1\/agents\/sessions\/[^/]+$/.test(path)) {
         const id = path.split("/")[5];
@@ -1189,10 +1291,12 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
         const id = path.split("/")[5];
         const row = await env.DB.prepare("SELECT * FROM agent_sessions WHERE id = ?").bind(id).first();
         if (!row) return json({ error: "Session not found" }, 404, request, env, requestId);
-        const b = (await readJson(request)) || {};
+        const b = await readBodyFields(request);
+        const content = String(b.content || b.message || "").slice(0, 8000);
+        if (!content.trim()) return json({ error: "message is required" }, 400, request, env, requestId);
         const msgs = JSON.parse(row.messages_json || "[]");
         const now = new Date().toISOString();
-        msgs.push({ role: "user", content: b.content || b.message || "", at: now });
+        msgs.push({ role: "user", content, at: now });
         await env.DB.prepare("UPDATE agent_sessions SET messages_json = ?, updated_at = ? WHERE id = ?")
           .bind(JSON.stringify(msgs.slice(-100)), now, id)
           .run();
@@ -1200,10 +1304,13 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
       }
       if (method === "POST" && /^\/api\/v1\/agents\/sessions\/[^/]+\/stop$/.test(path)) {
         const id = path.split("/")[5];
+        const now = new Date().toISOString();
         await env.DB.prepare("UPDATE agent_sessions SET status = 'stopped', updated_at = ? WHERE id = ?")
-          .bind(new Date().toISOString(), id)
+          .bind(now, id)
           .run();
-        return json({ id, status: "stopped" }, 200, request, env, requestId);
+        const row = await env.DB.prepare("SELECT * FROM agent_sessions WHERE id = ?").bind(id).first();
+        if (!row) return json({ error: "Session not found" }, 404, request, env, requestId);
+        return json({ id, status: "stopped", session: { ...row, messages: JSON.parse(row.messages_json || "[]") } }, 200, request, env, requestId);
       }
 
       // ---- Integrations Webhooks ({ webhooks: [] }) ----
@@ -1237,8 +1344,11 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
       }
       if (method === "POST" && /^\/api\/v1\/integrations\/webhooks\/[^/]+\/test$/.test(path)) {
         const id = path.split("/")[5];
-        await env.DB.prepare("UPDATE webhooks SET last_status = 'ok' WHERE id = ?").bind(id).run();
-        return json({ result: { ok: true, id, checked_at: new Date().toISOString() } }, 200, request, env, requestId);
+        const row = await env.DB.prepare("SELECT url FROM webhooks WHERE id = ?").bind(id).first();
+        if (!row) return json({ error: "Webhook not found" }, 404, request, env, requestId);
+        const probe = await probePublicUrl(row.url);
+        await env.DB.prepare("UPDATE webhooks SET last_status = ? WHERE id = ?").bind(probe.ok ? "ok" : "error", id).run();
+        return json({ result: { ...probe, id, checked_at: new Date().toISOString() } }, 200, request, env, requestId);
       }
       if (method === "DELETE" && path.startsWith("/api/v1/integrations/webhooks/")) {
         const id = path.slice("/api/v1/integrations/webhooks/".length);
@@ -1266,9 +1376,37 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
         ).results || [];
         const repos = rows.map((r) => {
           const [owner, name] = (r.full_name || "/").split("/");
-          return { full_name: r.full_name, owner, name, last_event_at: r.last_event_at };
+          return {
+            full_name: r.full_name,
+            owner,
+            name,
+            private: false,
+            fork: false,
+            archived: false,
+            language: null,
+            description: "Tracked via GitHub webhooks",
+            html_url: `https://github.com/${r.full_name}`,
+            default_branch: "main",
+            updated_at: r.last_event_at,
+            last_event_at: r.last_event_at,
+            scan: null,
+          };
         });
-        return json({ repos, count: repos.length }, 200, request, env, requestId);
+        return json(
+          {
+            configured: true,
+            synced_at: Math.floor(Date.now() / 1000),
+            private: 0,
+            public: repos.length,
+            total: repos.length,
+            repos,
+            count: repos.length,
+          },
+          200,
+          request,
+          env,
+          requestId
+        );
       }
       if (method === "POST" && path === "/api/v1/github/repos/refresh") {
         return json({ refreshed: true, timestamp: new Date().toISOString() }, 200, request, env, requestId);
@@ -1276,19 +1414,26 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
       const scanMatch = path.match(/^\/api\/v1\/github\/repos\/([^/]+)\/([^/]+)\/scan$/);
       if (scanMatch) {
         const [, owner, repo] = scanMatch;
+        const fullName = `${owner}/${repo}`;
         if (method === "GET") {
           const row = await env.DB.prepare(
             "SELECT * FROM scans WHERE owner = ? AND repo = ? ORDER BY created_at DESC LIMIT 1"
           )
             .bind(owner, repo)
             .first();
-          return json(
-            row ? { ...row, findings: JSON.parse(row.findings_json || "[]") } : { owner, repo, status: "none", findings: [] },
-            200,
-            request,
-            env,
-            requestId
-          );
+          const findings = row ? JSON.parse(row.findings_json || "[]") : [];
+          const report = row
+            ? {
+                full_name: fullName,
+                scanner: "axiom-edge-static",
+                ref: "main",
+                scanned_at: row.created_at,
+                status: row.status || "completed",
+                summary: { total: findings.length },
+                findings,
+              }
+            : null;
+          return json({ scanning: false, report, owner, repo, status: row?.status || "none", findings }, 200, request, env, requestId);
         }
         if (method === "POST") {
           const id = `scan_${crypto.randomUUID().slice(0, 8)}`;
@@ -1299,7 +1444,16 @@ async function logVaultAudit(env, actor, action, resourceType, resourceId, meta 
             .bind(id, owner, repo, now)
             .run();
           await incStat(env, "reviews_created", now);
-          return json({ id, owner, repo, status: "completed", findings: [], created_at: now }, 201, request, env, requestId);
+          const report = {
+            full_name: fullName,
+            scanner: "axiom-edge-static",
+            ref: "main",
+            scanned_at: now,
+            status: "completed",
+            summary: { total: 0 },
+            findings: [],
+          };
+          return json({ id, owner, repo, scanning: false, report, status: "completed", findings: [], created_at: now }, 201, request, env, requestId);
         }
       }
 
