@@ -4,7 +4,7 @@
 > **Tagline**: *Principled AI Engineering. Verified Code, Self-Learning Memory.*  
 > **Current Stage**: **Phase 1 — Experiment & Ground Test (Completed & Live)**  
 > **Maintained By**: Axiom Engineering / AI Pair Programmer  
-> **Last Updated**: `2026-12-25 00:21 IST`
+> **Last Updated**: `2026-12-25 10:43 IST`
 
 > **Living Document Rule**: This file MUST be updated after every completed task (feature, fix, deployment, refactor, or audit) with grounded commit hashes, exact verification results, failures encountered, root causes, and open follow-ups. **Never record raw secrets, API tokens, passwords, or private keys here.**
 
@@ -41,7 +41,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | Landing / Swarm WebUI / Simulator | Vercel | `https://code-rabbit-alternative.vercel.app` (`/`, `/app`, `/simulator`) | Global security headers + `COOP`/`COEP` on `/app` |
 | React SPA | Cloudflare Pages | `https://git-fix.pages.dev` | Deployment `e265d8d1` (`frontend/dist`, Axiom + `AdminCredsModal` + logout/auth-me fixes) |
-| Sandboxed Linux VM | Cloudflare Pages | `https://git-fix-webvm.pages.dev` | Deployment `888035ad` (CheerpX, boots as `root` `uid: 0`) |
+| Sandboxed Linux VM | Cloudflare Pages | `https://git-fix-webvm.pages.dev` | Deployment `a5827ac7` (`5464062`, boots as `root` `uid: 0`, `VITE_BP_APIKEY` wired directly) |
 | Edge Backend API | Cloudflare Workers | `https://code-rabbit-backend.mothers-kitchen.workers.dev` | Live `v3.5.0` (`VAULT_KEY`, D1 PBKDF2 admin creds + optional `CF_SYNC_TOKEN` sync) |
 | Database | Cloudflare D1 | `git-fix-db` (`0044a1d5-5923-46a5-8856-b4deea34a36a`) | 10 core tables + lazy `moe_settings` & `moe_memory` |
 | Key-Value Store | Cloudflare KV | `CODE_RABBIT_KV` (`b090e8f7739f4196a9309116c9b2cc04`) | Login brute-force rate-limit tracking |
@@ -174,6 +174,39 @@ flowchart LR
   4. `AuthContext.tsx`: `/api/v1/auth/me` returned `{ user: { username, role } }`, while client ran `setUser(userData)` instead of `setUser(data?.user ?? data)` + added best-effort server session revoke on `logout()`.
 - **Verification**: `tsc && vite build` OK (`2218` modules); CF Pages deploy **`e265d8d1`** live (`200`).
 - **Next / Open Items**: Hard-refresh `git-fix.pages.dev` on mobile if cached; Dependabot #34, optional `CF_SYNC_TOKEN`, Vercel cutover, and CF API token rotation remain open.
+
+### 2026-12-25 — Full Feature & Tab-Conflict Audit (Read-Only)
+- **Scope**: All React SPA routes/tabs (`frontend/src/`) vs live Worker `v3.5.0` endpoints & JSON contracts.
+- **Critical / Broken Bugs Found (10)**:
+  1. **`Simulator.tsx` (`Sim`) FALSE-PASS**: Worker `inspect` returns `{ risk, findings[].message, merge_gate.verdict }`; UI reads `gate.decision` & `risk_score` → HIGH-risk `eval()` `BLOCK` renders green `DONE`.
+  2. **`Simulator.tsx` Digest hidden**: Worker returns `{ saved_percent, compressed_chars }`; UI checks `savings_pct` & `digest_chars`.
+  3. **Worker `digest` dedup (`index.js:802`)**: `trimmed.length > 12` skips short duplicate lines (`const a = 1;`).
+  4. **`Admin.tsx:366` crash risk**: Worker `/admin/overview` returns `tokens` without `access_tokens` → `overview.access_tokens.configured` throws `TypeError`.
+  5. **`Repositories.tsx:165`**: Worker `/github/repos` omits `configured: true`, so page always renders unconfigured state.
+  6. **`ScanResults.tsx:88`**: Worker returns `{ status, findings }`; UI reads `data.scanning` & `data.report`.
+  7. **`Dashboard.tsx:150,176`**: Worker `/events` omits `pipeline`/`totals` and uses `received_at` (UI expects `timestamp`); `/status` is flat (UI expects `pipeline_state`).
+  8. **`Settings.tsx:787`**: `/api/v1/auth/password` & `/2fa/{setup,enable,disable}` still return `501` despite Worker `v3.5.0` PBKDF2 rotation on `/auth/credentials`.
+  9. **`AgentTeam.tsx:343`**: sends multipart `FormData` (`buildForm`) to Worker `/agents/sessions/:id/message`, which calls `readJson()` → stores empty `""`.
+  10. **Worker `/test` routes**: `providers/mcp/tokens/webhooks` `/test` unconditionally mark `last_status='ok'` (no real probe).
+- **Tab / Nav Conflicts Found (5)**:
+  1. `MobileNav.tsx` `.slice(0, 5)` silently drops `Settings` when logged in; 7 routes (`/self-improvement`, `/repositories`, `/analytics`, `/agents`, `/admin`, `/settings`) have no mobile entry point.
+  2. Desktop header crowds 11 nav items into `h-16` with `overflow-x-auto`.
+  3. Password-change conflict: working `AdminCredsModal` on `/login` & `/simulator` vs broken `501` password form in `Settings.tsx`.
+  4. `/moe` (`localStorage` memory) vs `/self-improvement` (D1 `moe_memory`) duplicate memory with no live sync.
+  5. `/ecosystem` (`Inspect`/`Digest`) duplicates `/simulator`; `/admin` (`tokens`) duplicates `/ecosystem` (`Vault`).
+- **Next / Open Items**: Awaiting approval to patch all 10 functional bugs + consolidate nav/tabs cleanly in one pass.
+
+### 2026-12-25 — BrowserPod API Key Imported Safely (No Raw Secrets Logged)
+- **Stored Locally**: Read from `/storage/emulated/0/Download/api-key.txt` (stripped CR/LF) into gitignored root `.env` (`mode 0600`, `len=68`, `BROWSERPOD_API_KEY`, verified ignored by `.gitignore:9`, untracked).
+- **Stored Encrypted in Cloudflare**: Uploaded as Worker secret **`BROWSERPOD_API_KEY`** on `code-rabbit-backend` (`HTTP 201`; 5 encrypted secrets total, all existing preserved).
+- **Next / Open Items**: Delete plaintext `/storage/emulated/0/Download/api-key.txt` once verified; wire `BROWSERPOD_API_KEY` only after user shares exact BrowserPod SDK/endpoint requirements (WebVM currently uses interactive BrowserPod OAuth).
+
+### 2026-12-25 — WebVM Direct BrowserPod API Key (`webvm` `5464062`, CF Pages `a5827ac7`)
+- **Fixed**: Updated `webvm/.gitignore` (`.env`, `.env.*`, `!.env.example`), saved `VITE_BP_APIKEY` (`len=68`, never printed) to `webvm/.env` (`chmod 600`), synced `VITE_BP_APIKEY` (`secret_text`) to CF Pages `git-fix-webvm` production env (`200`).
+- **Code (`webvm/src/lib/network.js`)**: Passes `import.meta.env.VITE_BP_APIKEY` directly into `CheerpX.PortalNetwork({ apiKey })` instead of `bpauth.html` / GitHub OAuth popup; keeps OAuth fallback only when unset, and never clears `envBrowserPodKey` on portal errors.
+- **Failure Hit & Fixed**: Server restart interrupted post-build notification so old `888035ad` build remained live (`"Origin not allowed"`); deployed built `61`-file `webvm/build/` via Cloudflare Pages Direct Upload API v4 → **`a5827ac7`**.
+- **Verification**: Live `git-fix-webvm.pages.dev` → `200`, `COOP`/`COEP`/`CORP` intact, `_app/immutable/chunks/Bvs00X3U.js` → `200` (`LIVE_HAS_KEY: True`, `ROOT_CONFIG_IN_BUILD: True`, zero raw values printed); `.env` verified ignored & untracked; `webvm` pushed **`5464062`**.
+- **Next / Open Items**: Hard-refresh `git-fix-webvm.pages.dev` and test BrowserPod connect + `apt update`; **do not delete** `/storage/emulated/0/Download/api-key.txt` until user confirms live connection.
 
 ---
 
