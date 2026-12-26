@@ -55,7 +55,6 @@ def create_integration(
     from .base import PlatformType
     
     platform_map = {
-        "github": PlatformType.GITHUB,
         "gitlab": PlatformType.GITLAB,
         "bitbucket": PlatformType.BITBUCKET,
         "azure_devops": PlatformType.AZURE_DEVOPS,

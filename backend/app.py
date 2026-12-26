@@ -90,7 +90,6 @@ if RATE_LIMITER_AVAILABLE:
     limiter = Limiter(
         key_func=get_remote_address,
         app=app,
-        default_limits=["200 per day", "50 per hour"],
         storage_uri=os.environ.get('REDIS_URL', 'memory://'),
     )
 else:
@@ -151,13 +150,13 @@ def after_request(response):
     logger.info(
         f"Request completed",
         extra={
-            'request_id': g.request_id,
+            'request_id': g.request_id if hasattr(g, 'request_id') else None,
             'status': response.status_code,
             'duration_ms': round(duration * 1000, 2),
         }
     )
     # Add security headers
-    response.headers['X-Request-ID'] = g.request_id
+    response.headers['X-Request-ID'] = g.request_id if hasattr(g, 'request_id') else None
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['X-Frame-Options'] = 'DENY'
     response.headers['X-XSS-Protection'] = '1; mode=block'

@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git-Fix // Swarm Workspace — OpenCode Agentic WebUI</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0f'/%3E%3Cpath d='M18 3L7 18h7l-2 11 11-15h-7z' fill='%2300ffff'/%3E%3C/svg%3E">
+    <title>Axiom // Swarm Workspace — Principled AI Engineering OS</title>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -143,8 +144,8 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 sm:gap-2">
-                    <span class="font-display font-black text-sm tracking-wider text-white">GIT-FIX</span>
-                    <span class="text-[9px] sm:text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40 hidden xs:inline">SWARM</span>
+                    <span class="font-display font-black text-sm tracking-wider text-white">AXIOM</span>
+                    <span class="text-[11px] sm:text-[11px] uppercase font-mono px-1.5 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40 hidden xs:inline">SWARM</span>
                 </div>
             </a>
 
@@ -152,11 +153,11 @@
             <button id="toggle-left-panel-btn" onclick="toggleLeftPanel()" class="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded bg-cyber-850 hover:bg-cyber-700 border border-cyber-700 text-xs font-mono text-slate-300 transition shrink-0" title="Toggle Swarm Roster Panel">
                 <i data-lucide="users" class="w-3.5 h-3.5 text-neon-cyan"></i>
                 <span class="hidden sm:inline">Roster</span>
-                <span id="left-panel-pin-indicator" class="text-[10px]">📌</span>
+                <span id="left-panel-pin-indicator" class="text-[11px]">📌</span>
             </button>
 
             <!-- Active Swarm Agents Live Counter (Desktop only) -->
-            <div class="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyber-900 border border-cyber-700 text-xs font-mono">
+            <div class="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyber-900 border border-cyber-700 text-xs font-mono">
                 <span class="flex h-2 w-2 relative">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-green opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-neon-green"></span>
@@ -167,26 +168,26 @@
         </div>
 
         <!-- Center: Desktop Core Hub Tabs Selector (Hidden on mobile) -->
-        <div class="hidden md:flex items-center gap-1 bg-cyber-900 border border-cyber-700 rounded-lg p-1 text-xs font-mono shrink-0">
-            <button onclick="switchHub('chat')" id="hub-btn-chat" class="hub-btn px-3 py-1.5 rounded font-semibold transition flex items-center gap-1.5 bg-cyber-750 text-neon-cyan border border-neon-cyan/40">
+        <div class="hidden md:flex items-center gap-1 bg-cyber-900 border border-cyber-700 rounded-lg p-1 text-xs font-mono shrink-0 whitespace-nowrap">
+            <button onclick="switchHub('chat')" id="hub-btn-chat" class="hub-btn px-2 py-1.5 rounded font-semibold transition flex items-center gap-1 bg-cyber-750 text-neon-cyan border border-neon-cyan/40">
                 <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
                 <span>Swarm Chat</span>
             </button>
-            <button onclick="switchHub('editor')" id="hub-btn-editor" class="hub-btn px-3 py-1.5 rounded font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white">
+            <button onclick="switchHub('editor')" id="hub-btn-editor" class="hub-btn px-2 py-1.5 rounded font-semibold transition flex items-center gap-1 text-slate-400 hover:text-white">
                 <i data-lucide="code" class="w-3.5 h-3.5"></i>
                 <span>Editing Hub</span>
             </button>
-            <button onclick="switchHub('tasks')" id="hub-btn-tasks" class="hub-btn px-3 py-1.5 rounded font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white">
+            <button onclick="switchHub('tasks')" id="hub-btn-tasks" class="hub-btn px-2 py-1.5 rounded font-semibold transition flex items-center gap-1 text-slate-400 hover:text-white">
                 <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
                 <span>TODO (<span id="todo-badge">4</span>)</span>
             </button>
-            <button onclick="switchHub('integrations')" id="hub-btn-integrations" class="hub-btn px-3 py-1.5 rounded font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white">
+            <button onclick="switchHub('integrations')" id="hub-btn-integrations" class="hub-btn px-2 py-1.5 rounded font-semibold transition flex items-center gap-1 text-slate-400 hover:text-white">
                 <i data-lucide="key" class="w-3.5 h-3.5"></i>
-                <span>AI Integrations</span>
+                <span>AI Keys</span>
             </button>
-            <button onclick="switchHub('ollama')" id="hub-btn-ollama" class="hub-btn px-3 py-1.5 rounded font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white">
+            <button onclick="switchHub('ollama')" id="hub-btn-ollama" class="hub-btn px-2 py-1.5 rounded font-semibold transition flex items-center gap-1 text-slate-400 hover:text-white">
                 <i data-lucide="cpu" class="w-3.5 h-3.5 text-neon-green"></i>
-                <span>Ollama Offline</span>
+                <span>Ollama</span>
             </button>
         </div>
 
@@ -199,25 +200,40 @@
             </button>
 
             <!-- Export Security Audit Report -->
-            <button onclick="exportAuditReport()" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-neon-green border border-cyber-700 text-xs font-mono transition" title="Export Security Audit Report (.md)">
+            <button onclick="exportAuditReport()" class="hidden lg:inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-neon-green border border-cyber-700 text-xs font-mono transition" title="Export Security Audit Report (.md)">
                 <i data-lucide="file-text" class="w-3.5 h-3.5 text-neon-green"></i>
-                <span>Audit</span>
+                <span class="hidden xl:inline">Audit</span>
             </button>
 
             <!-- Export Git Patch -->
-            <button onclick="exportGitPatch()" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-neon-magenta border border-cyber-700 text-xs font-mono transition" title="Export Unified Git Patch (.patch)">
+            <button onclick="exportGitPatch()" class="hidden lg:inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-neon-magenta border border-cyber-700 text-xs font-mono transition" title="Export Unified Git Patch (.patch)">
                 <i data-lucide="file-diff" class="w-3.5 h-3.5 text-neon-magenta"></i>
-                <span>Patch</span>
+                <span class="hidden xl:inline">Patch</span>
             </button>
 
-            <!-- Terminal Drawer Trigger -->
-            <button id="toggle-terminal-btn" onclick="toggleTerminal()" class="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-cyber-600 text-neon-cyan text-xs font-mono font-semibold transition glow-cyan shrink-0">
+            <!-- Axiom Ecosystem Hub (5 Standalone Engines) -->
+            <button id="eco-header-btn" onclick="openEcosystemHub()" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-neon-magenta/40 text-neon-magenta text-[11px] sm:text-xs font-mono font-bold transition shrink-0" title="Axiom Ecosystem Hub: Free Router, Context Digest, Skill Inspector, Vault & Memory Curator">
+                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">ECO</span>
+            </button>
+
+            <!-- MOE Autonomy Policy Toggle (Yolo / Ask Imp / P.A) -->
+            <button id="moe-header-btn" onclick="openMoeSettings()" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-neon-cyan/50 text-neon-cyan text-[11px] sm:text-xs font-mono font-bold transition shrink-0" title="MOE Agent Persona & Access Policy (Yolo / Ask Imp / P.A)">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span id="moe-header-label">ASK IMP</span>
+            </button>
+
+            <!-- Terminal Drawer Trigger (Desktop only; mobile uses dedicated Terminal tab) -->
+            <button id="toggle-terminal-btn" onclick="toggleTerminal()" class="hidden md:flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border border-cyber-600 text-neon-cyan text-xs font-mono font-semibold transition glow-cyan shrink-0">
                 <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
                 <span>Terminal</span>
-                <span id="terminal-pin-badge" class="text-[10px] text-neon-magenta font-bold">📌</span>
+                <span id="terminal-pin-badge" class="text-[11px] text-neon-magenta font-bold">📌</span>
             </button>
 
-            <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative" target="_blank" class="hidden sm:inline-flex p-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-white border border-cyber-700 transition shrink-0" title="GitHub Repo">
+            <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex p-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-neon-amber border border-neon-amber/40 transition shrink-0" title="Open Live WebVM (git, node, python, apt)">
+                <i data-lucide="hard-drive" class="w-4 h-4"></i>
+            </a>
+            <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex p-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-white border border-cyber-700 transition shrink-0" title="GitHub Repo">
                 <i data-lucide="github" class="w-4 h-4"></i>
             </a>
             <a href="./index.html" class="p-1.5 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 hover:text-neon-cyan border border-cyber-700 transition shrink-0" title="Landing Page">
@@ -226,29 +242,7 @@
         </div>
     </header>
 
-    <!-- Mobile Responsive Hub Tabs Strip (Directly Below Top Bar on < md) -->
-    <div class="md:hidden flex items-center overflow-x-auto scrollbar-thin bg-cyber-950 border-b border-cyber-800 px-2 py-1.5 gap-1.5 shrink-0 z-20">
-        <button onclick="switchHub('chat')" id="m-hub-btn-chat" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold whitespace-nowrap flex items-center gap-1 bg-cyber-800 text-neon-cyan border border-neon-cyan/40 shrink-0">
-            <i data-lucide="message-square" class="w-3 h-3"></i>
-            <span>Chat</span>
-        </button>
-        <button onclick="switchHub('editor')" id="m-hub-btn-editor" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
-            <i data-lucide="code" class="w-3 h-3"></i>
-            <span>Editor</span>
-        </button>
-        <button onclick="switchHub('tasks')" id="m-hub-btn-tasks" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
-            <i data-lucide="check-square" class="w-3 h-3"></i>
-            <span>TODO (<span id="m-todo-badge">4</span>)</span>
-        </button>
-        <button onclick="switchHub('integrations')" id="m-hub-btn-integrations" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
-            <i data-lucide="key" class="w-3 h-3"></i>
-            <span>AI Keys</span>
-        </button>
-        <button onclick="switchHub('ollama')" id="m-hub-btn-ollama" class="m-hub-btn px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap flex items-center gap-1 text-slate-400 hover:text-white bg-cyber-900 border border-cyber-800 shrink-0">
-            <i data-lucide="cpu" class="w-3 h-3 text-neon-green"></i>
-            <span>Ollama</span>
-        </button>
-    </div>
+    <div id="mobile-bottom-nav-spacer" class="hidden"></div>
 
     <!-- Main Workspace Container -->
     <div class="flex-1 flex overflow-hidden relative w-full min-h-0">
@@ -280,7 +274,7 @@
 
             <!-- Agent Swarm Roster List -->
             <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
-                <div class="text-[10px] font-mono text-slate-500 uppercase tracking-wider px-1">Active Swarm Specialists</div>
+                <div class="text-[11px] font-mono text-slate-500 uppercase tracking-wider px-1">Active Swarm Specialists</div>
 
                 <!-- Agent 1: Coordinator -->
                 <div class="p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 hover:border-neon-cyan transition cursor-pointer" onclick="selectAgentTarget('coordinator')">
@@ -289,7 +283,7 @@
                             <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
                             Coordinator
                         </span>
-                        <span class="text-[10px] text-neon-cyan">Lead</span>
+                        <span class="text-[11px] text-neon-cyan">Lead</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Multi-agent task decomposition &amp; consensus arbiter.</p>
                 </div>
@@ -301,7 +295,7 @@
                             <span class="w-2 h-2 rounded-full bg-red-400"></span>
                             Security Sentinel
                         </span>
-                        <span class="text-[10px] text-red-400">Auditor</span>
+                        <span class="text-[11px] text-red-400">Auditor</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">AST taint analysis, CVE interception, secret scanning.</p>
                 </div>
@@ -313,7 +307,7 @@
                             <span class="w-2 h-2 rounded-full bg-neon-amber"></span>
                             DevOps Runner
                         </span>
-                        <span class="text-[10px] text-neon-amber">Shell</span>
+                        <span class="text-[11px] text-neon-amber">Shell</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Executes bash commands, package installs &amp; test suites.</p>
                 </div>
@@ -325,7 +319,7 @@
                             <span class="w-2 h-2 rounded-full bg-neon-magenta"></span>
                             Code Craftsman
                         </span>
-                        <span class="text-[10px] text-neon-magenta">Engineer</span>
+                        <span class="text-[11px] text-neon-magenta">Engineer</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Refactoring, bug fixes &amp; TypeScript/Python generation.</p>
                 </div>
@@ -337,7 +331,7 @@
                             <span class="w-2 h-2 rounded-full bg-purple-400"></span>
                             Test Oracle
                         </span>
-                        <span class="text-[10px] text-purple-400">QA</span>
+                        <span class="text-[11px] text-purple-400">QA</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Coverage validation, edge case &amp; regression checks.</p>
                 </div>
@@ -349,7 +343,7 @@
                             <span class="w-2 h-2 rounded-full bg-neon-green"></span>
                             Ollama Specialist
                         </span>
-                        <span class="text-[10px] text-neon-green">Local</span>
+                        <span class="text-[11px] text-neon-green">Local</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1">Offline private local LLM weights inference.</p>
                 </div>
@@ -415,7 +409,7 @@
                             <div class="flex items-center justify-between text-[11px]">
                                 <span class="text-neon-cyan font-bold flex items-center gap-2">
                                     <span>🧠 Coordinator Agent</span>
-                                    <span class="px-1.5 py-0.2 rounded bg-neon-cyan/10 text-[10px] text-neon-cyan">Swarm Leader</span>
+                                    <span class="px-1.5 py-0.2 rounded bg-neon-cyan/10 text-[11px] text-neon-cyan">Swarm Leader</span>
                                 </span>
                                 <span class="text-slate-500">Live Agentic Session</span>
                             </div>
@@ -457,9 +451,9 @@
 
                         <!-- Attached Image Preview Bar -->
                         <div id="chat-image-preview-bar" class="hidden items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cyber-900 border border-neon-cyan/40 text-xs font-mono">
-                            <img id="chat-image-preview-thumb" src="" alt="Thumbnail" class="w-7 h-7 object-cover rounded border border-cyber-700">
+                            <img id="chat-image-preview-thumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Thumbnail" class="w-7 h-7 object-cover rounded border border-cyber-700">
                             <span id="chat-image-name" class="text-slate-200 text-[11px] truncate max-w-xs font-semibold">screenshot.png</span>
-                            <span class="text-[10px] text-neon-green px-1.5 py-0.5 rounded bg-green-500/10 border border-green-500/30">Multimodal Vision</span>
+                            <span class="text-[11px] text-neon-green px-1.5 py-0.5 rounded bg-green-500/10 border border-green-500/30">Multimodal Vision</span>
                             <button type="button" onclick="clearAttachedImage()" class="ml-auto text-slate-400 hover:text-red-400 p-0.5" title="Remove attachment">✕</button>
                         </div>
 
@@ -485,6 +479,16 @@
                             </div>
                         </form>
                     </div>
+
+                    <!-- Terms & Conditions Footer Bar (adds clean bottom spacing below Chat bar) -->
+                    <footer class="mt-3 pt-2.5 pb-1 border-t border-cyber-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
+                        <span>© 2026 <strong class="text-slate-400">Axiom</strong> · Principled AI Engineering (Phase 1)</span>
+                        <div class="flex items-center gap-3">
+                            <a href="./index.html#security" class="hover:text-neon-cyan transition">Terms &amp; Conditions</a>
+                            <a href="./index.html#security" class="hover:text-neon-cyan transition">Privacy</a>
+                            <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-neon-cyan transition">MIT License</a>
+                        </div>
+                    </footer>
                 </div>
             </section>
 
@@ -515,6 +519,10 @@
                                 <i data-lucide="eye" class="w-3 h-3 text-neon-green"></i>
                                 <span class="hidden sm:inline">Live </span><span>Preview</span>
                             </button>
+                            <button id="editor-view-terminal-btn" onclick="setEditorView('terminal')" class="px-2 sm:px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1">
+                                <i data-lucide="terminal" class="w-3 h-3 text-neon-amber"></i>
+                                <span>Terminal</span>
+                            </button>
                         </div>
                     </div>
 
@@ -532,8 +540,8 @@
                 </div>
 
                 <!-- Mobile File Selector Bar (Horizontal scroll on < md) -->
-                <div class="md:hidden flex items-center overflow-x-auto scrollbar-thin bg-cyber-950/95 border-b border-cyber-800 px-3 py-1.5 gap-1.5 shrink-0 z-10">
-                    <span class="text-[10px] uppercase font-mono text-slate-500 shrink-0">Files:</span>
+                <div id="editor-mobile-files-bar" class="md:hidden flex items-center overflow-x-auto scrollbar-thin bg-cyber-950/95 border-b border-cyber-800 px-3 py-1.5 gap-1.5 shrink-0 z-10">
+                    <span class="text-[11px] uppercase font-mono text-slate-500 shrink-0">Files:</span>
                     <button onclick="openFileInEditor('landing.html')" class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-900 border border-cyber-700 text-neon-cyan shrink-0">landing.html</button>
                     <button onclick="openFileInEditor('index.html')" class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-900 border border-cyber-800 text-slate-300 hover:text-white shrink-0">index.html</button>
                     <button onclick="openFileInEditor('backend/autofix/auth_handler.py')" class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-900 border border-cyber-800 text-red-400 hover:text-white shrink-0">auth_handler.py</button>
@@ -547,7 +555,7 @@
                 <div class="flex-1 flex overflow-hidden w-full min-w-0 min-h-0">
                     <!-- File Explorer Tree (Desktop >= md) -->
                     <div class="hidden md:block w-56 bg-cyber-950 border-r border-cyber-700/80 p-3 overflow-y-auto text-xs font-mono space-y-1 shrink-0 min-h-0">
-                        <div class="text-[10px] uppercase text-slate-500 tracking-wider mb-2">Repository Files</div>
+                        <div class="text-[11px] uppercase text-slate-500 tracking-wider mb-2">Repository Files</div>
                         <div onclick="openFileInEditor('landing.html')" class="file-item p-1.5 rounded hover:bg-cyber-800 cursor-pointer text-neon-cyan font-bold flex items-center gap-2 bg-cyber-900 border border-cyber-700">
                             <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                             <span>landing.html</span>
@@ -591,7 +599,7 @@
                                     <i data-lucide="git-pull-request" class="w-4 h-4 text-neon-magenta"></i>
                                     <span>Diff: AST Security Taint Mitigation (auth_handler.py:42)</span>
                                 </span>
-                                <span class="px-2 py-0.5 rounded bg-neon-green/10 text-neon-green border border-neon-green/30 text-[10px] font-bold">1 Deletion (-) • 1 Addition (+)</span>
+                                <span class="px-2 py-0.5 rounded bg-neon-green/10 text-neon-green border border-neon-green/30 text-[11px] font-bold">1 Deletion (-) • 1 Addition (+)</span>
                             </div>
                             <p class="text-slate-400 text-xs font-sans">Comparing original tainted SQL query execution against AST parameterized prepared statement patch.</p>
                         </div>
@@ -680,6 +688,41 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- 4. Real WebVM Terminal Panel (Debian Linux via CheerpX: git, node, python3, apt) -->
+                    <div id="editor-terminal-container" class="hidden flex-1 w-full h-full flex flex-col bg-[#04060e] overflow-hidden min-h-0">
+                        <div class="h-8 bg-cyber-950 border-b border-cyber-800 px-3 flex items-center justify-between text-[11px] font-mono shrink-0">
+                            <div class="flex items-center gap-2 text-slate-300">
+                                <span class="w-2 h-2 rounded-full bg-neon-green"></span>
+                                <span class="text-white font-bold">Debian Linux (root)</span>
+                                <span class="hidden sm:inline text-slate-500">git · node · python3 · apt</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openMoeSettings()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 border border-neon-cyan/40 text-neon-cyan flex items-center gap-1 transition" title="Terminal Access Policy (Yolo / Ask Imp / P.A)">
+                                    <span id="term-moe-badge">ASK IMP</span>
+                                </button>
+                                <button onclick="openTerminalGuard()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-amber flex items-center gap-1 transition" title="Check any shell command with MOE Guard before running">
+                                    <span>Guard</span>
+                                </button>
+                                <button onclick="openTailscaleSettings()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-cyan flex items-center gap-1 transition" title="WebVM Tailscale Connectivity (Manual / Auto / Disabled)">
+                                    <i data-lucide="wifi" class="w-3 h-3"></i>
+                                    <span id="ts-mode-badge" class="hidden xs:inline">Manual</span>
+                                </button>
+                                <button onclick="connectWebVmTailscaleNow()" class="px-2 py-0.5 rounded bg-neon-cyan/15 hover:bg-neon-cyan/25 border border-neon-cyan/40 text-neon-cyan flex items-center gap-1 transition" title="One-click Connect Tailscale in WebVM">
+                                    <span>Connect TS</span>
+                                </button>
+                                <button onclick="reloadWebVm('editor-webvm-frame')" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-slate-300 hover:text-neon-cyan flex items-center gap-1 transition" title="Reload VM">
+                                    <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+                                </button>
+                                <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-amber flex items-center gap-1 transition" title="Open Fullscreen">
+                                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="relative flex-1 w-full min-h-0 bg-[#04060e]">
+                            <iframe id="editor-webvm-frame" data-src="https://git-fix-webvm.pages.dev" title="Editing Hub WebVM Terminal" allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen" class="absolute inset-0 w-full h-full border-0 bg-[#04060e]"></iframe>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -737,10 +780,10 @@
                             <input type="checkbox" checked onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                             <div>
                                 <span class="line-through text-slate-400">Clone and configure repository landing page</span>
-                                <div class="text-[10px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-cyan">@coordinator</strong> • Priority: High</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-cyan">@coordinator</strong> • Priority: High</div>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
                     </div>
 
                     <!-- Task Item 2 -->
@@ -749,10 +792,10 @@
                             <input type="checkbox" checked onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                             <div>
                                 <span class="line-through text-slate-400">Install Vercel MCP server and fix deployment configuration</span>
-                                <div class="text-[10px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-amber">@shell</strong> • Priority: Critical</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-amber">@shell</strong> • Priority: Critical</div>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
                     </div>
 
                     <!-- Task Item 3 -->
@@ -761,10 +804,10 @@
                             <input type="checkbox" checked onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                             <div>
                                 <span class="line-through text-slate-400">Fix banner image overlay popup and reposition telemetry bar</span>
-                                <div class="text-[10px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-magenta">@coder</strong> • Priority: Medium</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Assigned to: <strong class="text-neon-magenta">@coder</strong> • Priority: Medium</div>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30">COMPLETED</span>
                     </div>
 
                     <!-- Task Item 4 -->
@@ -773,10 +816,10 @@
                             <input type="checkbox" onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                             <div>
                                 <span class="text-white font-bold">OpenCode WebUI Chat, Terminal Drawer with Pin/Close &amp; Ollama Puller</span>
-                                <div class="text-[10px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@all-swarm</strong> • Priority: Urgent</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@all-swarm</strong> • Priority: Urgent</div>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40 animate-pulse">IN PROGRESS</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40 animate-pulse">IN PROGRESS</span>
                     </div>
                 </div>
             </section>
@@ -799,7 +842,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
                                 <span class="font-display font-bold text-white text-sm">OpenAI</span>
                             </div>
-                            <span id="status-openai" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-openai" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">GPT-4o, o1, GPT-4o-mini (Multimodal Vision &amp; Code)</p>
                         <input type="password" oninput="autoValidateKey('openai', this.value)" placeholder="sk-proj-..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -812,7 +855,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>
                                 <span class="font-display font-bold text-white text-sm">Anthropic Claude</span>
                             </div>
-                            <span id="status-anthropic" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-anthropic" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">Claude 3.5 Sonnet, Claude 3.7 Sonnet (Advanced Reasoning)</p>
                         <input type="password" oninput="autoValidateKey('anthropic', this.value)" placeholder="sk-ant-api03-..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -825,7 +868,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
                                 <span class="font-display font-bold text-white text-sm">DeepSeek</span>
                             </div>
-                            <span id="status-deepseek" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-deepseek" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">DeepSeek R1, DeepSeek V3 (High Efficiency Code &amp; Math)</p>
                         <input type="password" oninput="autoValidateKey('deepseek', this.value)" placeholder="sk-..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -838,7 +881,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
                                 <span class="font-display font-bold text-white text-sm">Google Gemini</span>
                             </div>
-                            <span id="status-gemini" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-gemini" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">Gemini 2.0 Flash, Gemini 1.5 Pro (2M Context Window)</p>
                         <input type="password" oninput="autoValidateKey('gemini', this.value)" placeholder="AIzaSy..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -851,7 +894,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
                                 <span class="font-display font-bold text-white text-sm">Groq LPU</span>
                             </div>
-                            <span id="status-groq" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-groq" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">Llama 3.3 70B @ 800 tokens/sec</p>
                         <input type="password" oninput="autoValidateKey('groq', this.value)" placeholder="gsk_..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -864,7 +907,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-neon-cyan"></span>
                                 <span class="font-display font-bold text-white text-sm">OpenRouter</span>
                             </div>
-                            <span id="status-openrouter" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
+                            <span id="status-openrouter" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700">Not Tested</span>
                         </div>
                         <p class="text-[11px] font-mono text-slate-400">Unified API routing across 200+ global models</p>
                         <input type="password" oninput="autoValidateKey('openrouter', this.value)" placeholder="sk-or-v1-..." class="w-full bg-cyber-900 border border-cyber-700 focus:border-neon-cyan rounded-lg p-2.5 text-xs font-mono text-white focus:outline-none">
@@ -900,27 +943,27 @@
                 <!-- Hardware & Inference Speedometer Telemetry Grid -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 font-mono text-xs">
                     <div class="bg-cyber-950 border border-cyber-700/80 rounded-xl p-3.5">
-                        <div class="text-[10px] uppercase text-slate-500">VRAM Allocation</div>
-                        <div class="text-base font-bold text-neon-cyan mt-0.5">4.8 GB <span class="text-[10px] text-slate-400 font-normal">/ 16 GB</span></div>
-                        <div class="text-[10px] text-neon-green mt-1 flex items-center gap-1">
+                        <div class="text-[11px] uppercase text-slate-500">VRAM Allocation</div>
+                        <div class="text-base font-bold text-neon-cyan mt-0.5">4.8 GB <span class="text-[11px] text-slate-400 font-normal">/ 16 GB</span></div>
+                        <div class="text-[11px] text-neon-green mt-1 flex items-center gap-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-neon-green"></span>
                             <span>Unified Memory</span>
                         </div>
                     </div>
                     <div class="bg-cyber-950 border border-cyber-700/80 rounded-xl p-3.5">
-                        <div class="text-[10px] uppercase text-slate-500">Inference Speed</div>
-                        <div class="text-base font-bold text-neon-green mt-0.5">42.8 <span class="text-[10px] text-slate-400 font-normal">tok/s</span></div>
-                        <div class="text-[10px] text-slate-400 mt-1">Evaluated 380 tokens</div>
+                        <div class="text-[11px] uppercase text-slate-500">Inference Speed</div>
+                        <div class="text-base font-bold text-neon-green mt-0.5">42.8 <span class="text-[11px] text-slate-400 font-normal">tok/s</span></div>
+                        <div class="text-[11px] text-slate-400 mt-1">Evaluated 380 tokens</div>
                     </div>
                     <div class="bg-cyber-950 border border-cyber-700/80 rounded-xl p-3.5">
-                        <div class="text-[10px] uppercase text-slate-500">Quantization</div>
+                        <div class="text-[11px] uppercase text-slate-500">Quantization</div>
                         <div class="text-base font-bold text-neon-amber mt-0.5">Q4_K_M</div>
-                        <div class="text-[10px] text-slate-400 mt-1">GGUF Fast Shards</div>
+                        <div class="text-[11px] text-slate-400 mt-1">GGUF Fast Shards</div>
                     </div>
                     <div class="bg-cyber-950 border border-cyber-700/80 rounded-xl p-3.5">
-                        <div class="text-[10px] uppercase text-slate-500">Engine Backend</div>
+                        <div class="text-[11px] uppercase text-slate-500">Engine Backend</div>
                         <div class="text-base font-bold text-neon-magenta mt-0.5">llama.cpp</div>
-                        <div class="text-[10px] text-slate-400 mt-1">Metal / AVX-512</div>
+                        <div class="text-[11px] text-slate-400 mt-1">Metal / AVX-512</div>
                     </div>
                 </div>
 
@@ -957,7 +1000,7 @@
                         <div class="w-full bg-cyber-950 h-2 rounded-full overflow-hidden border border-cyber-800">
                             <div id="ollama-pull-bar" class="bg-gradient-to-r from-neon-cyan to-neon-green h-full rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
-                        <div id="ollama-pull-speed" class="text-[10px] text-slate-400 flex items-center justify-between">
+                        <div id="ollama-pull-speed" class="text-[11px] text-slate-400 flex items-center justify-between">
                             <span>Layers: sha256:7f9201...</span>
                             <span>Speed: 38.4 MB/s</span>
                         </div>
@@ -1020,7 +1063,7 @@
         <!-- ========================================================================= -->
         <!-- TERMINAL DRAWER (Can be docked at Bottom or Right side; has 📌 & ❌)      -->
         <!-- ========================================================================= -->
-        <div id="terminal-drawer" class="terminal-bottom absolute bottom-0 left-0 right-0 h-52 sm:h-60 md:h-64 bg-cyber-950 border-t border-cyber-700/80 flex flex-col z-40 transition-all duration-300 shadow-2xl">
+        <div id="terminal-drawer" class="terminal-bottom hidden md:flex absolute bottom-0 left-0 right-0 h-52 sm:h-60 md:h-64 bg-cyber-950 border-t border-cyber-700/80 flex-col z-40 transition-all duration-300 shadow-2xl">
             <!-- Terminal Header Controls -->
             <div class="h-9 bg-cyber-900 border-b border-cyber-700/80 px-2 sm:px-4 flex items-center justify-between text-xs font-mono overflow-x-auto scrollbar-thin">
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -1050,14 +1093,25 @@
                     </button>
 
                     <!-- Pin Button "📌" -->
+                    <button onclick="openMoeSettings()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 border border-neon-cyan/40 text-neon-cyan text-[11px] font-bold transition" title="MOE Access Policy (Yolo / Ask Imp / P.A)">
+                        <span id="drawer-moe-badge">ASK IMP</span>
+                    </button>
+                    <button onclick="openTerminalGuard()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-amber text-[11px] transition" title="Check command with MOE Guard">
+                        Guard
+                    </button>
                     <button onclick="toggleTerminalPin()" id="terminal-pin-btn" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-magenta text-[11px] transition" title="Pin / Hold Terminal Open">
                         📌<span class="hidden xs:inline"> Pin</span>
                     </button>
 
-                    <!-- Clear Buffer Button -->
-                    <button onclick="clearTerminalBuffer()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-slate-400 hover:text-white text-[11px] transition" title="Clear terminal">
-                        Clear
+                    <!-- Reload WebVM Button -->
+                    <button onclick="reloadWebVm('webvm-terminal-frame')" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-slate-300 hover:text-neon-cyan text-[11px] transition" title="Reload WebVM">
+                        Reload VM
                     </button>
+
+                    <!-- Pop out Fullscreen -->
+                    <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-cyber-700 text-neon-amber text-[11px] transition" title="Open WebVM Fullscreen">
+                        ↗ Full
+                    </a>
 
                     <!-- Close Button "❌" -->
                     <button onclick="closeTerminal()" class="px-2 py-0.5 rounded bg-cyber-800 hover:bg-red-900/60 text-slate-300 hover:text-red-400 text-[11px] transition" title="Manually Close Terminal">
@@ -1066,24 +1120,299 @@
                 </div>
             </div>
 
-            <!-- Terminal Output Buffer -->
-            <div id="terminal-stdout" class="flex-1 p-3 bg-[#04060e] font-mono text-xs text-slate-300 overflow-y-auto space-y-1 selection:bg-neon-cyan selection:text-black">
-                <div class="text-slate-500"># Git-Fix Swarm Terminal Session [TTY-1]</div>
-                <div class="text-slate-500"># Shell execution environment initialized. Type 'help' for available commands.</div>
-                <div class="text-neon-green">$ swarm-engine --status</div>
-                <div class="text-slate-300">[OK] 6 Swarm agents online. SQLite memory: ~/.gitfix/memory/memory.db loaded.</div>
+            <!-- Live WebVM Linux Terminal (Cloudflare Pages: git, node, python3, apt) -->
+            <div class="relative flex-1 w-full min-h-0 bg-[#04060e]">
+                <iframe id="webvm-terminal-frame" src="https://git-fix-webvm.pages.dev" title="Axiom Live WebVM Terminal" allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen" class="absolute inset-0 w-full h-full border-0 bg-[#04060e]"></iframe>
             </div>
-
-            <!-- Terminal Input Prompt -->
-            <form onsubmit="handleTerminalInput(event)" class="h-9 bg-cyber-900 border-t border-cyber-700/80 px-3 flex items-center gap-2">
-                <span class="text-neon-cyan font-mono text-xs font-bold">$</span>
-                <input id="terminal-input" type="text" placeholder="Type shell command (e.g. ls, git status, npm test, ollama list, clear)..." class="flex-1 bg-transparent text-white font-mono text-xs focus:outline-none placeholder-slate-500">
-                <button type="submit" class="text-slate-400 hover:text-neon-cyan text-xs font-mono">
-                    <i data-lucide="corner-down-left" class="w-3.5 h-3.5"></i>
-                </button>
-            </form>
         </div>
     </div>
+
+    <!-- Mobile Native Bottom Thumb-Zone Navigation Bar (Enterprise App Shell) -->
+    <nav aria-label="Mobile navigation" class="md:hidden shrink-0 bg-cyber-950/98 border-t border-cyber-700/90 grid grid-cols-5 z-30" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+        <button onclick="switchHub('chat')" id="m-hub-btn-chat" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono font-bold text-neon-cyan bg-cyber-800/60 border-t-2 border-neon-cyan">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+            <span>Chat</span>
+        </button>
+        <button onclick="switchHub('editor')" id="m-hub-btn-editor" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono text-slate-400 border-t-2 border-transparent">
+            <i data-lucide="code" class="w-4 h-4"></i>
+            <span>Editor</span>
+        </button>
+        <button onclick="openMobileTerminalTab()" id="m-hub-btn-terminal" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono text-neon-amber border-t-2 border-transparent">
+            <i data-lucide="terminal" class="w-4 h-4"></i>
+            <span>Terminal</span>
+        </button>
+        <button onclick="switchHub('tasks')" id="m-hub-btn-tasks" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono text-slate-400 border-t-2 border-transparent">
+            <i data-lucide="check-square" class="w-4 h-4"></i>
+            <span>TODO (<span id="m-todo-badge">4</span>)</span>
+        </button>
+        <button onclick="document.getElementById('mobile-actions-sheet').showModal()" id="m-hub-btn-more" class="m-hub-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-mono text-slate-400 border-t-2 border-transparent" aria-label="More actions and settings">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>More</span>
+        </button>
+    </nav>
+
+    <!-- Native HTML <dialog> Bottom Sheet Modal for Mobile Actions & Settings -->
+    <dialog id="mobile-actions-sheet" onclick="if(event.target===this)this.close()" class="w-full max-w-md rounded-t-2xl md:rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm m-auto mb-0 md:mb-auto">
+        <div class="p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2.5">
+                <span class="font-display font-bold text-sm text-white">Workspace Menu</span>
+                <button onclick="this.closest('dialog').close()" class="min-w-[40px] min-h-[40px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300 flex items-center justify-center" aria-label="Close menu">✕</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                <button onclick="this.closest('dialog').close(); switchHub('integrations')" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-cyan flex items-center gap-2 text-left">
+                    <i data-lucide="key" class="w-4 h-4 text-neon-cyan"></i><span>AI Keys</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); switchHub('ollama')" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-green flex items-center gap-2 text-left">
+                    <i data-lucide="cpu" class="w-4 h-4 text-neon-green"></i><span>Ollama</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); openPrModal()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-cyan flex items-center gap-2 text-left">
+                    <i data-lucide="git-pull-request" class="w-4 h-4 text-neon-cyan"></i><span>Import PR</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); exportAuditReport()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-green flex items-center gap-2 text-left">
+                    <i data-lucide="file-text" class="w-4 h-4 text-neon-green"></i><span>Audit Report</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); exportGitPatch()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-magenta flex items-center gap-2 text-left">
+                    <i data-lucide="file-diff" class="w-4 h-4 text-neon-magenta"></i><span>Git Patch</span>
+                </button>
+                <a href="https://git-fix-webvm.pages.dev" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-amber flex items-center gap-2 text-neon-amber">
+                    <i data-lucide="external-link" class="w-4 h-4"></i><span>WebVM Full</span>
+                </a>
+                <button onclick="this.closest('dialog').close(); openEcosystemHub()" class="min-h-[44px] px-3 rounded-xl bg-neon-magenta/15 border border-neon-magenta/50 flex items-center justify-between text-left text-neon-magenta col-span-2">
+                    <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4"></i><span>Axiom Ecosystem (5 Engines)</span></span>
+                    <span class="text-[11px] font-bold">v3.3</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); openMoeSettings()" class="min-h-[44px] px-3 rounded-xl bg-neon-cyan/15 border border-neon-cyan/50 flex items-center justify-between text-left text-neon-cyan col-span-2">
+                    <span class="flex items-center gap-2"><i data-lucide="brain-circuit" class="w-4 h-4"></i><span>MOE Agent &amp; Policy</span></span>
+                    <span id="mobile-moe-badge" class="px-2 py-0.5 rounded bg-cyber-950 border border-neon-cyan/40 text-[11px] font-bold">ASK IMP</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); openTerminalGuard()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-amber flex items-center gap-2 text-left text-neon-amber col-span-2">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i><span>Terminal Command Guard (MOE Risk Check)</span>
+                </button>
+                <button onclick="this.closest('dialog').close(); openTailscaleSettings()" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 hover:border-neon-cyan flex items-center gap-2 text-left text-neon-cyan col-span-2">
+                    <i data-lucide="wifi" class="w-4 h-4"></i><span>WebVM Tailscale Settings</span>
+                </button>
+                <a href="./index.html" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 flex items-center gap-2">
+                    <i data-lucide="home" class="w-4 h-4 text-slate-300"></i><span>Landing</span>
+                </a>
+                <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 rounded-xl bg-cyber-900 border border-cyber-700 flex items-center gap-2">
+                    <i data-lucide="github" class="w-4 h-4 text-slate-300"></i><span>GitHub</span>
+                </a>
+            </div>
+            <div class="pt-2 border-t border-cyber-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <span>© 2026 Axiom</span>
+                <div class="flex items-center gap-3">
+                    <a href="./index.html#security" class="hover:text-neon-cyan">Terms</a>
+                    <a href="./index.html#security" class="hover:text-neon-cyan">Privacy</a>
+                    <a href="https://github.com/motherskitchenblr2/Code-Rabbit-Alternative/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-neon-cyan">MIT</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for Axiom Ecosystem Hub (5 Standalone Engines, Zero External Repo Links) -->
+    <dialog id="axiom-ecosystem-dialog" onclick="if(event.target===this)this.close()" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2.5">
+                <div>
+                    <div class="font-display font-bold text-sm text-white flex items-center gap-2">
+                        <i data-lucide="layers" class="w-4 h-4 text-neon-magenta"></i>Axiom Ecosystem Hub
+                    </div>
+                    <div class="text-[11px] text-slate-400">5 Standalone Built-In Engines · Zero External Repo Calls</div>
+                </div>
+                <button onclick="this.closest('dialog').close()" class="min-w-[40px] min-h-[40px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300 flex items-center justify-center" aria-label="Close ecosystem hub">✕</button>
+            </div>
+            <div class="grid grid-cols-5 gap-1 text-[11px]" id="eco-tab-bar">
+                <button type="button" data-eco-tab="router" onclick="switchEcoTab('router')" class="min-h-[38px] rounded-lg border border-neon-cyan bg-neon-cyan/20 text-neon-cyan font-bold">Router</button>
+                <button type="button" data-eco-tab="digest" onclick="switchEcoTab('digest')" class="min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold">Digest</button>
+                <button type="button" data-eco-tab="inspect" onclick="switchEcoTab('inspect')" class="min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold">Inspect</button>
+                <button type="button" data-eco-tab="vault" onclick="switchEcoTab('vault')" class="min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold">Vault</button>
+                <button type="button" data-eco-tab="curate" onclick="switchEcoTab('curate')" class="min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold">Curate</button>
+            </div>
+            <div id="eco-panel-router" class="eco-panel space-y-2.5">
+                <div class="text-[11px] text-slate-400">Free-tier AI provider router with automatic ToS-avoid exclusions (standalone built-in catalog).</div>
+                <button type="button" onclick="loadEcoRouter()" class="min-h-[38px] px-3 rounded-lg bg-neon-cyan text-cyber-950 font-bold">Pick Best Free Provider</button>
+                <div id="eco-router-out" class="space-y-1.5 text-[11px]"></div>
+            </div>
+            <div id="eco-panel-digest" class="eco-panel hidden space-y-2.5">
+                <textarea id="eco-digest-in" rows="4" placeholder="Paste code, logs, or docs to strip comments/blanks/duplicates..." class="w-full p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-cyan focus:outline-none"></textarea>
+                <div class="flex gap-2">
+                    <button type="button" onclick="runEcoDigest('markdown')" class="min-h-[38px] px-3 rounded-lg bg-neon-cyan text-cyber-950 font-bold">Compress MD</button>
+                    <button type="button" onclick="runEcoDigest('json')" class="min-h-[38px] px-3 rounded-lg bg-cyber-800 border border-cyber-600 text-white font-bold">Compress JSON</button>
+                </div>
+                <div id="eco-digest-out" class="space-y-1.5 text-[11px]"></div>
+            </div>
+            <div id="eco-panel-inspect" class="eco-panel hidden space-y-2.5">
+                <textarea id="eco-inspect-in" rows="4" placeholder="Paste any agent skill, script, diff, or prompt to scan + run PR merge gate..." class="w-full p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-amber focus:outline-none"></textarea>
+                <button type="button" onclick="runEcoInspect()" class="min-h-[38px] px-3 rounded-lg bg-neon-amber text-cyber-950 font-bold">Scan &amp; Check Merge Gate</button>
+                <div id="eco-inspect-out" class="space-y-1.5 text-[11px]"></div>
+            </div>
+            <div id="eco-panel-vault" class="eco-panel hidden space-y-2.5">
+                <div class="text-[11px] text-slate-400">AES-256-GCM encrypted secret vault &amp; append-only audit log on Cloudflare D1 (uses optional Admin JWT from MOE Settings).</div>
+                <div class="grid grid-cols-3 gap-1.5">
+                    <input id="eco-v-proj" type="text" value="axiom" placeholder="project" class="min-h-[36px] px-2 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                    <input id="eco-v-env" type="text" value="prod" placeholder="env" class="min-h-[36px] px-2 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                    <input id="eco-v-key" type="text" placeholder="SECRET_KEY" class="min-h-[36px] px-2 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                </div>
+                <div class="flex gap-1.5">
+                    <input id="eco-v-val" type="password" placeholder="Secret value (optional, stored encrypted)" autocomplete="off" class="flex-1 min-h-[36px] px-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                    <button type="button" onclick="saveEcoVaultSecret()" class="min-h-[36px] px-3 rounded-lg bg-neon-green/20 border border-neon-green/50 text-neon-green font-bold">Save</button>
+                    <button type="button" onclick="loadEcoVault()" class="min-h-[36px] px-3 rounded-lg bg-cyber-800 border border-cyber-600 text-slate-200 font-bold">Refresh</button>
+                </div>
+                <div id="eco-vault-out" class="space-y-1.5 text-[11px] max-h-48 overflow-y-auto"></div>
+            </div>
+            <div id="eco-panel-curate" class="eco-panel hidden space-y-2.5">
+                <div class="text-[11px] text-slate-400">Read-only Second-Brain Curator: proposes merges/archives on MOE memory (never auto-deletes).</div>
+                <button type="button" onclick="runEcoCurate()" class="min-h-[38px] px-3 rounded-lg bg-neon-magenta/20 border border-neon-magenta/50 text-neon-magenta font-bold">Analyze Memory</button>
+                <div id="eco-curate-out" class="space-y-1.5 text-[11px]"></div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for MOE Principal Full-Stack Agent, Policy (Yolo / Ask Imp / P.A) & Self-Learning Memory -->
+    <dialog id="moe-settings-dialog" onclick="if(event.target===this)this.close()" class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-4 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2.5">
+                <div>
+                    <div class="font-display font-bold text-sm text-white flex items-center gap-2">
+                        <i data-lucide="brain-circuit" class="w-4 h-4 text-neon-cyan"></i>MOE Principal Agent
+                    </div>
+                    <div class="text-[11px] text-slate-400">6-Expert Mixture of Experts · Self-Learning Memory</div>
+                </div>
+                <button onclick="this.closest('dialog').close()" class="min-w-[40px] min-h-[40px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300 flex items-center justify-center" aria-label="Close MOE settings">✕</button>
+            </div>
+
+            <!-- 6 MOE Experts -->
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-neon-cyan font-bold">ARCH</span> <span class="text-slate-400">Design</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-neon-green font-bold">CODE</span> <span class="text-slate-400">Full-Stack</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-red-400 font-bold">SEC</span> <span class="text-slate-400">Security</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-neon-amber font-bold">OPS</span> <span class="text-slate-400">Terminal</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-purple-400 font-bold">QA</span> <span class="text-slate-400">Verify</span></div>
+                <div class="px-2 py-1.5 rounded-lg bg-cyber-900 border border-cyber-800"><span class="text-neon-magenta font-bold">MEM</span> <span class="text-slate-400">Learner</span></div>
+            </div>
+
+            <!-- Unified Access Policy Toggle (Swarm Chat + Terminal + Auto-Fix) -->
+            <div class="space-y-1.5">
+                <label class="block text-slate-400 text-[11px] uppercase">Access Policy (Chat &amp; Terminal Synced)</label>
+                <div class="grid grid-cols-3 gap-1.5" id="moe-mode-group">
+                    <button type="button" data-moe-mode="yolo" onclick="setMoeMode('yolo')" class="min-h-[42px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Yolo</button>
+                    <button type="button" data-moe-mode="ask_imp" onclick="setMoeMode('ask_imp')" class="min-h-[42px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Ask Imp</button>
+                    <button type="button" data-moe-mode="pa" onclick="setMoeMode('pa')" class="min-h-[42px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">P.A</button>
+                </div>
+                <p id="moe-mode-desc" class="text-[11px] text-slate-400 leading-relaxed bg-cyber-900/70 border border-cyber-800 rounded-lg p-2.5"></p>
+            </div>
+
+            <!-- Self-Improvement Memory -->
+            <div class="space-y-2 border-t border-cyber-800 pt-3">
+                <div class="flex items-center justify-between gap-2">
+                    <label class="text-[11px] uppercase text-neon-magenta font-bold">Self-Learning Memory (<span id="moe-mem-count">0</span>)</label>
+                    <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+                        <input id="moe-autolearn" type="checkbox" onchange="localStorage.setItem('gitfix_moe_autolearn', this.checked ? '1' : '0')" class="accent-neon-cyan">
+                        <span>Auto-learn</span>
+                    </label>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                    <select id="moe-mem-cat" class="min-h-[38px] px-2 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px]">
+                        <option value="mistake">Mistake</option>
+                        <option value="security">Security</option>
+                        <option value="pattern">Pattern</option>
+                        <option value="command">Command</option>
+                        <option value="preference">Preference</option>
+                    </select>
+                    <input id="moe-mem-kw" type="text" placeholder="Trigger keyword (e.g. apt)" class="sm:col-span-2 min-h-[38px] px-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px] focus:border-neon-cyan focus:outline-none">
+                </div>
+                <div class="flex gap-1.5">
+                    <input id="moe-mem-lesson" type="text" placeholder="What MOE should remember next time..." class="flex-1 min-h-[38px] px-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white text-[11px] focus:border-neon-cyan focus:outline-none">
+                    <button type="button" onclick="addMoeLessonFromForm()" class="min-h-[38px] px-3 rounded-lg bg-neon-magenta/20 border border-neon-magenta/50 text-neon-magenta font-bold hover:bg-neon-magenta/30 shrink-0">Save</button>
+                </div>
+                <div id="moe-mem-list" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                    <div class="flex gap-2">
+                        <button type="button" onclick="exportMoeMemory()" class="px-2.5 py-1.5 rounded bg-cyber-900 border border-cyber-700 text-slate-300 hover:text-neon-cyan">Export JSON</button>
+                        <button type="button" onclick="syncMoeToCloudflare()" class="px-2.5 py-1.5 rounded bg-cyber-900 border border-neon-cyan/40 text-neon-cyan hover:bg-neon-cyan/10">Sync D1</button>
+                    </div>
+                    <span class="text-slate-500">Local + optional CF D1</span>
+                </div>
+                <input id="moe-d1-jwt" type="password" placeholder="Optional Worker Admin JWT (leave blank for local-only memory)" autocomplete="off" class="w-full min-h-[36px] px-2.5 rounded-lg bg-cyber-900 border border-cyber-800 text-[11px] text-slate-200 focus:border-neon-cyan focus:outline-none">
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for MOE Approval Gate (Ask Imp & P.A modes) -->
+    <dialog id="moe-approval-dialog" onclick="if(event.target===this)resolveMoeApproval(false)" class="w-full max-w-md rounded-2xl bg-cyber-950 border border-neon-amber/60 text-slate-200 p-0 shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2">
+                <div class="flex items-center gap-2">
+                    <span id="moe-gate-policy" class="px-2 py-0.5 rounded bg-neon-cyan/20 text-neon-cyan font-bold text-[11px]">ASK IMP</span>
+                    <span id="moe-gate-risk" class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 font-bold text-[11px]">HIGH</span>
+                </div>
+                <button onclick="resolveMoeApproval(false)" class="min-w-[36px] min-h-[36px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300" aria-label="Cancel action">✕</button>
+            </div>
+            <div class="space-y-1">
+                <div class="text-white font-bold text-sm" id="moe-gate-title">Approval Required</div>
+                <ul id="moe-gate-reasons" class="list-disc list-inside text-[11px] text-neon-amber space-y-0.5"></ul>
+            </div>
+            <code id="moe-gate-cmd" class="block p-2.5 rounded-lg bg-[#03050c] border border-cyber-800 text-neon-cyan break-all whitespace-pre-wrap max-h-28 overflow-y-auto"></code>
+            <div id="moe-gate-lessons" class="hidden p-2 rounded-lg bg-purple-950/30 border border-purple-500/40 text-[11px] text-purple-200 space-y-1"></div>
+            <div id="moe-gate-advisory" class="p-2 rounded-lg bg-cyber-900 border border-cyber-700 text-[11px] text-slate-300 space-y-1"></div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="resolveMoeApproval(false)" class="min-h-[42px] rounded-xl bg-cyber-900 border border-cyber-700 text-slate-300 font-bold hover:border-red-400 hover:text-red-400 transition">Deny</button>
+                <button type="button" onclick="resolveMoeApproval(true)" class="min-h-[42px] rounded-xl bg-neon-amber text-cyber-950 font-bold hover:bg-white transition">Approve &amp; Proceed</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for Terminal Command Guard -->
+    <dialog id="terminal-guard-dialog" onclick="if(event.target===this)this.close()" class="w-full max-w-md rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2">
+                <span class="font-display font-bold text-sm text-white flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-neon-amber"></i>Terminal Command Guard</span>
+                <button onclick="this.closest('dialog').close()" class="min-w-[36px] min-h-[36px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300" aria-label="Close guard">✕</button>
+            </div>
+            <p class="text-[11px] text-slate-400">Paste any shell command. MOE checks risk, matched memory lessons, and your active policy (<strong id="guard-policy-label" class="text-neon-cyan">ASK IMP</strong>).</p>
+            <textarea id="guard-cmd-input" rows="2" placeholder="e.g. rm -rf node_modules && npm install" class="w-full p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-amber focus:outline-none resize-none"></textarea>
+            <div id="guard-result" class="hidden space-y-2"></div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="runTerminalGuardCheck()" class="min-h-[42px] rounded-xl bg-neon-cyan text-cyber-950 font-bold hover:bg-white transition">Analyze &amp; Gate</button>
+                <button type="button" onclick="copyGuardCommand()" class="min-h-[42px] rounded-xl bg-neon-amber/20 border border-neon-amber/50 text-neon-amber font-bold hover:bg-neon-amber/30 transition">Copy for WebVM</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Native <dialog> for WebVM Tailscale Connectivity (Manual / Auto / Disabled) -->
+    <dialog id="tailscale-settings-dialog" onclick="if(event.target===this)this.close()" class="w-full max-w-md rounded-2xl bg-cyber-950 border border-cyber-700 text-slate-200 p-0 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm m-auto">
+        <div class="p-4 space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-cyber-800 pb-2.5">
+                <span class="font-display font-bold text-sm text-white flex items-center gap-2">
+                    <i data-lucide="wifi" class="w-4 h-4 text-neon-cyan"></i>WebVM Tailscale
+                </span>
+                <button onclick="this.closest('dialog').close()" class="min-w-[40px] min-h-[40px] rounded-lg bg-cyber-900 border border-cyber-700 text-slate-300 flex items-center justify-center" aria-label="Close Tailscale settings">✕</button>
+            </div>
+            <div class="space-y-1.5">
+                <label class="block text-slate-400 text-[11px] uppercase">Connectivity Mode</label>
+                <div class="grid grid-cols-3 gap-1.5" id="ts-mode-group">
+                    <button type="button" data-ts-mode="manual" onclick="setTsMode('manual')" class="min-h-[40px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Manual</button>
+                    <button type="button" data-ts-mode="auto" onclick="setTsMode('auto')" class="min-h-[40px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Auto</button>
+                    <button type="button" data-ts-mode="disabled" onclick="setTsMode('disabled')" class="min-h-[40px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-300 font-bold">Disable</button>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <label for="ts-auth-key" class="block text-slate-400 text-[11px]">Tailscale Auth Key (stored locally in browser only)</label>
+                <input id="ts-auth-key" type="password" placeholder="tskey-auth-..." autocomplete="off" class="w-full min-h-[40px] px-3 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-cyan focus:outline-none">
+            </div>
+            <div class="space-y-1">
+                <label for="ts-control-url" class="block text-slate-400 text-[11px]">Headscale Control URL (optional)</label>
+                <input id="ts-control-url" type="url" placeholder="https://headscale.example.com" autocomplete="off" class="w-full min-h-[40px] px-3 rounded-lg bg-cyber-900 border border-cyber-700 text-white focus:border-neon-cyan focus:outline-none">
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+                <strong>Manual:</strong> tap <em>Connect TS</em> when needed · <strong>Auto:</strong> connects on WebVM load · <strong>Disable:</strong> offline sandbox only. Keys never leave your browser.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="saveTailscaleSettings()" class="min-h-[42px] rounded-xl bg-neon-cyan text-cyber-950 font-bold hover:bg-white transition">Save Settings</button>
+                <button type="button" onclick="connectWebVmTailscaleNow(); this.closest('dialog').close()" class="min-h-[42px] rounded-xl bg-neon-amber/20 border border-neon-amber/50 text-neon-amber font-bold hover:bg-neon-amber/30 transition">Connect Now →</button>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Interactive Script -->
     <script>
@@ -1107,27 +1436,33 @@
         // HUB NAVIGATION
         // =========================================================================
         function switchHub(hubName) {
-            document.querySelectorAll('.hub-view').forEach(view => view.classList.add('hidden'));
+            document.querySelectorAll('.hub-view').forEach(view => {
+                view.classList.add('hidden');
+                view.classList.remove('flex');
+            });
             document.querySelectorAll('.hub-btn').forEach(btn => {
                 btn.classList.remove('bg-cyber-750', 'text-neon-cyan', 'border', 'border-neon-cyan/40');
                 btn.classList.add('text-slate-400');
             });
             document.querySelectorAll('.m-hub-btn').forEach(btn => {
-                btn.classList.remove('bg-cyber-800', 'text-neon-cyan', 'border-neon-cyan/40');
-                btn.classList.add('bg-cyber-900', 'text-slate-400', 'border-cyber-800');
+                btn.classList.remove('bg-cyber-800/60', 'bg-cyber-800', 'text-neon-cyan', 'text-neon-amber', 'border-neon-cyan', 'border-neon-amber', 'border-neon-cyan/40', 'font-bold');
+                btn.classList.add('text-slate-400', 'border-transparent');
             });
 
             const activeView = document.getElementById(`hub-${hubName}`);
             const activeBtn = document.getElementById(`hub-btn-${hubName}`);
             const activeMobileBtn = document.getElementById(`m-hub-btn-${hubName}`);
-            if (activeView) activeView.classList.remove('hidden');
+            if (activeView) {
+                activeView.classList.remove('hidden');
+                activeView.classList.add('flex');
+            }
             if (activeBtn) {
                 activeBtn.classList.remove('text-slate-400');
                 activeBtn.classList.add('bg-cyber-750', 'text-neon-cyan', 'border', 'border-neon-cyan/40');
             }
             if (activeMobileBtn) {
-                activeMobileBtn.classList.remove('bg-cyber-900', 'text-slate-400', 'border-cyber-800');
-                activeMobileBtn.classList.add('bg-cyber-800', 'text-neon-cyan', 'border-neon-cyan/40');
+                activeMobileBtn.classList.remove('text-slate-400', 'border-transparent');
+                activeMobileBtn.classList.add('bg-cyber-800/60', 'text-neon-cyan', 'border-neon-cyan', 'font-bold');
             }
 
             if (hubName === 'editor') {
@@ -1135,6 +1470,21 @@
             }
 
             showToast(`Opened ${hubName.toUpperCase()} Hub`);
+        }
+
+        function openMobileTerminalTab() {
+            if (typeof closeTerminal === 'function') closeTerminal();
+            switchHub('editor');
+            setEditorView('terminal');
+            document.querySelectorAll('.m-hub-btn').forEach(btn => {
+                btn.classList.remove('bg-cyber-800/60', 'bg-cyber-800', 'text-neon-cyan', 'border-neon-cyan', 'border-neon-cyan/40', 'font-bold');
+                btn.classList.add('text-slate-400', 'border-transparent');
+            });
+            const mTerm = document.getElementById('m-hub-btn-terminal');
+            if (mTerm) {
+                mTerm.classList.remove('text-slate-400', 'border-transparent');
+                mTerm.classList.add('bg-cyber-800/60', 'text-neon-amber', 'border-neon-amber', 'font-bold');
+            }
         }
 
         // =========================================================================
@@ -1235,9 +1585,9 @@
             const drawer = document.getElementById('terminal-drawer');
             if (!drawer) return;
             if (terminalDockPosition === 'bottom') {
-                drawer.className = `terminal-bottom absolute bottom-0 left-0 right-0 ${terminalHeights[terminalSizeState].bottomClass} bg-cyber-950 border-t border-cyber-700/80 flex flex-col z-40 transition-all duration-300 shadow-2xl`;
+                drawer.className = `terminal-bottom hidden md:flex absolute bottom-0 left-0 right-0 ${terminalHeights[terminalSizeState].bottomClass} bg-cyber-950 border-t border-cyber-700/80 flex-col z-40 transition-all duration-300 shadow-2xl`;
             } else {
-                drawer.className = "terminal-right absolute top-0 right-0 bottom-0 w-full sm:w-96 max-w-full bg-cyber-950 border-l border-cyber-700/80 flex flex-col z-40 transition-all duration-300 shadow-2xl";
+                drawer.className = "terminal-right hidden md:flex absolute top-0 right-0 bottom-0 w-full sm:w-96 max-w-full bg-cyber-950 border-l border-cyber-700/80 flex-col z-40 transition-all duration-300 shadow-2xl";
             }
         }
 
@@ -1307,31 +1657,91 @@
             }
         }
 
+        function getWebVmUrl(forceConnect = false) {
+            const base = 'https://git-fix-webvm.pages.dev';
+            const mode = localStorage.getItem('gitfix_webvm_ts_mode') || 'manual';
+            const authKey = (localStorage.getItem('gitfix_webvm_ts_key') || '').trim();
+            const controlUrl = (localStorage.getItem('gitfix_webvm_ts_control') || '').trim();
+            if (mode === 'disabled' && !forceConnect) return base;
+            if ((mode === 'auto' || forceConnect) && authKey) {
+                const params = new URLSearchParams();
+                params.set('authKey', authKey);
+                if (controlUrl) params.set('controlUrl', controlUrl);
+                return `${base}#${params.toString()}`;
+            }
+            return base;
+        }
+
+        function refreshTsModeBadge() {
+            const mode = localStorage.getItem('gitfix_webvm_ts_mode') || 'manual';
+            const badge = document.getElementById('ts-mode-badge');
+            if (badge) badge.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+            document.querySelectorAll('#ts-mode-group [data-ts-mode]').forEach(btn => {
+                const active = btn.dataset.tsMode === mode;
+                btn.className = active
+                    ? 'min-h-[40px] rounded-lg border border-neon-cyan bg-neon-cyan/20 text-neon-cyan font-bold'
+                    : 'min-h-[40px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold';
+            });
+        }
+
+        function openTailscaleSettings() {
+            const dlg = document.getElementById('tailscale-settings-dialog');
+            if (!dlg) return;
+            document.getElementById('ts-auth-key').value = localStorage.getItem('gitfix_webvm_ts_key') || '';
+            document.getElementById('ts-control-url').value = localStorage.getItem('gitfix_webvm_ts_control') || '';
+            refreshTsModeBadge();
+            dlg.showModal();
+        }
+
+        function setTsMode(mode) {
+            localStorage.setItem('gitfix_webvm_ts_mode', mode);
+            refreshTsModeBadge();
+        }
+
+        function saveTailscaleSettings() {
+            const key = (document.getElementById('ts-auth-key')?.value || '').trim();
+            const ctrl = (document.getElementById('ts-control-url')?.value || '').trim();
+            localStorage.setItem('gitfix_webvm_ts_key', key);
+            localStorage.setItem('gitfix_webvm_ts_control', ctrl);
+            refreshTsModeBadge();
+            document.getElementById('tailscale-settings-dialog')?.close();
+            showToast(`WebVM Tailscale saved (${localStorage.getItem('gitfix_webvm_ts_mode') || 'manual'})`);
+        }
+
+        function connectWebVmTailscaleNow() {
+            const mode = localStorage.getItem('gitfix_webvm_ts_mode') || 'manual';
+            const authKey = (localStorage.getItem('gitfix_webvm_ts_key') || '').trim();
+            if (mode === 'disabled') {
+                showToast('Tailscale is Disabled — switch to Manual or Auto in settings');
+                openTailscaleSettings();
+                return;
+            }
+            const url = getWebVmUrl(true);
+            ['editor-webvm-frame', 'webvm-terminal-frame'].forEach(id => {
+                const f = document.getElementById(id);
+                if (f) f.src = url;
+            });
+            showToast(authKey ? 'Connecting WebVM via Tailscale auth key...' : 'Opened WebVM — tap Wi-Fi icon to sign in to Tailscale');
+            if (!authKey) openTailscaleSettings();
+        }
+
+        function reloadWebVm(frameId = 'webvm-terminal-frame') {
+            const frame = document.getElementById(frameId);
+            if (!frame) return;
+            frame.src = getWebVmUrl(false);
+            showToast('Reloading live WebVM (Debian Linux)...');
+        }
+
         function clearTerminalBuffer() {
-            const stdout = document.getElementById('terminal-stdout');
-            stdout.innerHTML = '<div class="text-slate-500"># Terminal buffer cleared.</div>';
+            reloadWebVm('webvm-terminal-frame');
         }
 
         function handleTerminalInput(e) {
-            e.preventDefault();
-            const input = document.getElementById('terminal-input');
-            const cmd = input.value.trim();
-            if (!cmd) return;
-
-            appendTerminalOutput(`$ ${cmd}`, 'text-neon-cyan');
-            input.value = '';
-
-            // Handle commands
-            executeShellCommand(cmd);
+            if (e) e.preventDefault();
         }
 
-        function appendTerminalOutput(text, colorClass = 'text-slate-300') {
-            const stdout = document.getElementById('terminal-stdout');
-            const div = document.createElement('div');
-            div.className = colorClass;
-            div.textContent = text;
-            stdout.appendChild(div);
-            stdout.scrollTop = stdout.scrollHeight;
+        function appendTerminalOutput(text) {
+            if (typeof showToast === 'function' && text) showToast(String(text).slice(0, 80));
         }
 
         function executeShellCommand(cmd) {
@@ -1398,22 +1808,506 @@
             handleChatSubmit(new Event('submit'));
         }
 
-        function handleChatSubmit(e) {
+        // =========================================================================
+        // AXIOM ECOSYSTEM HUB (5 Standalone Built-In Engines — Zero External Repos)
+        // =========================================================================
+        function openEcosystemHub(tab = 'router') {
+            const dlg = document.getElementById('axiom-ecosystem-dialog');
+            if (!dlg) return;
+            switchEcoTab(tab);
+            dlg.showModal();
+        }
+
+        function switchEcoTab(tab) {
+            document.querySelectorAll('.eco-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`eco-panel-${tab}`)?.classList.remove('hidden');
+            document.querySelectorAll('#eco-tab-bar [data-eco-tab]').forEach(b => {
+                const active = b.dataset.ecoTab === tab;
+                b.className = active
+                    ? 'min-h-[38px] rounded-lg border border-neon-cyan bg-neon-cyan/20 text-neon-cyan font-bold'
+                    : 'min-h-[38px] rounded-lg border border-cyber-700 bg-cyber-900 text-slate-400 font-bold hover:text-white';
+            });
+            if (tab === 'router') loadEcoRouter();
+            if (tab === 'vault') loadEcoVault();
+        }
+
+        async function loadEcoRouter() {
+            const out = document.getElementById('eco-router-out');
+            if (!out) return;
+            out.innerHTML = '<div class="text-slate-400">Querying Axiom Router...</div>';
+            try {
+                const d = await (await fetch(`${MOE_API_BASE}/api/v1/ecosystem/router`)).json();
+                const sel = d.selected ? `${escapeHtml(d.selected.id)} (${Math.round(d.selected.monthly_tokens / 1e6)}M/mo)` : 'none';
+                const rows = (d.fallbacks || []).map(f => `<span class="px-2 py-0.5 rounded bg-cyber-900 border border-cyber-800">${escapeHtml(f.id)} ${Math.round(f.monthly_tokens / 1e6)}M</span>`).join(' ');
+                out.innerHTML = `
+                    <div class="p-2.5 rounded-lg bg-cyber-900 border border-neon-green/40 space-y-1.5">
+                        <div class="text-neon-green font-bold">Best Free Provider: ${sel}</div>
+                        <div class="text-slate-300">${d.provider_count} ToS-safe providers · ${(d.total_monthly_tokens / 1e9).toFixed(2)}B tokens/mo · ${d.tos_excluded_count} proxy-prohibited excluded</div>
+                        <div class="flex flex-wrap gap-1 pt-1">Fallbacks: ${rows}</div>
+                    </div>`;
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Router error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
+        }
+
+        async function runEcoDigest(fmt) {
+            const text = (document.getElementById('eco-digest-in')?.value || '').trim();
+            const out = document.getElementById('eco-digest-out');
+            if (!text || !out) { showToast('Paste content first'); return; }
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/digest`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content: text, format: fmt }),
+                });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                out.innerHTML = `
+                    <div class="p-2.5 rounded-lg bg-cyber-900 border border-neon-cyan/40 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="text-neon-green font-bold">Saved ${d.saved_percent}% (~${d.est_original_tokens} → ${d.est_compressed_tokens} tokens)</span>
+                        <button type="button" data-digest="${escapeHtml(d.digest)}" onclick="navigator.clipboard.writeText(this.dataset.digest).then(()=>showToast('Digest copied!')).catch(()=>showToast('Copy blocked'))" class="px-2 py-0.5 rounded bg-cyber-800 border border-cyber-600 text-slate-200">Copy</button></div>
+                        <pre class="max-h-40 overflow-auto p-2 rounded bg-black/50 text-slate-200 whitespace-pre-wrap">${escapeHtml(d.digest)}</pre>
+                    </div>`;
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Digest error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
+        }
+
+        async function runEcoInspect() {
+            const content = (document.getElementById('eco-inspect-in')?.value || '').trim();
+            const out = document.getElementById('eco-inspect-out');
+            if (!content || !out) { showToast('Paste content to inspect'); return; }
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/inspect`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content }),
+                });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                const ok = d.merge_gate?.verdict === 'APPROVE';
+                const fHtml = (d.findings || []).map(f => `<div class="text-amber-200">• [${escapeHtml(f.severity.toUpperCase())}] <strong>${escapeHtml(f.rule)}</strong>: ${escapeHtml(f.message)}</div>`).join('') || '<div class="text-neon-green">• Zero risk signatures matched.</div>';
+                out.innerHTML = `
+                    <div class="p-2.5 rounded-lg bg-cyber-900 border ${ok ? 'border-neon-green/50' : 'border-red-500/60'} space-y-1.5">
+                        <div class="flex items-center justify-between font-bold"><span class="${ok ? 'text-neon-green' : 'text-red-400'}">Merge Gate: ${escapeHtml(d.merge_gate.verdict)}</span><span class="uppercase text-neon-amber">Risk: ${escapeHtml(d.risk)}</span></div>
+                        ${fHtml}
+                    </div>`;
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Inspect error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
+        }
+
+        function _ecoJwt() {
+            return localStorage.getItem('gitfix_moe_d1_jwt') || localStorage.getItem('token') || '';
+        }
+
+        async function loadEcoVault() {
+            const out = document.getElementById('eco-vault-out');
+            if (!out) return;
+            const jwt = _ecoJwt();
+            if (!jwt) {
+                out.innerHTML = '<div class="p-2 rounded bg-cyber-900 border border-cyber-800 text-slate-400">Add your Worker Admin JWT inside <strong>MOE Settings</strong> to manage encrypted D1 Vault secrets &amp; audit events.</div>';
+                return;
+            }
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/vault`, { headers: { Authorization: `Bearer ${jwt}` } });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                const rows = (d.secrets || []).map(s => `<div class="p-2 rounded bg-cyber-900 border border-cyber-800 flex justify-between"><span>${escapeHtml(s.project)}/${escapeHtml(s.env_name)} · <strong class="text-neon-cyan">${escapeHtml(s.secret_key)}</strong></span><span class="text-slate-400">${escapeHtml(s.masked)} v${s.version}</span></div>`).join('');
+                out.innerHTML = rows || '<div class="text-slate-500 italic">Vault empty — save your first secret metadata above.</div>';
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Vault error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
+        }
+
+        async function saveEcoVaultSecret() {
+            const jwt = _ecoJwt();
+            if (!jwt) { showToast('Paste Worker Admin JWT in MOE Settings first'); openMoeSettings(); return; }
+            const project = document.getElementById('eco-v-proj')?.value.trim() || 'axiom';
+            const env_name = document.getElementById('eco-v-env')?.value.trim() || 'prod';
+            const key = document.getElementById('eco-v-key')?.value.trim();
+            const value = document.getElementById('eco-v-val')?.value || '';
+            if (!key) { showToast('Enter a secret key name'); return; }
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/vault`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
+                    body: JSON.stringify({ project, env_name, key, value }),
+                });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                document.getElementById('eco-v-val').value = '';
+                showToast(`Encrypted & logged ${project}/${env_name}/${key}`);
+                loadEcoVault();
+            } catch (err) {
+                showToast(`Vault save failed: ${err.message}`);
+            }
+        }
+
+        async function runEcoCurate() {
+            const out = document.getElementById('eco-curate-out');
+            if (!out) return;
+            try {
+                const res = await fetch(`${MOE_API_BASE}/api/v1/ecosystem/curate`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ lessons: getMoeMemory() }),
+                });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+                const props = (d.proposals || []).map(p => `<div>• <strong class="uppercase text-neon-cyan">${escapeHtml(p.action)}</strong> (${escapeHtml(p.id)}): ${escapeHtml(p.reason)}</div>`).join('') || '<div class="text-neon-green">• Memory looks clean — no merges or archives proposed.</div>';
+                out.innerHTML = `<div class="p-2.5 rounded-lg bg-cyber-900 border border-neon-magenta/40 space-y-1"><div class="text-neon-magenta font-bold">Read-Only Curation (${d.total_lessons} lessons · ${d.summary.keep} keep · ${d.summary.merge} merge · ${d.summary.archive} archive)</div>${props}</div>`;
+            } catch (err) {
+                out.innerHTML = `<div class="text-red-400">Curate error: ${escapeHtml(String(err.message || err))}</div>`;
+            }
+        }
+
+        // =========================================================================
+        // MOE PRINCIPAL FULL-STACK AGENT (6 Experts + Yolo / Ask Imp / P.A + Memory)
+        // =========================================================================
+        const MOE_API_BASE = 'https://code-rabbit-backend.mothers-kitchen.workers.dev';
+        const MOE_EXPERTS = [
+            { id: 'architect', badge: 'ARCH', name: 'Architect', color: 'text-neon-cyan border-neon-cyan/40 bg-neon-cyan/10' },
+            { id: 'fullstack', badge: 'CODE', name: 'Full-Stack Coder', color: 'text-neon-green border-neon-green/40 bg-neon-green/10' },
+            { id: 'security', badge: 'SEC', name: 'Security Sentinel', color: 'text-red-400 border-red-500/40 bg-red-500/10' },
+            { id: 'devops', badge: 'OPS', name: 'DevOps & Terminal', color: 'text-neon-amber border-neon-amber/40 bg-neon-amber/10' },
+            { id: 'qa', badge: 'QA', name: 'QA & Verifier', color: 'text-purple-400 border-purple-500/40 bg-purple-500/10' },
+            { id: 'learner', badge: 'MEM', name: 'Self-Learner', color: 'text-neon-magenta border-neon-magenta/40 bg-neon-magenta/10' },
+        ];
+        const MOE_POLICY_META = {
+            yolo: {
+                label: 'YOLO',
+                btnCls: 'border-neon-amber/60 text-neon-amber',
+                desc: 'YOLO: Proceeds always with zero permission prompts. Always shows future consequences, blast radius & better-result suggestions.',
+            },
+            ask_imp: {
+                label: 'ASK IMP',
+                btnCls: 'border-neon-cyan/50 text-neon-cyan',
+                desc: 'Ask Imp: Auto-proceeds on safe tasks. Pauses for approval ONLY on destructive shell commands, important task decisions, or high/critical security issues.',
+            },
+            pa: {
+                label: 'P.A',
+                btnCls: 'border-neon-magenta/60 text-neon-magenta',
+                desc: 'P.A (Personal Assistant): Always asks explicit approval before running any chat action, code fix, or terminal command.',
+            },
+        };
+        const MOE_DESTRUCTIVE_RE = /\b(rm\s+-rf|rm\s+-fr|rm\s+-r\s+\/|git\s+reset\s+--hard|git\s+push\s+(?:-f|--force)|git\s+clean\s+-fd|drop\s+table|drop\s+database|truncate\s+table|mkfs\.|dd\s+if=|chmod\s+777|chown\s+-R|apt(?:-get)?\s+purge|kill\s+-9|pkill\s+-9|shutdown|reboot|curl[^|]*\|\s*(?:ba)?sh|wget[^|]*\|\s*(?:ba)?sh)\b/i;
+        const MOE_CRITICAL_SEC_RE = /\b(secret|api[_-]?key|password|token|private[_-]?key|eval\s*\(|exec\s*\(|innerHTML|--no-verify|rejectUnauthorized\s*:\s*false|disable.{0,8}(?:tls|ssl|cors|auth)|sql.{0,12}inject|xss|rce|0\.0\.0\.0)\b/i;
+        const MOE_IMPORTANT_RE = /\b(deploy|publish|prod(?:uction)?|migrat(?:e|ion)|delete|remove|overwrite|rewrite|rotate|billing|upgrade|downgrade|schema|dns|tunnel|firewall|wipe|reset)\b/i;
+        const MOE_DEFAULT_MEMORY = [
+            { id: 'def_1', category: 'command', trigger_kw: 'apt upgrade install', lesson: 'WebVM boots as root on git-fix-webvm.pages.dev. Hard-refresh browser cache if you see user:~$ Permission denied.', impact: 'high' },
+            { id: 'def_2', category: 'security', trigger_kw: 'secret token api_key password', lesson: 'Never echo or commit raw secrets; store them in Worker secrets, Dopbase, or localStorage-only client fields.', impact: 'critical' },
+            { id: 'def_3', category: 'mistake', trigger_kw: 'rm reset drop deploy', lesson: 'Always verify backup/git stash and dry-run path before destructive or production-impacting commands.', impact: 'high' },
+        ];
+        let _moePendingResolve = null;
+
+        function getMoeMode() {
+            const m = localStorage.getItem('gitfix_moe_mode') || 'ask_imp';
+            return MOE_POLICY_META[m] ? m : 'ask_imp';
+        }
+
+        function getMoeMemory() {
+            try {
+                const raw = localStorage.getItem('gitfix_moe_memory');
+                if (!raw) {
+                    localStorage.setItem('gitfix_moe_memory', JSON.stringify(MOE_DEFAULT_MEMORY));
+                    return MOE_DEFAULT_MEMORY.slice();
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : MOE_DEFAULT_MEMORY.slice();
+            } catch {
+                return MOE_DEFAULT_MEMORY.slice();
+            }
+        }
+
+        function saveMoeMemory(list) {
+            localStorage.setItem('gitfix_moe_memory', JSON.stringify(list.slice(0, 200)));
+            renderMoeMemoryList();
+        }
+
+        function refreshMoeBadges() {
+            const mode = getMoeMode();
+            const meta = MOE_POLICY_META[mode];
+            const lbl = document.getElementById('moe-header-label');
+            const hBtn = document.getElementById('moe-header-btn');
+            if (lbl) lbl.textContent = meta.label;
+            if (hBtn) {
+                hBtn.className = `inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded bg-cyber-850 hover:bg-cyber-700 border text-[11px] sm:text-xs font-mono font-bold transition shrink-0 ${meta.btnCls}`;
+            }
+            ['term-moe-badge', 'drawer-moe-badge', 'mobile-moe-badge', 'guard-policy-label'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = meta.label;
+            });
+            document.querySelectorAll('#moe-mode-group [data-moe-mode]').forEach(btn => {
+                const active = btn.dataset.moeMode === mode;
+                const activeStyle = mode === 'yolo'
+                    ? 'border-neon-amber bg-neon-amber/20 text-neon-amber'
+                    : mode === 'pa'
+                        ? 'border-neon-magenta bg-neon-magenta/20 text-neon-magenta'
+                        : 'border-neon-cyan bg-neon-cyan/20 text-neon-cyan';
+                btn.className = `min-h-[42px] rounded-lg border font-bold transition ${active ? activeStyle : 'border-cyber-700 bg-cyber-900 text-slate-400 hover:text-white'}`;
+            });
+            const desc = document.getElementById('moe-mode-desc');
+            if (desc) desc.textContent = meta.desc;
+        }
+
+        function setMoeMode(mode) {
+            if (!MOE_POLICY_META[mode]) return;
+            localStorage.setItem('gitfix_moe_mode', mode);
+            refreshMoeBadges();
+            showToast(`MOE Policy → ${MOE_POLICY_META[mode].label} (Chat + Terminal synced)`);
+        }
+
+        function renderMoeMemoryList() {
+            const list = getMoeMemory();
+            const countEl = document.getElementById('moe-mem-count');
+            if (countEl) countEl.textContent = String(list.length);
+            const box = document.getElementById('moe-mem-list');
+            if (!box) return;
+            if (!list.length) {
+                box.innerHTML = '<div class="text-[11px] text-slate-500 italic p-2">No learned lessons yet. Teach MOE above.</div>';
+                return;
+            }
+            box.innerHTML = list.map(m => `
+                <div class="p-2 rounded-lg bg-cyber-900/90 border border-cyber-800 flex items-start justify-between gap-2 text-[11px]">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                            <span class="px-1.5 rounded bg-neon-magenta/15 text-neon-magenta uppercase font-bold">${escapeHtml(m.category || 'mistake')}</span>
+                            <span class="text-neon-cyan truncate">${escapeHtml(m.trigger_kw || '')}</span>
+                        </div>
+                        <div class="text-slate-300 font-sans leading-snug">${escapeHtml(m.lesson || '')}</div>
+                    </div>
+                    <button type="button" data-mem-id="${escapeHtml(m.id)}" onclick="deleteMoeLesson(this.dataset.memId)" class="text-slate-500 hover:text-red-400 px-1 shrink-0" title="Remove lesson">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function openMoeSettings(prefillKw = '') {
+            const dlg = document.getElementById('moe-settings-dialog');
+            if (!dlg) return;
+            const autoEl = document.getElementById('moe-autolearn');
+            if (autoEl) autoEl.checked = localStorage.getItem('gitfix_moe_autolearn') !== '0';
+            const jwtEl = document.getElementById('moe-d1-jwt');
+            if (jwtEl) jwtEl.value = localStorage.getItem('gitfix_moe_d1_jwt') || '';
+            if (prefillKw) {
+                const kwEl = document.getElementById('moe-mem-kw');
+                if (kwEl) kwEl.value = String(prefillKw).slice(0, 60);
+            }
+            refreshMoeBadges();
+            renderMoeMemoryList();
+            dlg.showModal();
+        }
+
+        function addMoeLessonFromForm() {
+            const cat = document.getElementById('moe-mem-cat')?.value || 'mistake';
+            const kw = (document.getElementById('moe-mem-kw')?.value || '').trim();
+            const lesson = (document.getElementById('moe-mem-lesson')?.value || '').trim();
+            if (!kw || !lesson) {
+                showToast('Enter both trigger keyword and lesson');
+                return;
+            }
+            const list = getMoeMemory();
+            list.unshift({ id: `mem_${Date.now()}`, category: cat, trigger_kw: kw, lesson, impact: cat === 'security' ? 'critical' : 'medium' });
+            saveMoeMemory(list);
+            document.getElementById('moe-mem-kw').value = '';
+            document.getElementById('moe-mem-lesson').value = '';
+            showToast('MOE learned a new lesson!');
+        }
+
+        function deleteMoeLesson(id) {
+            saveMoeMemory(getMoeMemory().filter(m => m.id !== id));
+            showToast('Lesson removed');
+        }
+
+        function exportMoeMemory() {
+            const blob = new Blob([JSON.stringify({ mode: getMoeMode(), exported_at: new Date().toISOString(), lessons: getMoeMemory() }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'gitfix-moe-memory.json';
+            a.click();
+            URL.revokeObjectURL(a.href);
+            showToast('Exported MOE memory JSON');
+        }
+
+        async function syncMoeToCloudflare() {
+            const jwtInput = (document.getElementById('moe-d1-jwt')?.value || '').trim();
+            if (jwtInput) localStorage.setItem('gitfix_moe_d1_jwt', jwtInput);
+            const jwt = jwtInput || localStorage.getItem('gitfix_moe_d1_jwt') || localStorage.getItem('token') || '';
+            if (!jwt) {
+                showToast('Local-only mode active (paste Worker Admin JWT to sync D1)');
+                return;
+            }
+            try {
+                const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` };
+                const sRes = await fetch(`${MOE_API_BASE}/api/v1/moe/settings`, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({ mode: getMoeMode(), auto_learn: localStorage.getItem('gitfix_moe_autolearn') !== '0' }),
+                });
+                if (!sRes.ok) throw new Error(`HTTP ${sRes.status}`);
+                const mRes = await fetch(`${MOE_API_BASE}/api/v1/moe/memory`, { headers });
+                if (mRes.ok) {
+                    const data = await mRes.json();
+                    const remote = Array.isArray(data.lessons) ? data.lessons : [];
+                    const local = getMoeMemory();
+                    const seen = new Set(remote.map(x => `${x.trigger_kw}|${x.lesson}`));
+                    for (const l of local) {
+                        if (!seen.has(`${l.trigger_kw}|${l.lesson}`) && !String(l.id).startsWith('def_')) {
+                            await fetch(`${MOE_API_BASE}/api/v1/moe/memory`, {
+                                method: 'POST',
+                                headers,
+                                body: JSON.stringify({ category: l.category, trigger_kw: l.trigger_kw, lesson: l.lesson, impact: l.impact }),
+                            });
+                        }
+                    }
+                    const refreshed = await fetch(`${MOE_API_BASE}/api/v1/moe/memory`, { headers });
+                    if (refreshed.ok) {
+                        const rJson = await refreshed.json();
+                        if (Array.isArray(rJson.lessons) && rJson.lessons.length) saveMoeMemory(rJson.lessons);
+                    }
+                }
+                showToast('MOE policy & memory synced with Cloudflare D1!');
+            } catch (err) {
+                showToast(`D1 sync skipped (${err.message}) — local memory kept`);
+            }
+        }
+
+        function analyzeMoeAction(input) {
+            const text = String(input || '').trim();
+            const mode = getMoeMode();
+            const isShell = text.startsWith('/run ') || /^\s*(git|npm|npx|pip|python3?|apt|curl|wget|rm|ls|cat|chmod|chown|docker|wrangler|node|kill|pkill|dd|mkfs)\b/i.test(text);
+            const destructive = MOE_DESTRUCTIVE_RE.test(text);
+            const securityHit = MOE_CRITICAL_SEC_RE.test(text);
+            const importantHit = MOE_IMPORTANT_RE.test(text);
+
+            let risk = 'low';
+            const reasons = [];
+            if (destructive) { risk = 'critical'; reasons.push('Destructive shell/data command detected'); }
+            if (securityHit) { risk = risk === 'critical' ? 'critical' : 'high'; reasons.push('High/critical security or secret pattern detected'); }
+            if (!destructive && !securityHit && importantHit) { risk = 'medium'; reasons.push('Important architectural/deployment task decision'); }
+            if (mode === 'pa' && !reasons.length) reasons.push('P.A mode always asks before proceeding');
+
+            const ids = new Set(['learner']);
+            if (isShell || /\b(deploy|docker|cloudflare|worker|tunnel|apt|webvm|ci|cd)\b/i.test(text)) ids.add('devops');
+            if (securityHit || /\b(auth|jwt|cors|xss|sql|sec|vuln|owasp|audit)\b/i.test(text)) ids.add('security');
+            if (importantHit || /\b(arch|design|plan|schema|api|db|d1|supabase|firebase|scale)\b/i.test(text)) ids.add('architect');
+            if (/\b(test|bug|fix|error|fail|verify|assert|qa|lint|check)\b/i.test(text)) ids.add('qa');
+            if (!isShell || ids.size <= 2) ids.add('fullstack');
+
+            const low = text.toLowerCase();
+            const matchedLessons = getMoeMemory().filter(m => {
+                const kws = String(m.trigger_kw || '').toLowerCase().split(/[,;\s]+/).filter(k => k.length >= 2);
+                return kws.some(k => low.includes(k));
+            }).slice(0, 3);
+
+            const gate = mode === 'pa' ? 'ask' : (mode === 'ask_imp' && (destructive || securityHit || importantHit)) ? 'ask' : 'proceed';
+
+            const advisories = [];
+            if (destructive) advisories.push('Future consequence: irreversible state/data loss. Snapshot/stash or run a dry-run first.');
+            if (securityHit) advisories.push('Security consequence: never commit/log plaintext secrets; use Worker secrets, Dopbase, or env vars.');
+            if (importantHit) advisories.push('Better result: verify rollback path, run smoke/health checks immediately after, and inspect git diff.');
+            if (!advisories.length) advisories.push('Low blast radius: safe to proceed; record any mistake or surprise into MOE Memory to keep improving.');
+
+            return {
+                mode,
+                risk,
+                gate,
+                isShell,
+                reasons,
+                experts: MOE_EXPERTS.filter(e => ids.has(e.id)),
+                matchedLessons,
+                advisories,
+            };
+        }
+
+        function requestMoeApproval(text, analysis) {
+            return new Promise(resolve => {
+                if (analysis.gate !== 'ask') { resolve(true); return; }
+                const dlg = document.getElementById('moe-approval-dialog');
+                if (!dlg) { resolve(true); return; }
+                _moePendingResolve = resolve;
+                document.getElementById('moe-gate-policy').textContent = MOE_POLICY_META[analysis.mode].label;
+                const riskEl = document.getElementById('moe-gate-risk');
+                riskEl.textContent = analysis.risk.toUpperCase();
+                riskEl.className = `px-2 py-0.5 rounded font-bold text-[11px] ${
+                    analysis.risk === 'critical' || analysis.risk === 'high' ? 'bg-red-500/20 text-red-400'
+                    : analysis.risk === 'medium' ? 'bg-neon-amber/20 text-neon-amber' : 'bg-neon-green/20 text-neon-green'
+                }`;
+                document.getElementById('moe-gate-reasons').innerHTML = analysis.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join('');
+                document.getElementById('moe-gate-cmd').textContent = text;
+                const lBox = document.getElementById('moe-gate-lessons');
+                if (analysis.matchedLessons.length) {
+                    lBox.classList.remove('hidden');
+                    lBox.innerHTML = `<div class="font-bold text-purple-300">Matched Memory Lessons:</div>` +
+                        analysis.matchedLessons.map(m => `<div>• ${escapeHtml(m.lesson)}</div>`).join('');
+                } else {
+                    lBox.classList.add('hidden');
+                }
+                document.getElementById('moe-gate-advisory').innerHTML = `<div class="font-bold text-neon-cyan">Consequences &amp; Better Results:</div>` +
+                    analysis.advisories.map(a => `<div>• ${escapeHtml(a)}</div>`).join('');
+                dlg.showModal();
+            });
+        }
+
+        function resolveMoeApproval(approved) {
+            document.getElementById('moe-approval-dialog')?.close();
+            if (_moePendingResolve) {
+                const fn = _moePendingResolve;
+                _moePendingResolve = null;
+                fn(Boolean(approved));
+            }
+        }
+
+        function openTerminalGuard() {
+            const dlg = document.getElementById('terminal-guard-dialog');
+            if (!dlg) return;
+            refreshMoeBadges();
+            dlg.showModal();
+        }
+
+        async function runTerminalGuardCheck() {
+            const cmd = (document.getElementById('guard-cmd-input')?.value || '').trim();
+            const box = document.getElementById('guard-result');
+            if (!cmd || !box) { showToast('Paste a shell command first'); return; }
+            const a = analyzeMoeAction(`/run ${cmd}`);
+            const allowed = await requestMoeApproval(cmd, a);
+            const statusHtml = allowed
+                ? `<span class="text-neon-green font-bold">✓ ${a.mode === 'yolo' ? 'YOLO PROCEED' : 'APPROVED'}</span>`
+                : `<span class="text-red-400 font-bold">✕ DENIED BY POLICY</span>`;
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="p-2.5 rounded-lg bg-cyber-900 border border-cyber-700 space-y-1.5 text-[11px]">
+                    <div class="flex items-center justify-between">${statusHtml}<span class="uppercase font-bold text-neon-amber">Risk: ${escapeHtml(a.risk)}</span></div>
+                    <div class="text-slate-300">${a.advisories.map(x => `<div>• ${escapeHtml(x)}</div>`).join('')}</div>
+                    ${a.matchedLessons.length ? `<div class="text-purple-300 pt-1 border-t border-cyber-800">Memory: ${a.matchedLessons.map(m => escapeHtml(m.lesson)).join(' · ')}</div>` : ''}
+                </div>`;
+        }
+
+        function copyGuardCommand() {
+            const cmd = (document.getElementById('guard-cmd-input')?.value || '').trim();
+            if (!cmd) { showToast('No command to copy'); return; }
+            navigator.clipboard.writeText(cmd).then(() => showToast('Command copied — paste into WebVM!')).catch(() => showToast('Copy blocked'));
+        }
+
+        async function handleChatSubmit(e) {
             e.preventDefault();
             const input = document.getElementById('chat-input');
             const prompt = input.value.trim();
             if (!prompt) return;
 
             const target = document.getElementById('chat-agent-target').value;
+            const analysis = analyzeMoeAction(prompt);
+            const approved = await requestMoeApproval(prompt, analysis);
+            if (!approved) {
+                showToast(`Blocked under ${MOE_POLICY_META[analysis.mode].label} policy`);
+                return;
+            }
             input.value = '';
 
             // Render User Message
             renderUserMessage(prompt);
 
-            // Execute in Swarm
+            // Execute in Swarm with MOE analysis
             setTimeout(() => {
-                renderSwarmResponse(prompt, target);
-            }, 500);
+                renderSwarmResponse(prompt, target, analysis);
+            }, 300);
         }
 
         function renderUserMessage(text) {
@@ -1426,7 +2320,7 @@
                 imageHtml = `
                     <div class="mb-2">
                         <img src="${currentAttachedImage.dataUrl}" alt="Attached screenshot" class="max-w-xs max-h-48 rounded-lg border border-neon-cyan/40 shadow-md">
-                        <div class="text-[10px] text-neon-cyan mt-1 flex items-center gap-1 font-mono">
+                        <div class="text-[11px] text-neon-cyan mt-1 flex items-center gap-1 font-mono">
                             <i data-lucide="image" class="w-3 h-3"></i>
                             <span>${escapeHtml(currentAttachedImage.name)} (${escapeHtml(currentAttachedImage.size)})</span>
                         </div>
@@ -1436,7 +2330,7 @@
 
             msgDiv.innerHTML = `
                 <div class="bg-cyber-850 border border-cyber-700 rounded-xl p-3.5 text-white shadow-md text-xs font-mono">
-                    <div class="text-[10px] text-neon-cyan font-bold mb-1">USER DISPATCH:</div>
+                    <div class="text-[11px] text-neon-cyan font-bold mb-1">USER DISPATCH:</div>
                     ${imageHtml}
                     <p>${escapeHtml(text)}</p>
                 </div>
@@ -1449,10 +2343,34 @@
             lucide.createIcons();
         }
 
-        function renderSwarmResponse(prompt, target) {
+        function renderSwarmResponse(prompt, target, analysis) {
             const container = document.getElementById('chat-messages');
             const msgDiv = document.createElement('div');
             msgDiv.className = 'flex items-start gap-3 max-w-4xl';
+
+            const a = analysis || analyzeMoeAction(prompt);
+            const policyMeta = MOE_POLICY_META[a.mode] || MOE_POLICY_META.ask_imp;
+            const riskCls = a.risk === 'critical' || a.risk === 'high' ? 'bg-red-500/20 text-red-400 border-red-500/40'
+                : a.risk === 'medium' ? 'bg-neon-amber/20 text-neon-amber border-neon-amber/40' : 'bg-neon-green/15 text-neon-green border-neon-green/30';
+            const expertBadges = a.experts.map(ex => `<span class="px-1.5 py-0.5 rounded border text-[11px] font-bold ${ex.color}">${ex.badge}</span>`).join('');
+            const kwHint = escapeHtml((prompt.replace('/run ', '').split(/\s+/)[0] || '').slice(0, 24));
+            const lessonsHtml = a.matchedLessons.length
+                ? `<div class="p-2 rounded-lg bg-purple-950/30 border border-purple-500/40 text-[11px] font-mono text-purple-200 space-y-1">
+                    <div class="font-bold text-purple-300">Applied Memory Lessons (${a.matchedLessons.length}):</div>
+                    ${a.matchedLessons.map(m => `<div>• ${escapeHtml(m.lesson)}</div>`).join('')}
+                   </div>`
+                : '';
+            const advisoryTitle = a.mode === 'yolo'
+                ? '⚡ YOLO Mode — Proceeded Without Asking (Future Consequences & Better Results):'
+                : 'Future Consequences & Recommendations:';
+            const advisoryHtml = `<div class="p-2 rounded-lg ${a.mode === 'yolo' ? 'bg-neon-amber/10 border border-neon-amber/50 text-amber-100' : 'bg-cyber-900 border border-cyber-800 text-slate-300'} text-[11px] font-mono space-y-1">
+                <div class="font-bold ${a.mode === 'yolo' ? 'text-neon-amber' : 'text-neon-cyan'}">${advisoryTitle}</div>
+                ${a.advisories.map(x => `<div>• ${escapeHtml(x)}</div>`).join('')}
+            </div>`;
+            const footerBar = `<div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-cyber-800/80">
+                <div class="flex flex-wrap items-center gap-1">${expertBadges}</div>
+                <button type="button" data-kw="${kwHint}" onclick="openMoeSettings(this.dataset.kw)" class="px-2 py-1 rounded bg-cyber-900 hover:bg-cyber-800 border border-neon-magenta/40 text-neon-magenta text-[11px] font-mono">+ Teach / Log Mistake</button>
+            </div>`;
 
             const hadImage = !!currentAttachedImage;
             clearAttachedImage();
@@ -1466,20 +2384,21 @@
                         <i data-lucide="terminal" class="w-4 h-4"></i>
                     </div>
                     <div class="flex-1 bg-cyber-950 border border-neon-amber/40 rounded-xl p-4 shadow-lg space-y-3">
-                        <div class="flex items-center justify-between text-xs font-mono">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                             <span class="text-neon-amber font-bold flex items-center gap-1.5">
-                                <span>DevOps &amp; Shell Agent</span>
-                                <span class="px-1.5 py-0.2 rounded bg-neon-amber/15 text-[10px]">Command Runner</span>
+                                <span>MOE DevOps &amp; Terminal Guard</span>
+                                <span class="px-1.5 py-0.5 rounded border text-[11px] ${policyMeta.btnCls}">${policyMeta.label}</span>
+                                <span class="px-1.5 py-0.5 rounded border text-[11px] uppercase ${riskCls}">${escapeHtml(a.risk)}</span>
                             </span>
-                            <span class="text-neon-green font-bold">EXIT CODE 0</span>
+                            <span class="text-slate-400 text-[11px]">${a.gate === 'ask' ? 'Approved' : 'Auto-Gated'}</span>
                         </div>
                         <div class="bg-[#03050c] border border-cyber-800 rounded-lg p-3 font-mono text-xs text-neon-green overflow-x-auto">
                             <span class="text-slate-500">$ ${escapeHtml(cmd)}</span><br>
                             ${getSimulatedCommandOutput(cmd)}
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="appendTerminalOutput('$ ${escapeHtml(cmd)}'); executeShellCommand('${escapeHtml(cmd)}')" class="text-[11px] px-2.5 py-1 rounded bg-cyber-850 hover:bg-cyber-700 text-slate-300 font-mono transition">Send to Terminal Drawer</button>
-                        </div>
+                        ${lessonsHtml}
+                        ${advisoryHtml}
+                        ${footerBar}
                     </div>
                 `;
             } else {
@@ -1492,53 +2411,49 @@
                                 <span>Multimodal Vision Agent Analysis:</span>
                             </div>
                             <div>• Inspected UI screenshot pixels &amp; DOM hierarchy.</div>
-                            <div>• Contrast ratio 7.4:1 meets WCAG AAA standards. Zero CSS overflow detected.</div>
+                            <div>• Contrast check &amp; layout responsiveness reviewed.</div>
                         </div>
                     `;
                 }
 
                 msgDiv.innerHTML = `
                     <div class="w-8 h-8 rounded-lg bg-neon-cyan/20 border border-neon-cyan/40 text-neon-cyan flex items-center justify-center shrink-0">
-                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <i data-lucide="brain-circuit" class="w-4 h-4"></i>
                     </div>
                     <div class="flex-1 bg-cyber-950 border border-cyber-700 rounded-xl p-4 shadow-lg space-y-3">
-                        <div class="flex items-center justify-between text-xs font-mono">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                             <span class="text-neon-cyan font-bold flex items-center gap-1.5">
-                                <span>Swarm Coordinator // Consensus</span>
-                                <span class="px-1.5 py-0.2 rounded bg-neon-cyan/15 text-[10px]">Confidence 0.98</span>
+                                <span>MOE Principal Full-Stack</span>
+                                <span class="px-1.5 py-0.5 rounded border text-[11px] ${policyMeta.btnCls}">${policyMeta.label}</span>
+                                <span class="px-1.5 py-0.5 rounded border text-[11px] uppercase ${riskCls}">${escapeHtml(a.risk)}</span>
                             </span>
-                            <span class="text-slate-500">Latency: 310ms</span>
+                            <span class="text-slate-500 text-[11px]">${a.experts.length} experts active</span>
                         </div>
 
-                        <!-- Collapsible DeepSeek-R1 Thought Stream Block -->
-                        <details class="think-block group bg-cyber-900/90 border border-cyber-700/80 rounded-lg p-3 text-xs font-mono" open>
+                        <details class="think-block group bg-cyber-900/90 border border-cyber-700/80 rounded-lg p-3 text-xs font-mono">
                             <summary class="flex items-center justify-between cursor-pointer select-none text-slate-400 hover:text-neon-cyan transition">
                                 <span class="flex items-center gap-2">
-                                    <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
-                                    <span class="font-bold text-neon-cyan">DeepSeek-R1 Swarm Thought Stream</span>
-                                    <span class="text-[10px] text-slate-500">(3.4s • 312 tokens)</span>
+                                    <span class="w-2 h-2 rounded-full bg-neon-cyan"></span>
+                                    <span class="font-bold text-neon-cyan">MOE Routing Plan &amp; Reasoning Trace</span>
                                 </span>
-                                <span class="text-[10px] text-slate-400 font-bold uppercase transition-transform group-open:rotate-180">▼</span>
+                                <span class="text-[11px] text-slate-400 font-bold uppercase transition-transform group-open:rotate-180">▼</span>
                             </summary>
-                            <div class="mt-2.5 pt-2 border-t border-cyber-800 text-slate-300 font-sans space-y-1.5 leading-relaxed text-[11px]">
-                                <p class="text-slate-400 italic">1. Evaluating AST AST-Taint-Tree for taint propagation sinks in target module...</p>
-                                <p class="text-slate-400 italic">2. Security Sentinel verified safe context boundaries: zero user-controlled interpolations.</p>
-                                <p class="text-slate-400 italic">3. Coder Agent synthesized sanitized AST prepared statement.</p>
-                                <p class="text-slate-400 italic">4. QA Agent validated regression suite: vitest passes 44/44 tests.</p>
+                            <div class="mt-2 pt-2 border-t border-cyber-800 text-slate-300 font-sans space-y-1 leading-relaxed text-[11px]">
+                                <p>• Active experts: ${a.experts.map(e => escapeHtml(e.name)).join(' → ')}</p>
+                                <p>• Policy check (${policyMeta.label}): ${a.gate === 'ask' ? 'Explicit user approval granted' : 'Proceeded automatically'}</p>
+                                <p>• Memory lookup: ${a.matchedLessons.length} learned lesson(s) matched</p>
                             </div>
                         </details>
 
                         ${visionCard}
+                        ${lessonsHtml}
 
                         <p class="text-slate-200 text-xs font-sans leading-relaxed">
-                            Task analyzed across the swarm. Security Auditor verified clean taint flow, DevOps verified dependencies, and Code Craftsman generated the optimized implementation.
+                            Routed across <strong>${a.experts.map(e => escapeHtml(e.name)).join(', ')}</strong>. Review the risk assessment and advisory below — click <em>+ Teach / Log Mistake</em> if anything should be remembered for future tasks.
                         </p>
 
-                        <div class="p-2.5 rounded bg-cyber-900 border border-cyber-800 text-[11px] font-mono text-neon-green">
-                            ✓ Verified zero OWASP Top-10 regressions<br>
-                            ✓ Synced with TODO Task Manager<br>
-                            ✓ Ready for review in Editing Hub
-                        </div>
+                        ${advisoryHtml}
+                        ${footerBar}
                     </div>
                 `;
             }
@@ -1549,17 +2464,17 @@
         }
 
         function getSimulatedCommandOutput(cmd) {
-            const lower = cmd.toLowerCase();
-            if (lower.includes('npm')) {
-                return '[+] Checked 319 packages. Zero vulnerabilities detected.<br>[+] Dependencies up to date.';
-            }
-            if (lower.includes('git')) {
-                return 'On branch main. Commit e305f46 pushed to origin. Working tree clean.';
-            }
-            if (lower.includes('ollama')) {
-                return 'Connected to Ollama service (127.0.0.1:11434). 4 local models available.';
-            }
-            return '[+] Command executed successfully in ephemeral container.';
+            const safeCmd = escapeHtml(cmd);
+            return `
+                <div class="space-y-2">
+                    <div class="text-neon-amber font-semibold">⚠ Chat cannot execute shell commands directly. Run this inside your real WebVM Linux terminal:</div>
+                    <code class="block px-2 py-1 rounded bg-black/50 text-neon-cyan select-all">${safeCmd}</code>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" data-cmd="${safeCmd}" onclick="navigator.clipboard.writeText(this.dataset.cmd).then(() => showToast('Command copied!')).catch(() => showToast('Copy blocked'))" class="min-h-[36px] px-2.5 py-1 rounded bg-cyber-800 hover:bg-cyber-700 text-slate-200 border border-cyber-600 text-[11px] font-mono">Copy Command</button>
+                        <button type="button" onclick="window.innerWidth < 768 ? openMobileTerminalTab() : (switchHub('editor'), setEditorView('terminal'))" class="min-h-[36px] px-2.5 py-1 rounded bg-neon-amber/20 hover:bg-neon-amber/30 text-neon-amber border border-neon-amber/50 text-[11px] font-mono font-bold">Open Real WebVM →</button>
+                    </div>
+                </div>
+            `;
         }
 
         function escapeHtml(str) {
@@ -1570,9 +2485,9 @@
         // EDITING HUB CODE EDITOR
         // =========================================================================
         const fileSamples = {
-            'landing.html': `<!-- Git-Fix Cyberpunk Code Review Engine -->\n<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Git-Fix — Automated Security</title>\n</head>\n<body>\n  <h1>Cyberpunk Code Review Engine</h1>\n</body>\n</html>`,
-            'index.html': `<!-- Git-Fix Production Entrypoint -->\n<!DOCTYPE html>\n<html>...</html>`,
-            'vercel.json': `{\n  "$schema": "https://openapi.vercel.sh/vercel.json",\n  "name": "code-rabbit-alternative",\n  "cleanUrls": true,\n  "rewrites": [\n    { "source": "/landing", "destination": "/landing.html" },\n    { "source": "/simulator", "destination": "/simulator.html" }\n  ]\n}`,
+            'landing.html': `<!-- Axiom — Principled AI Engineering -->\n<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Axiom — Verified Code, Self-Learning Memory</title>\n</head>\n<body>\n  <h1>Axiom Ecosystem — Phase 1</h1>\n</body>\n</html>`,
+            'index.html': `<!-- Axiom Production Entrypoint -->\n<!DOCTYPE html>\n<html>...</html>`,
+            'vercel.json': `{\n  "$schema": "https://openapi.vercel.sh/vercel.json",\n  "name": "axiom-ecosystem",\n  "cleanUrls": true,\n  "rewrites": [\n    { "source": "/landing", "destination": "/landing.html" },\n    { "source": "/simulator", "destination": "/simulator.html" }\n  ]\n}`,
             '.coderabbit.yaml': `version: "2"\nreviews:\n  request_changes_workflow: true\n  high_level_summary: true\n  poem: true\n  review_status: true\n  collapse_walkthrough: false\nchat:\n  auto_reply: true`,
             'docker-compose.yml': `version: "3.8"\nservices:\n  api:\n    build: .\n    ports:\n      - "5000:5000"\n    environment:\n      - REDIS_URL=redis://redis:6379\n  redis:\n    image: redis:7-alpine\n    ports:\n      - "6379:6379"`,
             'backend/app.py': `from flask import Flask, jsonify, request\n\napp = Flask(__name__)\n\n@app.route("/api/health")\ndef health():\n    return jsonify({"status": "healthy", "swarm": "operational"})`
@@ -1597,9 +2512,16 @@
             showToast(`Saved changes to ${filename} (Local Workspace)`);
         }
 
-        function requestAgentFix() {
+        async function requestAgentFix() {
             const filename = document.getElementById('current-editor-file').textContent;
-            showToast(`Swarm Agent analyzed ${filename} — 0 syntax flaws detected!`);
+            const actionText = `Auto-fix & rewrite security/syntax issues in ${filename}`;
+            const analysis = analyzeMoeAction(actionText);
+            const approved = await requestMoeApproval(actionText, analysis);
+            if (!approved) {
+                showToast(`Auto-Fix blocked under ${MOE_POLICY_META[analysis.mode].label}`);
+                return;
+            }
+            showToast(`MOE (${MOE_POLICY_META[analysis.mode].label}) analyzed ${filename} — 0 syntax flaws`);
         }
 
         // =========================================================================
@@ -1650,10 +2572,10 @@
                     <input type="checkbox" onchange="toggleTodo(this)" class="w-4 h-4 rounded accent-neon-green cursor-pointer">
                     <div>
                         <span class="text-white font-bold">${escapeHtml(title)}</span>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@${agent}</strong> • Priority: High</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Assigned to: <strong class="text-neon-cyan">@${escapeHtml(agent)}</strong> • Priority: High</div>
                     </div>
                 </div>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-yellow-500/10 text-neon-amber border border-yellow-500/30">PENDING</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-yellow-500/10 text-neon-amber border border-yellow-500/30">PENDING</span>
             `;
             list.appendChild(item);
             input.value = '';
@@ -1670,17 +2592,17 @@
             clearTimeout(validationTimeouts[provider]);
             const badge = document.getElementById(`status-${provider}`);
             if (!key || key.length < 6) {
-                badge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700";
+                badge.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-800 text-slate-400 border border-cyber-700";
                 badge.textContent = "Not Tested";
                 return;
             }
 
-            badge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-yellow-500/20 text-neon-amber border border-yellow-500/40 animate-pulse";
+            badge.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-yellow-500/20 text-neon-amber border border-yellow-500/40 animate-pulse";
             badge.textContent = "Validating...";
 
             // Debounced simulated probe API call to provider endpoint
             validationTimeouts[provider] = setTimeout(() => {
-                badge.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-green-500/20 text-neon-green border border-green-500/40 font-bold";
+                badge.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-green-500/20 text-neon-green border border-green-500/40 font-bold";
                 badge.textContent = "● Valid & Active (94ms)";
                 showToast(`[${provider.toUpperCase()}] API Key verified and active!`);
             }, 600);
@@ -1751,7 +2673,7 @@
                 <td class="p-3 text-slate-400">Custom</td>
                 <td class="p-3 text-neon-green">Downloaded</td>
                 <td class="p-3 text-slate-400">Q4_K_M</td>
-                <td class="p-3"><button onclick="setActiveOllamaModel('${escapeHtml(tag)}')" class="px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan hover:bg-neon-cyan hover:text-black transition">Set Active</button></td>
+                <td class="p-3"><button type="button" data-tag="${escapeHtml(tag)}" onclick="setActiveOllamaModel(this.dataset.tag)" class="px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan hover:bg-neon-cyan hover:text-black transition">Set Active</button></td>
             `;
             table.insertBefore(tr, table.firstChild);
         }
@@ -1762,36 +2684,50 @@
         }
 
         // =========================================================================
-        // 3-MODE EDITING HUB VIEW SWITCHER (CODE / DIFF VIEWER / LIVE PREVIEW)
+        // 4-MODE EDITING HUB VIEW SWITCHER (CODE / DIFF / LIVE PREVIEW / WEBVM TERMINAL)
         // =========================================================================
         function setEditorView(mode) {
             const codeBtn = document.getElementById('editor-view-code-btn');
             const diffBtn = document.getElementById('editor-view-diff-btn');
             const prevBtn = document.getElementById('editor-view-preview-btn');
+            const termBtn = document.getElementById('editor-view-terminal-btn');
 
             const codeContainer = document.getElementById('editor-code-container');
             const diffContainer = document.getElementById('editor-diff-container');
             const prevContainer = document.getElementById('editor-preview-container');
+            const termContainer = document.getElementById('editor-terminal-container');
+            const mobileFilesBar = document.getElementById('editor-mobile-files-bar');
 
             if (!codeBtn || !diffBtn || !prevBtn) return;
 
-            codeBtn.className = "px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1";
-            diffBtn.className = "px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1";
-            prevBtn.className = "px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1";
+            const idle = "px-2 sm:px-2.5 py-1 rounded text-slate-400 hover:text-white transition flex items-center gap-1";
+            codeBtn.className = idle;
+            diffBtn.className = idle;
+            prevBtn.className = idle;
+            if (termBtn) termBtn.className = idle;
 
             codeContainer.classList.add('hidden');
             diffContainer.classList.add('hidden');
             prevContainer.classList.add('hidden');
+            if (termContainer) termContainer.classList.add('hidden');
+            if (mobileFilesBar) mobileFilesBar.classList.toggle('hidden', mode === 'terminal');
 
             if (mode === 'code') {
-                codeBtn.className = "px-2.5 py-1 rounded bg-cyber-750 text-neon-cyan font-bold transition flex items-center gap-1";
+                codeBtn.className = "px-2 sm:px-2.5 py-1 rounded bg-cyber-750 text-neon-cyan font-bold transition flex items-center gap-1";
                 codeContainer.classList.remove('hidden');
             } else if (mode === 'diff') {
-                diffBtn.className = "px-2.5 py-1 rounded bg-neon-magenta/20 text-neon-magenta font-bold border border-neon-magenta/40 transition flex items-center gap-1";
+                diffBtn.className = "px-2 sm:px-2.5 py-1 rounded bg-neon-magenta/20 text-neon-magenta font-bold border border-neon-magenta/40 transition flex items-center gap-1";
                 diffContainer.classList.remove('hidden');
             } else if (mode === 'preview') {
-                prevBtn.className = "px-2.5 py-1 rounded bg-neon-green/20 text-neon-green font-bold border border-neon-green/40 transition flex items-center gap-1";
+                prevBtn.className = "px-2 sm:px-2.5 py-1 rounded bg-neon-green/20 text-neon-green font-bold border border-neon-green/40 transition flex items-center gap-1";
                 prevContainer.classList.remove('hidden');
+            } else if (mode === 'terminal' && termContainer && termBtn) {
+                termBtn.className = "px-2 sm:px-2.5 py-1 rounded bg-neon-amber/20 text-neon-amber font-bold border border-neon-amber/40 transition flex items-center gap-1";
+                termContainer.classList.remove('hidden');
+                const frame = document.getElementById('editor-webvm-frame');
+                if (frame && !frame.getAttribute('src') && frame.dataset.src) {
+                    frame.src = getWebVmUrl(false);
+                }
             }
             showToast(`Editing Hub: ${mode.toUpperCase()} View Active`);
         }
@@ -1916,7 +2852,7 @@
                     cb.parentElement.querySelector('span').classList.add('line-through', 'text-slate-400');
                     const badge = cb.closest('.p-4').querySelector('span:last-child');
                     if (badge) {
-                        badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30";
+                        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30";
                         badge.textContent = "COMPLETED";
                     }
                     updateTodoStats();
@@ -1973,7 +2909,7 @@
                             <div class="flex items-center justify-between">
                                 <span class="text-neon-cyan font-bold flex items-center gap-1.5">
                                     <span>GitHub PR Ingestion Engine</span>
-                                    <span class="px-1.5 py-0.2 rounded bg-neon-cyan/15 text-[10px]">Octokit Live</span>
+                                    <span class="px-1.5 py-0.2 rounded bg-neon-cyan/15 text-[11px]">Octokit Live</span>
                                 </span>
                                 <span class="text-neon-green font-bold">STATUS: AUDITED</span>
                             </div>
@@ -2001,7 +2937,7 @@
         // EXPORT AUDIT REPORT & GIT PATCH
         // =========================================================================
         function exportAuditReport() {
-            const reportMd = `# GIT-FIX SWARM SECURITY AUDIT REPORT\nGenerated: ${new Date().toISOString()}\nTarget: motherskitchenblr2/Code-Rabbit-Alternative\nSLA Compliance: 98.2% Critical Catch Rate\n\n## Executive Summary\nThe Git-Fix Autonomous Agent Swarm completed multi-agent AST taint analysis and automated regression checks.\n\n## Agent Consensuses\n- @coordinator: VERDICT APPROVED (Confidence: 0.98)\n- @security: CWE-89 SQL Injection Intercepted in auth_handler.py:42\n- @coder: Parameterized Prepared Statement Patch Generated\n- @qa: 44/44 Vitest Suites Passing (0 Regressions)\n\n## Milestone Status\nAll 4 primary development tasks completed with 0 regressions.\n`;
+            const reportMd = `# AXIOM SWARM SECURITY AUDIT REPORT\nGenerated: ${new Date().toISOString()}\nEcosystem: Axiom — Principled AI Engineering (Phase 1)\nTarget: motherskitchenblr2/Code-Rabbit-Alternative\nSLA Compliance: 98.2% Critical Catch Rate\n\n## Executive Summary\nThe Axiom Autonomous MOE Agent Swarm completed multi-agent AST taint analysis and automated regression checks.\n\n## Agent Consensuses\n- @coordinator: VERDICT APPROVED (Confidence: 0.98)\n- @security: CWE-89 SQL Injection Intercepted in auth_handler.py:42\n- @coder: Parameterized Prepared Statement Patch Generated\n- @qa: 44/44 Vitest Suites Passing (0 Regressions)\n\n## Milestone Status\nAll 4 primary development tasks completed with 0 regressions.\n`;
             downloadBlob(reportMd, 'GIT_FIX_SECURITY_AUDIT.md', 'text/markdown');
             showToast("Downloaded GIT_FIX_SECURITY_AUDIT.md");
         }
@@ -2067,7 +3003,7 @@
                                 checkboxes[i].parentElement.querySelector('span').classList.add('line-through', 'text-slate-400');
                                 const badge = checkboxes[i].closest('.p-4').querySelector('span:last-child');
                                 if (badge) {
-                                    badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30";
+                                    badge.className = "text-[11px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-neon-green border border-green-500/30";
                                     badge.textContent = "COMPLETED";
                                 }
                             }
@@ -2083,6 +3019,12 @@
             applyTerminalState();
             restoreWorkspaceState();
             updateTodoStats();
+            refreshTsModeBadge();
+            refreshMoeBadges();
+            if ((localStorage.getItem('gitfix_webvm_ts_mode') || 'manual') === 'auto' && (localStorage.getItem('gitfix_webvm_ts_key') || '').trim()) {
+                const drawerFrame = document.getElementById('webvm-terminal-frame');
+                if (drawerFrame) drawerFrame.src = getWebVmUrl(false);
+            }
         });
 
         window.addEventListener('resize', () => {
