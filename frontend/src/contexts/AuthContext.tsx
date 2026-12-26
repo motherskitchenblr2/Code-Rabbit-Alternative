@@ -34,8 +34,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             headers: { Authorization: `Bearer ${token}` },
           })
           if (response.ok) {
-            const userData = await response.json()
-            setUser(userData)
+            const data = await response.json()
+            setUser(data?.user ?? data)
           } else {
             localStorage.removeItem('access_token')
             localStorage.removeItem('refresh_token')
@@ -69,9 +69,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const logout = useCallback(() => {
+    const token = localStorage.getItem('access_token')
     localStorage.removeItem('access_token')
     localStorage.removeItem('refresh_token')
     setUser(null)
+    if (token) {
+      fetch('/api/v1/auth/sessions/revoke-all', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => {})
+    }
   }, [])
 
   const refreshToken = useCallback(async () => {
