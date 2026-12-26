@@ -1,78 +1,30 @@
-# =============================================================================
-# Cloudflare Pages / Workers Configuration for Git-Fix
-# =============================================================================
-# Deploy with: wrangler pages deploy frontend/dist
-# Workers: wrangler deploy
-# =============================================================================
+# Production Cloudflare Worker Backend for Axiom (Phase 1)
+# Principled AI Engineering. Verified Code, Self-Learning Memory.
+# Stack: Cloudflare Workers + D1 (SQLite) + Workers KV | Free tier compatible
+name = "code-rabbit-backend"
+main = "src/worker/index.js"
+compatibility_date = "2025-12-01"
 
-name = "git-fix"
-main = "src/worker/index.ts"
-compatibility_date = "2024-01-01"
-compatibility_flags = ["nodejs_compat"]
-
-# Build configuration
-[build]
-command = "npm run build"
-watch_dir = "frontend"
-destination = "frontend/dist"
-
-# Environment variables (set via wrangler secret put or dashboard)
 [vars]
-VITE_API_URL = "https://api.gitfix.io"
-VITE_WS_URL = "wss://api.gitfix.io"
-VITE_APP_NAME = "Git-Fix"
-VITE_APP_VERSION = "1.0.0"
+APP_NAME = "Axiom"
+APP_VERSION = "3.6.0"
+ADMIN_USERNAME = "admin"
+CORS_ORIGINS = "https://code-rabbit-alternative.vercel.app,https://git-fix.pages.dev,http://localhost:5173,http://localhost:3000"
 
-# Build configuration
-[build]
-command = "npm run build"
-cwd = "frontend"
-
-# Site configuration for Pages
-[site]
-bucket = "./frontend/dist"
-entry-point = "index.html"
-
-# KV Namespaces for caching
 [[kv_namespaces]]
-binding = "CACHE"
-id = "your-kv-namespace-id"
-preview_id = "your-preview-kv-namespace-id"
+binding = "CODE_RABBIT_KV"
+id = "b090e8f7739f4196a9309116c9b2cc04"
 
-# D1 Database (if using Cloudflare D1)
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "gitfix"
-# database_id = "your-database-id"
+[[d1_databases]]
+binding = "DB"
+database_name = "git-fix-db"
+database_id = "0044a1d5-5923-46a5-8856-b4deea34a36a"
 
-# R2 Bucket for storage
-# [[r2_buckets]]
-# binding = "STORAGE"
-# bucket_name = "gitfix-storage"
-
-# Durable Objects (for WebSocket connections)
-# [[durable_objects.bindings]]
-# name = "WEBSOCKET"
-# class_name = "WebSocketDurableObject"
-
-# Service bindings
-# [[services]]
-# binding = "API"
-# service = "git-fix-api"
-
-# Environment-specific configuration
-[env.production]
-vars = { ENVIRONMENT = "production" }
-routes = [
-  { pattern = "gitfix.io/*", zone_name = "gitfix.io" },
-  { pattern = "www.gitfix.io/*", zone_name = "gitfix.io" }
-]
-
-[env.staging]
-vars = { ENVIRONMENT = "staging" }
-routes = [
-  { pattern = "staging.gitfix.io/*", zone_name = "gitfix.io" }
-]
-
-[env.development]
-vars = { ENVIRONMENT = "development" }
+# Secrets (stored encrypted in Cloudflare, never in git):
+# - GITHUB_WEBHOOK_SECRET
+# - JWT_SECRET
+# - ADMIN_PASSWORD
+# - VAULT_KEY
+# Optional (for auto-syncing rotated ADMIN_PASSWORD back to CF Worker secrets):
+# - CF_SYNC_TOKEN (least-privilege Workers Scripts:Edit token)
+# - CF_ACCOUNT_ID

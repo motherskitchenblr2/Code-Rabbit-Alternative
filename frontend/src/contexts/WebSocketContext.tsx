@@ -41,9 +41,13 @@ export function WebSocketProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const poll = async () => {
       const token = localStorage.getItem('access_token')
+      if (!token) {
+        setIsConnected(false)
+        return
+      }
       try {
         const response = await fetch('/api/v1/events', {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          headers: { Authorization: `Bearer ${token}` },
         })
         if (!response.ok) {
           setIsConnected(false)
