@@ -396,7 +396,7 @@ function SetupEnvironment {
         (Get-Content .env) -replace 'your-webhook-secret-min-32-chars', $webhookSecret | Set-Content .env
         
         # Update for local Windows
-        (Get-Content .env).Replace('postgresql://gitfix:${POSTGRES_PASSWORD}@postgres:5432/gitfix', 'postgresql://gitfix:${POSTGRES_PASSWORD}@localhost:5432/gitfix') | Set-Content .env
+        (Get-Content .env).Replace('***REDACTED:database-url-with-password***', '***REDACTED:database-url-with-password***') | Set-Content .env
         (Get-Content .env) -replace 'redis://redis:6379/0', 'redis://localhost:6379/0' | Set-Content .env
         (Get-Content .env) -replace 'http://qdrant:6333', 'http://localhost:6333' | Set-Content .env
         (Get-Content .env) -replace 'redis://redis:6379/1', 'redis://localhost:6379/1' | Set-Content .env
@@ -571,7 +571,7 @@ function Main {
     Write-Host ""
     Write-Host "🔧 Default credentials:" -ForegroundColor $YELLOW
     Write-Host "  Admin:    admin@gitfix.io / gitfix2024!" -ForegroundColor $YELLOW
-    Write-Host "  Reviewer: reviewer@gitfix.io / gitfix2024!" -ForegroundColor $YELLOW
+    Write-Host "  Reviewer: ***REDACTED:email-address*** / gitfix2024!" -ForegroundColor $YELLOW
 }
 
 # Run main

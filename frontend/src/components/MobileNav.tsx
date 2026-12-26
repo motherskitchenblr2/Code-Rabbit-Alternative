@@ -2,10 +2,10 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import {
   LayoutDashboard,
-  GitBranch,
+  Terminal,
   Brain,
-  Users,
-  ShieldCheck,
+  Layers,
+  Bug,
   Settings,
 } from 'lucide-react'
 
@@ -13,23 +13,23 @@ interface NavItem {
   path: string
   label: string
   icon: React.ComponentType<{ className?: string }>
-  adminOnly?: boolean
+  authOnly?: boolean
 }
 
 const navItems: NavItem[] = [
-  { path: '/', label: 'Home', icon: LayoutDashboard },
-  { path: '/repositories', label: 'Repos', icon: GitBranch, adminOnly: true },
-  { path: '/self-improvement', label: 'AI', icon: Brain },
-  { path: '/agents', label: 'Agents', icon: Users, adminOnly: true },
-  { path: '/admin', label: 'Admin', icon: ShieldCheck, adminOnly: true },
-  { path: '/settings', label: 'Settings', icon: Settings },
+  { path: '/', label: 'Home', icon: LayoutDashboard, authOnly: true },
+  { path: '/workspace', label: 'WebVM', icon: Terminal },
+  { path: '/moe', label: 'MOE', icon: Brain },
+  { path: '/ecosystem', label: 'Engines', icon: Layers },
+  { path: '/simulator', label: 'Sim', icon: Bug },
+  { path: '/settings', label: 'Settings', icon: Settings, authOnly: true },
 ]
 
 export default function MobileNav() {
   const { user } = useAuth()
   const location = useLocation()
 
-  const visible = navItems.filter((item) => !item.adminOnly || user?.role === 'admin')
+  const visible = navItems.filter((item) => !item.authOnly || !!user).slice(0, 5)
 
   return (
     <nav
@@ -64,7 +64,7 @@ export default function MobileNav() {
               >
                 <Icon className="w-5 h-5" />
               </div>
-              <span className="text-[10px] font-mono font-medium leading-none">
+              <span className="text-[11px] font-mono font-medium leading-none">
                 {item.label}
               </span>
               {isActive && (
