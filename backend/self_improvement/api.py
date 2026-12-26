@@ -18,6 +18,7 @@ from functools import wraps
 
 from flask import Blueprint, request, jsonify, g
 
+from backend.app import limiter
 from backend.security import rate_limit, require_admin
 from backend.config import memory_db_path
 from .orchestrator import SelfImprovementEngine
@@ -273,6 +274,7 @@ def skills_list():
 
 
 @self_improvement_bp.route("/skills/train", methods=["POST"])
+@limiter.limit("30 per minute") if limiter else lambda f: f
 @rate_limit(30, 60)
 @require_admin
 def skills_train():

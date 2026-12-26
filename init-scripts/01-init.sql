@@ -474,7 +474,7 @@ VALUES (
 INSERT INTO gitfix.users (username, email, password_hash, full_name, role, is_active, email_verified)
 VALUES (
     'reviewer',
-    'reviewer@gitfix.io',
+    '***REDACTED:email-address***',
     '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewdBPj/RK.PZvO.S',
     'Demo Reviewer',
     'reviewer',
@@ -522,4 +522,4 @@ GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA audit TO gitfix;
 
 -- Success message
 \echo 'Git-Fix database initialized successfully!'
-\echo 'Default users: admin@gitfix.io / gitfix2024! | reviewer@gitfix.io / gitfix2024!'
+\echo 'Default users: admin@gitfix.io / gitfix2024! | ***REDACTED:email-address*** / gitfix2024!'

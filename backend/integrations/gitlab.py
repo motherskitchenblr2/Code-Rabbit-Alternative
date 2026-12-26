@@ -6,7 +6,6 @@
 
 from typing import Optional, List, Dict, Any, AsyncGenerator
 from datetime import datetime
-from typing import AsyncGenerator
 
 import httpx
 import hashlib
@@ -26,7 +25,6 @@ from ..integrations.base import (
     ReviewComment,
     ReviewResult,
     PlatformRegistry,
-    WebhookEventType,
 )
 
 logger = logging.getLogger(__name__)
@@ -398,64 +396,13 @@ class GitLabIntegration(PlatformIntegration):
         event: str = "COMMENT",
     ) -> Dict[str, Any]:
         # GitLab doesn't have a direct review API like GitHub
-        # We create individual comments instead
-        results = []
-        for comment in comments:
-            result = await self.create_review_comment(
-                repo_id=repo_id,
-                pr_number=comments[0].get("pull_request_id", 0),
-                file_path=comment.file_path,
-                line=comment.line,
-                body=f"**{comment.severity.upper()}**: {comment.message}\n\n```suggestion\n{comment.suggested_fix}\n```" if comment.suggested_fix else comment.message,
-                commit_id=comment.commit_id,
-            )
-            results.append(result)
-        
-        return {"comments_created": len(results), "results": results}
-
-    async def create_review_comment(
-        self,
-        repo_id: str,
-        pr_number: int,
-        file_path: str,
-        line: int,
-        body: str,
-        commit_id: Optional[str] = None,
-        side: str = "RIGHT",
-    ) -> Dict[str, Any]:
-        response = await self._make_request(
-            "POST",
-            f"/projects/{quote(repo_id, safe='')}/merge_requests/{pr_number}/discussions",
-            json_data={
-                "body": body,
-                "position": {
-                    "base_sha": "",  # Would need to get from MR
-                    "start_sha": "",
-                    "head_sha": "",
-                    "position_type": "text",
-                    "new_path": file_path,
-                    "new_line": line,
-                } if commit_id else None,
-            },
-        )
-        return response.json()
-
-    async def create_review(
-        self,
-        repo_id: str,
-        pr_number: int,
-        comments: List[ReviewComment],
-        summary: str,
-        event: str = "COMMENT",
-    ) -> Dict[str, Any]:
-        # Post summary as a comment
+        # Post summary as a comment, then individual comments.
         await self.create_comment(
             repo_id=repo_id,
             pr_number=pr_number,
             body=f"## Git-Fix Review Summary\n\n{summary}",
         )
-        
-        # Post individual comments
+
         results = []
         for comment in comments:
             if comment.confidence >= 0.85:
@@ -468,7 +415,7 @@ class GitLabIntegration(PlatformIntegration):
                     commit_id=comment.commit_id,
                 )
                 results.append(result)
-        
+
         return {"comments_created": len(results)}
 
     async def create_review_comment(
@@ -487,7 +434,7 @@ class GitLabIntegration(PlatformIntegration):
             json_data={
                 "body": body,
                 "position": {
-                    "base_sha": "",  # Would need MR base SHA
+                    "base_sha": "",
                     "start_sha": "",
                     "head_sha": "",
                     "position_type": "text",

@@ -267,28 +267,28 @@ secret-group = 2
 [rule]
 id = "private-rsa-key"
 description = "RSA Private Key"
-regex = "-----BEGIN RSA PRIVATE KEY-----[\\s\\S]*?-----END RSA PRIVATE KEY-----"
+regex = "***REDACTED:private-key-block***[\\s\\S]*?-----END RSA PRIVATE KEY-----"
 tags = ["rsa", "private-key"]
 secret-group = 0
 
 [rule]
 id = "private-dsa-key"
 description = "DSA Private Key"
-regex = "-----BEGIN DSA PRIVATE KEY-----[\\s\\S]*?-----END DSA PRIVATE KEY-----"
+regex = "***REDACTED:private-key-block***[\\s\\S]*?-----END DSA PRIVATE KEY-----"
 tags = ["dsa", "private-key"]
 secret-group = 0
 
 [rule]
 id = "private-ec-key"
 description = "EC Private Key"
-regex = "-----BEGIN EC PRIVATE KEY-----[\\s\\S]*?-----END EC PRIVATE KEY-----"
+regex = "***REDACTED:private-key-block***[\\s\\S]*?-----END EC PRIVATE KEY-----"
 tags = ["ec", "private-key"]
 secret-group = 0
 
 [rule]
 id = "openssh-private-key"
 description = "OpenSSH Private Key"
-regex = "-----BEGIN OPENSSH PRIVATE KEY-----[\\s\\S]*?-----END OPENSSH PRIVATE KEY-----"
+regex = "***REDACTED:private-key-block***[\\s\\S]*?-----END OPENSSH PRIVATE KEY-----"
 tags = ["openssh", "private-key"]
 secret-group = 0
 
