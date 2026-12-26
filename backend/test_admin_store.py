@@ -36,16 +36,16 @@ class AdminStoreTestCase(unittest.TestCase):
         store, path = self._tmp_store()
         provider = {"id": "openrouter", "name": "OpenRouter",
                     "base_url": "https://openrouter.ai/api/v1",
-                    "model": "openrouter/free", "api_key": "sk-or-v1-real-secret-key"}
+                    "model": "openrouter/free", "api_key": "***REDACTED:openai-key***"}
         store.upsert_ai_provider(provider)
 
         raw = json.loads(path.read_text(encoding="utf-8"))
         self.assertTrue(raw["ai_providers"][0]["api_key"].startswith("enc:"))
-        self.assertNotIn("sk-or-v1-real-secret-key", path.read_text(encoding="utf-8"))
+        self.assertNotIn("***REDACTED:openai-key***", path.read_text(encoding="utf-8"))
 
         reloaded = store_mod.AdminSettings(path).load()
         self.assertEqual(
-            reloaded["ai_providers"][0]["api_key"], "sk-or-v1-real-secret-key")
+            reloaded["ai_providers"][0]["api_key"], "***REDACTED:openai-key***")
 
     def test_tampered_blob_is_kept_and_logged_not_crashed(self):
         from backend.admin import store as store_mod
