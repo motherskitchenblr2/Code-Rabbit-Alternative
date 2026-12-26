@@ -779,7 +779,7 @@ function PasswordCard({ onChanged }: { onChanged: () => void }) {
   async function submit(e: FormEvent) {
     e.preventDefault()
     setOk(false)
-    if (next.length < 8) { setError('New password must be at least 8 characters'); return }
+    if (next.length < 12) { setError('New password must be at least 12 characters'); return }
     if (next !== confirm) { setError('New passwords do not match'); return }
     setBusy(true)
     setError(null)
