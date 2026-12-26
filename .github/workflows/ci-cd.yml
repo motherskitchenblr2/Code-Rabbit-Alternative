@@ -135,7 +135,7 @@ jobs:
           GITHUB_WEBHOOK_SECRET: test_secret
           SECRET_KEY: test_secret_key
         run: |
-          export DATABASE_URL="postgresql://gitfix:${POSTGRES_PASSWORD}@localhost:5432/gitfix_test"
+          export DATABASE_URL="***REDACTED:database-url-with-password***"
           pytest backend/ -v --cov=backend --cov-report=xml --cov-report=term-missing
 
       - name: Upload coverage

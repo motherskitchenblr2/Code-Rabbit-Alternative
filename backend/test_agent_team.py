@@ -216,8 +216,12 @@ class AgentApiTestCase(unittest.TestCase):
         # Poll until the session settles.
         polled = None
         for _ in range(300):
-            snap = self.client.get(f"/api/v1/agents/sessions/{sid}",
-                                   headers=self._headers()).get_json()["session"]
+            _g = self.client.get(f"/api/v1/agents/sessions/{sid}", headers=self._headers())
+            try:
+                snap = _g.get_json()["session"]
+            except (KeyError, TypeError):
+                print(f"DEBUG GET status={_g.status_code} body={_g.get_json()}")
+                raise
             if snap["status"] in ("awaiting_user", "done", "error"):
                 polled = snap
                 break
