@@ -130,14 +130,13 @@ class FixGenerator:
         line_content = lines[line]
         # Find secret pattern
         patterns = [
-            r'(?i)(api[_-]?key|secret|password|token|secret_key)[\"']?\s*[:=]\s*[\"']?([a-zA-Z0-9\-_]{20,})[\"']?',
-            r'(?i)(api[_-]?key|secret|password|token|secret_key)[\"']?\s*[:=]\s*[\"']?([a-zA-Z0-9\-_]{20,})[\"']?',
+            r'''(?i)(api[_-]?key|secret|password|token|secret_key)["']?\s*[:=]\s*["']?([a-zA-Z0-9\-_]{20,})["']?''',
         ]
 
         for pattern in ['password', 'secret', 'token', 'key', 'api_key']:
             if pattern in finding.get('message', '').lower():
                 # Find the variable name
-                var_match = re.search(r'(\w+)\s*[:=]\s*[\"\']([^\"']+)', lines[line])
+                var_match = re.search(r'''(\w+)\s*[:=]\s*["']([^"']+)''', lines[line])
                 if var_match:
                     var_name = var_match.group(1)
                     secret_value = var_match.group(2)
@@ -146,7 +145,7 @@ class FixGenerator:
                     # Generate fix
                     original = lines[line]
                     fixed = re.sub(
-                        rf'(?i)({re.escape(pattern)})\s*[:=]\s*[\"\']?([^\"' + "'\s]{8,})[\"']?",
+                        rf'''(?i)({re.escape(pattern)})\s*[:=]\s*["']?([^"'\s]{{8,}})["']?''',
                         rf'\1: os.environ.get("{env_var}")',
                         lines[line]
                     )
