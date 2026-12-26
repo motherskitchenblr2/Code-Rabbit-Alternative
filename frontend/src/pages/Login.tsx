@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useAuth } from '../contexts/AuthContext'
 import { Lock, Mail, AlertCircle, Eye, EyeOff, Sparkles, Terminal } from 'lucide-react'
+import AdminCredsModal from '../components/AdminCredsModal'
 
 const loginSchema = z.object({
   email: z.string().trim().min(1, 'Enter your username or email'),
@@ -50,8 +51,8 @@ export default function Login() {
               <Sparkles className="w-10 h-10" />
             </div>
           </Link>
-          <h1 className="text-3xl font-bold font-display text-white mb-2">Welcome Back</h1>
-          <p className="text-cyber-400">Sign in to access your Git-Fix dashboard</p>
+          <h1 className="text-3xl font-bold font-display text-white mb-2">Axiom</h1>
+          <p className="text-cyber-400">Principled AI Engineering. Verified Code, Self-Learning Memory.</p>
         </div>
 
         {/* Login Form */}
@@ -77,7 +78,7 @@ export default function Login() {
                   id="email"
                   autoComplete="username"
                   className="input-cyber pl-10"
-                  placeholder="Admin@Git-Fix or operator@gitfix.io"
+                  placeholder="admin"
                   disabled={isLoading}
                 />
                 {errors.email && (
@@ -138,23 +139,26 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-cyber-700/50">
-            <p className="text-center text-cyber-400 text-sm mb-4">Demo credentials are provisioned by the deployment owner — no passwords are baked into the client.</p>
+          <div className="mt-6 pt-6 border-t border-cyber-700/50 space-y-3">
+            <p className="text-center text-cyber-400 text-xs">No passwords are baked into the client.</p>
+            <div className="flex justify-center">
+              <AdminCredsModal buttonLabel="Change Admin ID & Password" />
+            </div>
           </div>
         </div>
 
         {/* Footer */}
         <div className="mt-8 text-center">
-          <p className="text-cyber-500 text-sm">
-            Don't have an account?{' '}
-            <Link to="/register" className="text-neon-magenta hover:text-neon-cyan font-medium">
-              Request Access
-            </Link>
+          <p className="text-cyber-400 text-xs flex flex-wrap items-center justify-center gap-3">
+            <Link to="/workspace" className="text-neon-cyan hover:underline">WebVM</Link>
+            <Link to="/moe" className="text-neon-magenta hover:underline">MOE Agent</Link>
+            <Link to="/ecosystem" className="text-neon-green hover:underline">Engines</Link>
+            <Link to="/simulator" className="text-neon-amber hover:underline">Simulator</Link>
           </p>
-          <div className="mt-6 flex items-center justify-center gap-4 text-cyber-500 text-xs">
+          <div className="mt-4 flex items-center justify-center gap-4 text-cyber-500 text-xs">
             <span className="flex items-center gap-1">
               <Terminal className="w-3 h-3" />
-              Git-Fix v1.0.0
+              Axiom v3.4.0
             </span>
             <span className="flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse" />

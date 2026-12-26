@@ -357,7 +357,13 @@ class CodeReviewModelTrainer:
         self.model = CodeReviewClassifier(self.config)
         
         if model_path and os.path.exists(model_path):
-            self.model.load_state_dict(torch.load(os.path.join(model_path, "pytorch_model.bin")))
+            self.model.load_state_dict(
+                torch.load(
+                    os.path.join(model_path, "pytorch_model.bin"),
+                    map_location="cpu",
+                    weights_only=True,
+                )
+            )
             logger.info(f"Loaded model from {model_path}")
     
     def prepare_data(

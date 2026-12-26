@@ -2,7 +2,7 @@
 
 ## 📋 Executive Summary
 
-**Project**: Git-Fix (formerly Code-Rabbit-Alternative)  
+**Project**: Axiom — Principled AI Engineering Ecosystem (Phase 1)  
 **Audit Date**: 2025-09-09  
 **Current Version**: 4-phase implementation complete  
 **Risk Level**: **MEDIUM-HIGH** - Multiple critical security gaps identified  

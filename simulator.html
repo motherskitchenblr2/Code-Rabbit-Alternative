@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git-Fix | Cyberpunk Code Review Engine</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0f'/%3E%3Cpath d='M18 3L7 18h7l-2 11 11-15h-7z' fill='%2300ffff'/%3E%3C/svg%3E">
+    <title>Axiom | Principled AI Engineering — Security Simulator</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -83,18 +84,33 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
+        }
+        html {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+        pre, code {
+            max-width: 100%;
+        }
+        pre {
+            overflow-x: auto;
+        }
+        @media (max-width: 767px) {
+            button { min-height: 40px; }
         }
 
         /* Neon scanlines */
-        .neon-overlay {
+        .neon-overlay::after {
+            content: '';
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 1;
+            z-index: 0;
             background: 
                 radial-gradient(ellipse at 30% 20%, rgba(255,0,255,0.03) 0%, transparent 50%),
                 radial-gradient(ellipse at 70% 80%, rgba(0,255,255,0.03) 0%, transparent 50%);
@@ -267,7 +283,7 @@
                 </div>
                 <div>
                     <div class="flex items-center space-x-2">
-                        <span class="font-bold text-lg text-white tracking-tight">Git-Fix Clone Architecture</span>
+                        <span class="font-bold text-lg text-white tracking-tight">Axiom Swarm Architecture</span>
                         <span class="text-xs bg-brand-500/10 text-brand-400 border border-brand-500/30 px-2 py-0.5 rounded-full font-mono">v1.0-REPLICA</span>
                     </div>
                     <p class="text-xs text-slate-400 hidden sm:block">Deep Technical System Blueprint & Milestone Roadmap</p>
@@ -305,7 +321,7 @@
                     AST-Grounded Semantic Code Review Engine
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                    Engineering Blueprints for Replicating <span class="bg-gradient-to-r from-brand-400 via-accent-violet to-accent-cyan bg-clip-text text-transparent">Git-Fix AI</span>
+                    Engineering Blueprints for <span class="bg-gradient-to-r from-brand-400 via-accent-violet to-accent-cyan bg-clip-text text-transparent">Axiom AI (Phase 1)</span>
                 </h1>
                 <p class="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
                     A comprehensive, implementation-ready reverse-engineering guide. Learn how to construct an automated Pull Request review engine featuring <strong class="text-white">Tree-sitter AST parsing</strong>, deterministic context retrieval, multi-turn conversational agents, and high-signal, zero-hallucination inline code comments.
@@ -886,7 +902,7 @@
                                         <div class="p-2.5 rounded-lg bg-dark-900/80 border border-slate-800 flex items-start gap-2.5">
                                             <span class="font-mono text-accent-amber font-bold">4.3</span>
                                             <div>
-                                                <strong class="text-slate-200">Conversational Reply Bot (@coderabbit clone):</strong>
+                                                <strong class="text-slate-200">Conversational Reply Bot (@axiom-bot):</strong>
                                                 Handle <code class="text-slate-300 font-mono">pull_request_review_comment</code> events. If a developer tags the bot, restore thread context and answer follow-up queries or regenerate suggestions.
                                             </div>
                                         </div>
@@ -920,7 +936,7 @@
                                         </label>
                                         <label class="flex items-center gap-2">
                                             <input type="checkbox" checked disabled class="accent-accent-amber rounded">
-                                            <span><code class="font-mono text-[10px]">.coderabbit.yaml</code> parser & schema</span>
+                                            <span><code class="font-mono text-[11px]">.coderabbit.yaml</code> parser & schema</span>
                                         </label>
                                     </div>
                                 </div>
@@ -987,7 +1003,7 @@
                 <div class="lg:col-span-6 bg-dark-900 rounded-2xl border border-slate-800 overflow-hidden flex flex-col">
                     <div class="px-4 py-3 bg-dark-800 border-b border-slate-800 flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <div class="w-5 h-5 rounded-full bg-brand-600 flex items-center justify-center text-white text-[10px] font-bold">R</div>
+                            <div class="w-5 h-5 rounded-full bg-brand-600 flex items-center justify-center text-white text-[11px] font-bold">R</div>
                             <span class="text-xs font-mono text-slate-200">Generated GitHub Inline Comment</span>
                         </div>
                         <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
@@ -1000,8 +1016,8 @@
                         <div class="border border-brand-500/30 rounded-xl bg-dark-800/60 p-4 relative">
                             <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-xs font-bold text-white">coderabbitai[bot]</span>
-                                    <span class="text-[10px] font-mono text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">Security Reviewer</span>
+                                    <span class="text-xs font-bold text-white">axiom-bot[bot]</span>
+                                    <span class="text-[11px] font-mono text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">Security Reviewer</span>
                                 </div>
                                 <span class="text-[11px] text-red-400 font-mono flex items-center gap-1">
                                     <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Critical Severity
@@ -1169,7 +1185,7 @@ knowledge_base:
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div class="flex items-center space-x-2">
                 <i data-lucide="terminal" class="w-4 h-4 text-brand-400"></i>
-                <span class="text-slate-300 font-semibold">Git-Fix AI Engineering Blueprint</span>
+                <span class="text-slate-300 font-semibold">Axiom — Principled AI Engineering Blueprint</span>
                 <span>• Clean-room system design spec</span>
             </div>
             <div class="flex items-center gap-4">
@@ -1337,7 +1353,7 @@ knowledge_base:
             if (val.startsWith("'") && val.endsWith("'")) return val.slice(1, -1)
             return val
         }
-    </script>
+
         // Initialize Lucide icons
         lucide.createIcons();
 
@@ -1565,7 +1581,7 @@ const samples = {
                 confidence: "91.8%",
                 severity: "High Severity"
             },
-            useafterfree: {
+            usefree: {
                 file: "core/memory.cpp",
                 diff: `<span class="text-slate-500">@@ -38,4 +38,5 @@ void process_buffer(Buffer *b) {</span><br>
  <span class="text-slate-400">   free(b->data);</span><br>
@@ -1620,12 +1636,23 @@ const samples = {
 
         let currentSample = 'sql';
 
-        const sampleButtons = ['sql', 'auth', 'race', 'usefree', 'xss', 'deserialization', 'secrets'];
+        const sampleBtnIds = {
+            sql: 'sample-btn-sql',
+            auth: 'sample-btn-auth',
+            race: 'sample-btn-race',
+            usefree: 'sample-btn-usefree',
+            xss: 'sample-btn-xss',
+            deserialization: 'sample-btn-deser',
+            secrets: 'sample-btn-secrets'
+        };
 
         function loadSample(key) {
+            const data = samples[key];
+            if (!data) return;
             currentSample = key;
-            sampleButtons.forEach(k => {
-                const btn = document.getElementById(`sample-btn-${k}`);
+            Object.entries(sampleBtnIds).forEach(([k, id]) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
                 if (k === key) {
                     btn.classList.add('bg-cyber-600', 'text-cyber-100');
                     btn.classList.remove('bg-cyber-800', 'text-cyber-200');
@@ -1635,7 +1662,6 @@ const samples = {
                 }
             });
 
-            const data = samples[key];
             document.getElementById('sim-filename').textContent = data.file;
             document.getElementById('sim-diff-content').innerHTML = data.diff;
             document.getElementById('sim-explanation').innerHTML = data.explanation;
@@ -1663,32 +1689,22 @@ const samples = {
             btn.innerHTML = '<i data-lucide="loader" class="w-3.5 h-3.5 animate-spin"></i> Calling pipeline...';
             lucide.createIcons();
 
-            fetch("http://localhost:5000/api/v1/webhook", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    event: "pull_request",
-                    action: "synchronize",
-                    repository: { id: 8493021, full_name: "test-org/test-repo", private: true },
-                    pull_request: {
-                        number: 142,
-                        base_sha: "b73a90df1",
-                        head_sha: "9ef31048c",
-                        diff_url: "https://api.github.com/repos/.../pulls/142.diff"
-                    },
-                    installation: { id: 482910 }
-                })
+            fetch("/api/v1/health")
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
             })
-            .then(res => res.json())
             .then(data => {
-                btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Done';
+                btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> ${data.status === 'healthy' ? 'API Online' : 'Checked'}`;
                 lucide.createIcons();
-                alert(`Pipeline stage 1 accepted! Event ID: ${data.event_id}\nDiff metadata extracted successfully.`);
+                setTimeout(() => {
+                    btn.innerHTML = '<i data-lucide="zap" class="w-3.5 h-3.5"></i> via API';
+                    lucide.createIcons();
+                }, 2000);
             })
             .catch(err => {
                 btn.innerHTML = '<i data-lucide="x" class="w-3.5 h-3.5 text-red-400"></i> Error';
+                lucide.createIcons();
                 setTimeout(() => {
                     btn.innerHTML = '<i data-lucide="zap" class="w-3.5 h-3.5"></i> via API';
                     lucide.createIcons();
@@ -1697,7 +1713,6 @@ const samples = {
             });
         }
 
-        <script>
         // Initialize with SQL sample
         loadSample('sql');
     </script>
