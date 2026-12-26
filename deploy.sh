@@ -269,7 +269,7 @@ PORT=5000
 POSTGRES_DB=gitfix
 POSTGRES_USER=gitfix
 POSTGRES_PASSWORD=$(openssl rand -hex 16)
-DATABASE_URL="postgresql://gitfix:${POSTGRES_PASSWORD}@postgres:5432/gitfix"
+DATABASE_URL="***REDACTED:database-url-with-password***"
 
 # Redis
 REDIS_URL=redis://redis:6379/0

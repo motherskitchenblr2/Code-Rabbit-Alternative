@@ -93,4 +93,4 @@ EOF
         id: deployment
         uses: actions/deploy-pages@v4
 EOF
-chmod +x /data/data/com.termux/files/home/Code-Rabbit-Alternative/deploy/github-pages/.github/workflows/pages.yml
+# Run `chmod +x deploy/github-pages/.github/workflows/pages.yml` if needed
