@@ -100,11 +100,11 @@ interface CortexSnapshot {
   lastUpdated: number | null
 }
 
-const LEVEL_ORDER: Record<string, number> = {
+const LEVEL_TIER: Record<string, number> = {
   novice: 0,
-  competent: 25,
-  proficient: 50,
-  expert: 100,
+  competent: 1,
+  proficient: 2,
+  expert: 3,
 }
 
 const LEVEL_COLORS: Record<string, string> = {
@@ -122,10 +122,11 @@ const TYPE_COLORS: Record<string, string> = {
 
 function skillProgress(skill: Skill): number {
   const tiers = [0, 25, 50, 100]
-  const idx = LEVEL_ORDER[skill.level] ?? 0
+  const idx = LEVEL_TIER[skill.level] ?? 0
   const curr = tiers[idx] ?? 0
-  const next = tiers[idx + 1] ?? curr + 1
-  return Math.min(100, Math.round(((skill.xp - curr) / (next - curr)) * 100)) || 0
+  const next = tiers[idx + 1] ?? 100
+  if (next <= curr) return 100
+  return Math.max(0, Math.min(100, Math.round(((skill.xp - curr) / (next - curr)) * 100))) || 0
 }
 
 export default function SelfImprovement() {

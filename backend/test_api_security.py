@@ -191,8 +191,7 @@ class TestAuthEnforcement(unittest.TestCase):
 
     def setUp(self):
         sec._ratelimit_buckets.clear()
-        sec.AUTH_ENABLED = True
-        sec.init_security("test-secret-key-for-api-tests")
+        sec.init_security("test-secret-key-for-api-tests", auth_enabled=True)
         self.client = app.test_client()
         os.environ["GITFIX_ADMIN_PASSWORD"] = "phase1-test-pass"
         os.environ["GITFIX_ADMIN_USERNAME"] = "admin"

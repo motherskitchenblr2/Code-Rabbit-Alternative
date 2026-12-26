@@ -72,4 +72,4 @@ echo "✅ GitHub Pages build complete"
 echo "📁 Output: frontend/dist"
 ls -la dist/
 EOF
-chmod +x /data/data/com.termux/files/home/Code-Rabbit-Alternative/deploy/github-pages/build.sh
+chmod +x "$0"

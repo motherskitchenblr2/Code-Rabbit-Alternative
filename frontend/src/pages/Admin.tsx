@@ -359,18 +359,19 @@ export default function Admin() {
 // ── Overview ────────────────────────────────────────────────────────────────
 
 function OverviewSection({ overview }: { overview: Overview }) {
+  const accessTokens = overview.access_tokens ?? { total: 0, enabled: 0, configured: 0 }
   const statusItems = [
-    { label: 'Auth Enforcement', ok: overview.auth_enabled, okText: 'Enabled', badText: 'Disabled' },
+    { label: 'Auth Enforcement', ok: Boolean(overview.auth_enabled), okText: 'Enabled', badText: 'Disabled' },
     { label: 'AI Providers', ok: overview.ai_providers.configured > 0, okText: `${overview.ai_providers.configured} configured`, badText: 'None configured' },
     { label: 'MCP Servers', ok: overview.mcp_servers.total > 0, okText: `${overview.mcp_servers.total} registered`, badText: 'None registered' },
-    { label: 'Access Tokens', ok: overview.access_tokens.configured > 0, okText: `${overview.access_tokens.configured} stored`, badText: 'None stored' },
+    { label: 'Access Tokens', ok: accessTokens.configured > 0, okText: `${accessTokens.configured} stored`, badText: 'None stored' },
   ]
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Stat label="AI Providers" value={overview.ai_providers.total} sub={`${overview.ai_providers.enabled} enabled`} accent="text-neon-cyan" />
         <Stat label="MCP Servers" value={overview.mcp_servers.total} sub={`${overview.mcp_servers.enabled} enabled`} accent="text-neon-magenta" />
-        <Stat label="Access Tokens" value={overview.access_tokens.total} sub={`${overview.access_tokens.enabled} enabled`} accent="text-neon-amber" />
+        <Stat label="Access Tokens" value={accessTokens.total} sub={`${accessTokens.enabled} enabled`} accent="text-neon-amber" />
         <Stat label="Security Posture" value={overview.auth_enabled ? 1 : 0} sub={overview.auth_enabled ? 'Auth enforced' : 'Auth OFF — review!'} accent={overview.auth_enabled ? 'text-neon-green' : 'text-red-400'} />
       </div>
 
