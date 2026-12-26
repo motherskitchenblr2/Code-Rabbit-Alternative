@@ -14,6 +14,10 @@ import ComplianceReport from './pages/analytics/ComplianceReport'
 import Admin from './pages/Admin'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
+import Workspace from './pages/Workspace'
+import MoeHub from './pages/MoeHub'
+import Ecosystem from './pages/Ecosystem'
+import Simulator from './pages/Simulator'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading } = useAuth()
@@ -89,6 +93,14 @@ function App() {
             <Login />
           </PublicRoute>
         } />
+        {/* Public Axiom Workspace & Engine Hub (parity with /app & /simulator) */}
+        <Route element={<Layout />}>
+          <Route path="/workspace" element={<Workspace />} />
+          <Route path="/moe" element={<MoeHub />} />
+          <Route path="/ecosystem" element={<Ecosystem />} />
+          <Route path="/simulator" element={<Simulator />} />
+          <Route path="/self-improvement" element={<SelfImprovement />} />
+        </Route>
         <Route element={
           <ProtectedRoute>
             <Layout />
@@ -104,7 +116,6 @@ function App() {
               <Admin />
             </AdminOnly>
           } />
-          <Route path="/self-improvement" element={<SelfImprovement />} />
           <Route path="/agents" element={<AgentTeam />} />
           <Route path="/analytics" element={<TeamDashboard />} />
           <Route path="/analytics/compliance" element={<ComplianceReport />} />

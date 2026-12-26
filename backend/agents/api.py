@@ -140,11 +140,13 @@ def session_attachment(session_id: str, filename: str):
     session = get_session(session_id)
     if session is None:
         return jsonify({"error": "not found"}), 404
+    safe_sid = os.path.basename(session_id or "")
     safe = os.path.basename(filename or "")
-    if not safe:
+    if not safe_sid or safe_sid != session_id or not safe:
         return jsonify({"error": "not found"}), 404
-    path = team_mod.UPLOADS_PATH / session_id / safe
-    if not path.is_file():
+    base_dir = team_mod.UPLOADS_PATH.resolve()
+    path = (base_dir / safe_sid / safe).resolve()
+    if not path.is_relative_to(base_dir) or not path.is_file():
         return jsonify({"error": "not found"}), 404
 
     meta = find_attachment_meta(session, safe) or {}

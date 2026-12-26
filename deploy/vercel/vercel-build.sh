@@ -54,4 +54,4 @@ pip install --no-cache-dir -r api/requirements.txt -t api/
 
 echo "✅ Vercel build complete"
 EOF
-chmod +x /data/data/com.termux/files/home/Code-Rabbit-Alternative/deploy/vercel/vercel-build.sh
+chmod +x "$0"

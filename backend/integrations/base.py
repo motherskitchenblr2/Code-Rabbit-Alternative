@@ -19,7 +19,6 @@ logger = logging.getLogger(__name__)
 
 
 class PlatformType(Enum):
-    GITHUB = "github"
     GITLAB = "gitlab"
     BITBUCKET = "bitbucket"
     AZURE_DEVOPS = "azure_devops"
@@ -60,7 +59,6 @@ class PlatformRepository:
     stars_count: int = 0
     forks_count: int = 0
     open_prs_count: int = 0
-    default_branch: str = "main"
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 
@@ -619,36 +617,5 @@ class WebhookValidator:
     """Validates webhook payloads from different platforms."""
     
     @staticmethod
-    def validate_github(payload: bytes, signature: str, secret: str) -> bool:
+    def validate(payload: bytes, signature: str, secret: str) -> bool:
         return verify_hmac_signature(payload, signature, secret, "sha256")
-    
-    @staticmethod
-    def validate_gitlab(payload: bytes, signature: str, secret: str) -> bool:
-        return verify_hmac_signature(payload, signature, secret, "sha256")
-    
-    @staticmethod
-    def validate_bitbucket(payload: bytes, signature: str, secret: str) -> bool:
-        return verify_hmac_signature(payload, signature, secret, "sha256")
-    
-    @staticmethod
-    def validate_azure_devops(payload: bytes, signature: str, secret: str) -> bool:
-        return verify_hmac_signature(payload, signature, secret, "sha256")
-    
-    @classmethod
-    def validate(
-        cls,
-        platform: PlatformType,
-        payload: bytes,
-        signature: str,
-        secret: str,
-    ) -> bool:
-        validators = {
-            PlatformType.GITHUB: cls.validate_github,
-            PlatformType.GITLAB: cls.validate_gitlab,
-            PlatformType.BITBUCKET: cls.validate_bitbucket,
-            PlatformType.AZURE_DEVOPS: cls.validate_azure_devops,
-        }
-        validator = validators.get(platform)
-        if not validator:
-            return False
-        return validator(payload, signature, secret)

@@ -33,10 +33,10 @@ class RuleEngineTestCase(unittest.TestCase):
     def test_flags_high_value_secrets(self):
         code = (
             'import os\n'
-            'GITHUB_TOKEN = "ghp_AAAAAAAAAAAA1111BBBB2222CCCC3333DDDD"\n'
+            'GITHUB_TOKEN = "***REDACTED:github-token***"\n'
             'aws = "AKIAIOSFODNN7EXAMPLE"\n'
-            'conn = "postgres://root:s3cret@db.example.com:5432/app"\n'
-            '--- -----BEGIN RSA PRIVATE KEY----- ---\n'
+            'conn = "***REDACTED:database-url-with-password***432/app"\n'
+            '--- ***REDACTED:private-key-block*** ---\n'
         )
         findings = R.scan_text(code, "config.py", "python")
         ids = {f["id"] for f in findings}
@@ -83,7 +83,7 @@ class RuleEngineTestCase(unittest.TestCase):
         self.assertIn("secret.hardcoded_password", ids)
 
     def test_line_numbers_and_file_are_reported(self):
-        findings = R.scan_text('password = "0nlyRealValue!"\n', "cfg.py", "python")
+        findings = R.scan_text('password = "***REDACTED:generic-credential***"\n', "cfg.py", "python")
         self.assertTrue(findings)
         self.assertEqual(findings[0]["line"], 1)
         self.assertEqual(findings[0]["file"], "cfg.py")
